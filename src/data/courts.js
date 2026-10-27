@@ -130,7 +130,90 @@ export const courts = [
     surface: { ar: 'هارد كورت', en: 'Hard court', fr: 'Court dur' },
     location: { ar: 'منطقة التنس', en: 'Tennis zone', fr: 'Zone tennis' },
     openHours: '08:00 - 22:00',
-  }
+  },
+
+  {
+  id: 'fitness',
+  name: {
+    ar: 'صالة اللياقة البدنية',
+    en: 'Fitness Gym',
+    fr: 'Salle de fitness'
+  },
+  type: 'Fitness',
+  typeLabel: {
+    ar: 'فتنس',
+    en: 'Fitness',
+    fr: 'Fitness'
+  },
+  icon: '🏋️',
+  accent: '#dc2626',
+  price: 300,
+  duration: 60,
+  capacity: {
+    ar: 'حتى 30 متدربًا',
+    en: 'Up to 30 members',
+    fr: 'Jusqu’à 30 personnes'
+  },
+  rating: 4.9,
+  tag: {
+    ar: 'الأكثر شعبية',
+    en: 'Most Popular',
+    fr: 'Le plus populaire'
+  },
+  image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+  gallery: [
+    'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80',
+    'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80'
+  ],
+  description: {
+    ar: 'جيم متكامل بأحدث أجهزة الكارديو وتمارين القوة.',
+    en: 'A fully equipped gym with modern cardio and strength machines.',
+    fr: 'Une salle de sport entièrement équipée avec des appareils modernes de cardio et de musculation.'
+  },
+  longDescription: {
+    ar: 'صالة لياقة بدنية مجهزة بأحدث الأجهزة لتدريبات القوة والكارديو، مع منطقة أوزان حرة، أجهزة متعددة، تكييف كامل، وغرف تغيير ملابس وخزائن، مناسبة للمبتدئين والمحترفين.',
+    en: 'A modern fitness gym equipped with the latest strength and cardio machines, free weights area, multifunctional equipment, air conditioning, lockers, and changing rooms. Suitable for beginners and professionals.',
+    fr: 'Une salle de fitness moderne équipée des derniers appareils de musculation et de cardio, avec une zone de poids libres, des équipements multifonctions, la climatisation, des casiers et des vestiaires. Adaptée aux débutants comme aux professionnels.'
+  },
+  features: {
+    ar: [
+      'أجهزة كارديو',
+      'أوزان حرة',
+      'أجهزة مقاومة',
+      'تكييف كامل',
+      'غرف تغيير ملابس',
+      'خزائن'
+    ],
+    en: [
+      'Cardio machines',
+      'Free weights',
+      'Resistance machines',
+      'Air conditioned',
+      'Changing rooms',
+      'Lockers'
+    ],
+    fr: [
+      'Machines cardio',
+      'Poids libres',
+      'Machines de musculation',
+      'Climatisation',
+      'Vestiaires',
+      'Casiers'
+    ]
+  },
+  surface: {
+    ar: 'أرضية مطاطية احترافية',
+    en: 'Professional rubber flooring',
+    fr: 'Sol en caoutchouc professionnel'
+  },
+  location: {
+    ar: 'مبنى اللياقة البدنية - الدور الأول',
+    en: 'Fitness Building - First Floor',
+    fr: 'Bâtiment Fitness - Premier étage'
+  },
+  openHours: '06:00 - 00:00'
+},
 
 ];
 
@@ -189,6 +272,7 @@ const courtTrainingSportMap = {
   basketball: "basketball",
   handball: "handball",
   tennis: "tennis",
+  fitness: "fitness",
 };
 
 export function getCourt(courtId) {
@@ -196,7 +280,6 @@ export function getCourt(courtId) {
 }
 
 export function getCourtTrainingSportId(courtOrType) {
-  const raw = typeof courtOrType === "string" ? courtOrType : courtOrType?.type;
-  const type = String(raw ?? "").trim().toLowerCase();
-  return courtTrainingSportMap[type] ?? null;
+  const type = typeof courtOrType === "string" ? courtOrType : courtOrType?.type;
+  return courtTrainingSportMap[String(type ?? "").toLowerCase()] ?? null;
 }

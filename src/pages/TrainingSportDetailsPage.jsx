@@ -1,44 +1,48 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCourt as getFallbackCourt, getCourtTrainingSportId } from "../data/courts.js";
-import { getSportCoaches, getTrainingSport } from "../data/trainingCatalog.js";
-import { getCourt } from "../services/courtService.js";
-import { getCoaches } from "../services/coachService.js";
+import { getCourtTrainingSportId } from "../data/courts.js";
+import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
 import "./TrainingCatalog.css";
 
 export default function TrainingSportDetailsPage() {
   const { sportId } = useParams();
   const [searchParams] = useSearchParams();
   const courtId = searchParams.get("court") || "";
+  const {
+    findCourt,
+    coaches,
+    isCourtsLoading,
+    isCoachesLoading,
+    courtsError,
+    coachesError,
+    refreshCourts,
+    refreshCoaches,
+  } = useCatalog();
 
-  const sport = getTrainingSport(sportId);
-  const [court, setCourt] = useState(null);
-  const [coaches, setCoaches] = useState([]);
+  const court = findCourt(courtId);
+  const sport = getTrainingSportForCourt(sportId, court);
+  const sportCoaches = useMemo(
+    () => coaches.filter(
+      (coach) =>
+        String(coach.sportType).toLowerCase() ===
+        String(sport?.value).toLowerCase()
+    ),
+    [coaches, sport?.value]
+  );
 
-  useEffect(() => {
-    let cancelled = false;
+  const courtMatchesSport =
+    court && sport && getCourtTrainingSportId(court) === sport.id;
 
-    if (courtId) {
-      getCourt(courtId)
-        .then((data) => { if (!cancelled) setCourt(data); })
-        .catch(() => { if (!cancelled) setCourt(getFallbackCourt(courtId)); });
-    }
-
-    if (sport?.value) {
-      getCoaches(sport.value)
-        .then((data) => { if (!cancelled) setCoaches(data); })
-        .catch(() => {
-          if (!cancelled) {
-            const fallbackCoaches = getSportCoaches(sportId);
-            setCoaches(fallbackCoaches);
-          }
-        });
-    }
-
-    return () => { cancelled = true; };
-  }, [courtId, sport?.value, sportId]);
-
-  const courtMatchesSport = court && sport && getCourtTrainingSportId(court) === sport.id;
+  if (courtId && isCourtsLoading && !court) {
+    return (
+      <div className="training-catalog-page" dir="rtl">
+        <div className="training-catalog-empty">
+          <h1>جاري تحميل بيانات الملعب...</h1>
+        </div>
+      </div>
+    );
+  }
 
   if (!sport) {
     return (
@@ -62,6 +66,12 @@ export default function TrainingSportDetailsPage() {
             التسجيل في التدريب يبدأ من صفحة الملاعب. اختار الملعب المناسب ثم
             افتح تفاصيل التدريب والكباتن.
           </p>
+          {courtsError && <p className="profile-error">{courtsError}</p>}
+          {courtsError && (
+            <button className="training-action-button" type="button" onClick={refreshCourts}>
+              إعادة تحميل الملاعب
+            </button>
+          )}
           <Link className="training-action-button" to="/courts">
             عرض الملاعب
           </Link>
@@ -70,7 +80,9 @@ export default function TrainingSportDetailsPage() {
     );
   }
 
-  const registrationUrl = `/training/register/${sport.id}?court=${encodeURIComponent(court.id)}`;
+  const registrationUrl = `/training/register/${sport.id}?court=${encodeURIComponent(
+    court.id
+  )}`;
 
   return (
     <div className="training-catalog-page" dir="rtl">
@@ -81,8 +93,8 @@ export default function TrainingSportDetailsPage() {
         <img src={sport.image} alt={sport.name} />
         <div className="training-sport-hero__overlay" />
         <div className="training-sport-hero__content">
-          <Link to="/courts" className="training-back-link">
-            → الرجوع إلى الملاعب
+          <Link to={`/courts/${court.id}`} className="training-back-link">
+            → الرجوع إلى {court.name.ar}
           </Link>
           <span>{sport.englishName}</span>
           <h1>تدريب {sport.name}</h1>
@@ -90,20 +102,26 @@ export default function TrainingSportDetailsPage() {
           <div className="training-sport-hero__stats">
             <div>
               <small>الملعب</small>
-              <strong>{court.name}</strong>
+              <strong>{court.name.ar}</strong>
             </div>
-            <div>
-              <small>مدة الحصة</small>
-              <strong>{sport.duration} دقيقة</strong>
-            </div>
-            <div>
-              <small>الفئة العمرية</small>
-              <strong>{sport.ageRange}</strong>
-            </div>
-            <div>
-              <small>المستوى</small>
-              <strong>{sport.level}</strong>
-            </div>
+            {sport.duration != null && (
+              <div>
+                <small>مدة الحصة</small>
+                <strong>{sport.duration} دقيقة</strong>
+              </div>
+            )}
+            {sport.ageRange && (
+              <div>
+                <small>الفئة العمرية</small>
+                <strong>{sport.ageRange}</strong>
+              </div>
+            )}
+            {sport.level && (
+              <div>
+                <small>المستوى</small>
+                <strong>{sport.level}</strong>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -117,16 +135,53 @@ export default function TrainingSportDetailsPage() {
                 <h2>ماذا يشمل التدريب؟</h2>
               </div>
             </div>
-            <div className="training-features-grid">
-              {sport.features.map((feature, index) => (
-                <div key={feature}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{feature}</strong>
-                </div>
-              ))}
-            </div>
+            {sport.features.length > 0 ? (
+              <div className="training-features-grid">
+                {sport.features.map((feature, index) => (
+                  <div key={feature}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{feature}</strong>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="training-times-note">
+                تفاصيل برنامج التدريب غير متاحة حاليًا.
+              </p>
+            )}
           </article>
 
+          <article className="training-detail-panel" id="times">
+            <div className="training-catalog-heading compact">
+              <div>
+                <p>AVAILABLE TIMES</p>
+                <h2>المواعيد المتاحة</h2>
+              </div>
+              <span className="training-view-only-pill">للعرض فقط</span>
+            </div>
+
+            {sport.availableSlots.length > 0 ? (
+              <>
+                <p className="training-times-note">
+                  المواعيد دي للمعرفة فقط. المستخدم مش بيختار موعد أثناء التسجيل،
+                  والإدارة بتحدد الموعد النهائي بعد مراجعة الطلب والتواصل معاه.
+                </p>
+                <div className="training-slots-grid">
+                  {sport.availableSlots.map((slot) => (
+                    <div key={slot.id} className="training-slot-card view-only">
+                      <span>{slot.day}</span>
+                      <strong>{slot.time}</strong>
+                      <small>{slot.seats} أماكن متاحة</small>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="training-times-note">
+                لا توجد مواعيد تدريب معلنة حاليًا.
+              </p>
+            )}
+          </article>
 
           <article className="training-detail-panel" id="coaches">
             <div className="training-catalog-heading compact">
@@ -137,8 +192,25 @@ export default function TrainingSportDetailsPage() {
               <span className="training-view-only-pill">للعرض فقط</span>
             </div>
 
+            <p className="training-times-note">
+              تقدر تشوف صورة كل كابتن وخبراته وبطولاته وشهاداته. اختيار
+              الكابتن مش مطلوب أثناء التسجيل، والإدارة هي اللي بتحدد الكابتن
+              المناسب بعد مراجعة الطلب.
+            </p>
+
             <div className="training-coaches-grid">
-              {coaches.map((coach) => {
+              {isCoachesLoading ? (
+                <p>جاري تحميل الكباتن...</p>
+              ) : coachesError ? (
+                <div>
+                  <p>{coachesError}</p>
+                  <button className="training-secondary-button" type="button" onClick={refreshCoaches}>
+                    إعادة المحاولة
+                  </button>
+                </div>
+              ) : sportCoaches.length === 0 ? (
+                <p>لا يوجد كباتن نشطون لهذه اللعبة حاليًا.</p>
+              ) : sportCoaches.map((coach) => {
                 const coachUrl = `/training/coaches/${coach.id}?sport=${sport.id}&court=${court.id}`;
 
                 return (
@@ -166,7 +238,10 @@ export default function TrainingSportDetailsPage() {
                       </div>
 
                       <div className="training-coach-card__actions">
-                        <Link className="training-secondary-button full" to={coachUrl}>
+                        <Link
+                          className="training-secondary-button full"
+                          to={coachUrl}
+                        >
                           عرض التفاصيل والـ CV
                         </Link>
                       </div>
@@ -184,7 +259,7 @@ export default function TrainingSportDetailsPage() {
           <dl>
             <div>
               <dt>الملعب</dt>
-              <dd>{court.name?.ar ?? court.name}</dd>
+              <dd>{court.name.ar}</dd>
             </div>
             <div>
               <dt>المواعيد</dt>
@@ -196,7 +271,7 @@ export default function TrainingSportDetailsPage() {
             </div>
             <div>
               <dt>السعر</dt>
-              <dd>{sport.price} ج.م</dd>
+              <dd>{sport.price == null ? "غير معلن" : `${sport.price} ج.م`}</dd>
             </div>
           </dl>
 

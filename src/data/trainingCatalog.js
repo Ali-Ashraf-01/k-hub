@@ -526,6 +526,43 @@ export function getTrainingSport(sportId) {
   return trainingSports.find((sport) => sport.id === sportId) ?? null;
 }
 
+export function getTrainingSportForCourt(sportId, court) {
+  const sport = getTrainingSport(sportId);
+  if (sport) {
+    return sport;
+  }
+
+  const courtType = court?.sportType ?? court?.type;
+  if (
+    sportId !== "fitness" ||
+    String(courtType ?? "").toLowerCase() !== "fitness"
+  ) {
+    return null;
+  }
+
+  const getArabicText = (value) => (
+    typeof value === "string" ? value : value?.ar ?? value?.en ?? ""
+  );
+  const name = getArabicText(court.name);
+  const description = getArabicText(court.longDescription ?? court.description);
+
+  return {
+    id: "fitness",
+    value: "Fitness",
+    name,
+    englishName: "Fitness",
+    image: court.image ?? court.imageUrl ?? "",
+    accent: court.accent ?? "",
+    fullDescription: description,
+    duration: null,
+    ageRange: null,
+    price: null,
+    level: null,
+    features: [],
+    availableSlots: [],
+  };
+}
+
 export function getSportCoaches(sportId) {
   return coaches.filter((coach) => coach.sportId === sportId);
 }
@@ -533,4 +570,3 @@ export function getSportCoaches(sportId) {
 export function getCoach(coachId) {
   return coaches.find((coach) => coach.id === coachId) ?? null;
 }
-

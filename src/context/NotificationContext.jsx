@@ -9,110 +9,91 @@ import {
 
 import * as signalR from "@microsoft/signalr";
 import { useAuth } from "./AuthContext.jsx";
-import {
-  getNotifications as fetchNotifications,
-  getUnreadCount as fetchUnreadCount,
-  markAsRead as apiMarkAsRead,
-  markAllAsRead as apiMarkAllAsRead,
-  deleteNotification as apiDeleteNotification,
-  deleteAllNotifications as apiDeleteAllNotifications,
-} from "../services/notificationService.js";
+import { API_BASE_URL, apiRequest } from "../services/api.js";
 
 const NotificationContext = createContext(null);
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? ""
-).replace(/\/$/, "");
+function normalizeNotification(notification) {
+  return {
+    ...notification,
+    id: notification.id,
+    userId: String(notification.userId ?? ""),
+    title: notification.title ?? "",
+    message: notification.message ?? "",
+    type: notification.type ?? "info",
+    link: notification.link ?? "/notifications",
+    isRead: Boolean(notification.isRead),
+  };
+}
 
 export function NotificationProvider({ children }) {
   const { user, accessToken } = useAuth();
   const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    if (!user?.id) {
+  const refreshNotifications = useCallback(async () => {
+    if (!accessToken) {
       setNotifications([]);
+      setUnreadCount(0);
       return;
     }
 
-    let cancelled = false;
     setIsLoading(true);
+    setError("");
+    try {
+      const [items, countResult] = await Promise.all([
+        apiRequest("/api/notifications?unreadOnly=false&take=100", {
+          token: accessToken,
+        }),
+        apiRequest("/api/notifications/unread-count", {
+          token: accessToken,
+        }),
+      ]);
+      if (!Array.isArray(items) || !Number.isFinite(countResult?.count)) {
+        throw new Error("Unexpected response from notifications API.");
+      }
+      setNotifications(items.map(normalizeNotification));
+      setUnreadCount(countResult.count);
+    } catch (requestError) {
+      setError(requestError.message || "تعذر تحميل الإشعارات.");
+      throw requestError;
+    } finally {
+      setIsLoading(false);
+    }
+  }, [accessToken]);
 
-    fetchNotifications()
-      .then((data) => {
-        if (!cancelled) setNotifications(data ?? []);
-      })
-      .catch(() => {
-        if (!cancelled) setNotifications([]);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, [user?.id]);
-
-  const addNotification = useCallback((notification) => {
-    setNotifications((current) => {
-      const exists = current.some((n) => n.id === notification.id);
-      if (exists) return current;
-      return [notification, ...current];
+  useEffect(() => {
+    refreshNotifications().catch((requestError) => {
+      console.error("Notification inbox could not be loaded.", requestError);
     });
-  }, []);
+  }, [refreshNotifications]);
 
-  const markAsRead = useCallback(
-    async (notificationId) => {
-      try {
-        const updated = await apiMarkAsRead(notificationId);
-        setNotifications((current) =>
-          current.map((n) =>
-            n.id === notificationId ? { ...n, isRead: true, readAt: updated?.readAt ?? new Date().toISOString() } : n
-          )
-        );
-      } catch {
-        setNotifications((current) =>
-          current.map((n) =>
-            n.id === notificationId ? { ...n, isRead: true } : n
-          )
-        );
+  const addNotification = useCallback(
+    (notification) => {
+      if (!notification?.userId) {
+        return null;
       }
-    },
-    []
-  );
-
-  const markAllAsRead = useCallback(async () => {
-    try {
-      await apiMarkAllAsRead();
-    } catch {
-      // silent
-    }
-    setNotifications((current) =>
-      current.map((n) => ({ ...n, isRead: true, readAt: n.readAt ?? new Date().toISOString() }))
-    );
-  }, []);
-
-  const removeNotification = useCallback(
-    async (notificationId) => {
-      try {
-        await apiDeleteNotification(notificationId);
-      } catch {
-        // silent
+      const nextNotification = normalizeNotification(notification);
+      setNotifications((current) => [
+        nextNotification,
+        ...current.filter((item) => item.id !== nextNotification.id),
+      ]);
+      if (!nextNotification.isRead) {
+        setUnreadCount((count) => count + 1);
       }
-      setNotifications((current) =>
-        current.filter((n) => n.id !== notificationId)
+
+      window.dispatchEvent(
+        new CustomEvent("khub-notification-created", {
+          detail: nextNotification,
+        })
       );
+
+      return nextNotification;
     },
     []
   );
-
-  const clearMyNotifications = useCallback(async () => {
-    try {
-      await apiDeleteAllNotifications();
-    } catch {
-      // silent
-    }
-    setNotifications([]);
-  }, []);
 
   useEffect(() => {
     if (!user?.id || !accessToken) {
@@ -120,46 +101,113 @@ export function NotificationProvider({ children }) {
     }
 
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl(`${API_BASE_URL || "https://localhost:7187"}/hubs/notifications`, {
+      .withUrl(`${API_BASE_URL}/hubs/notifications`, {
         accessTokenFactory: () => accessToken,
       })
       .withAutomaticReconnect()
-      .configureLogging(signalR.LogLevel.Information)
       .build();
-
-    connection.on("NotificationReceived", (notification) => {
+    const handleNotification = (notification) => {
       addNotification(notification);
-    });
+      refreshNotifications().catch((requestError) => {
+        console.error("Could not refresh notifications after SignalR event.", requestError);
+      });
+    };
 
-    connection.start().catch((error) => {
-      console.error("SignalR connection failed:", error);
+    connection.on("NotificationReceived", handleNotification);
+    connection.start().catch((connectionError) => {
+      console.error("SignalR notification connection failed.", connectionError);
     });
 
     return () => {
-      connection.off("NotificationReceived");
-      connection.stop().catch((error) => {
-        console.error("SignalR stop failed:", error);
+      connection.off("NotificationReceived", handleNotification);
+      connection.stop().catch((connectionError) => {
+        console.error("SignalR notification connection could not stop.", connectionError);
       });
     };
-  }, [accessToken, addNotification, user?.id]);
+  }, [accessToken, addNotification, refreshNotifications, user?.id]);
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.isRead).length,
-    [notifications]
+  const markAsRead = useCallback(
+    async (notificationId) => {
+      try {
+        const updated = await apiRequest(
+          `/api/notifications/${encodeURIComponent(notificationId)}/read`,
+          { token: accessToken, method: "PATCH" }
+        );
+        const normalized = normalizeNotification(updated);
+        setNotifications((current) => current.map((notification) =>
+          notification.id === normalized.id ? normalized : notification
+        ));
+        await refreshNotifications();
+      } catch (requestError) {
+        setError(requestError.message || "تعذر تعليم الإشعار كمقروء.");
+        throw requestError;
+      }
+    },
+    [accessToken, refreshNotifications]
   );
 
-  const userNotifications = useMemo(
-    () =>
-      [...notifications].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
-    [notifications]
+  const markAllAsRead = useCallback(async () => {
+    try {
+      await apiRequest("/api/notifications/read-all", {
+        token: accessToken,
+        method: "PATCH",
+      });
+      await refreshNotifications();
+    } catch (requestError) {
+      setError(requestError.message || "تعذر تعليم الإشعارات كمقروءة.");
+      throw requestError;
+    }
+  }, [accessToken, refreshNotifications]);
+
+  const removeNotification = useCallback(
+    async (notificationId) => {
+      try {
+        await apiRequest(`/api/notifications/${encodeURIComponent(notificationId)}`, {
+          token: accessToken,
+          method: "DELETE",
+        });
+        await refreshNotifications();
+      } catch (requestError) {
+        setError(requestError.message || "تعذر حذف الإشعار.");
+        throw requestError;
+      }
+    },
+    [accessToken, refreshNotifications]
   );
+
+  const clearMyNotifications = useCallback(async () => {
+    try {
+      await apiRequest("/api/notifications", {
+        token: accessToken,
+        method: "DELETE",
+      });
+      setNotifications([]);
+      setUnreadCount(0);
+    } catch (requestError) {
+      setError(requestError.message || "تعذر حذف الإشعارات.");
+      throw requestError;
+    }
+  }, [accessToken]);
+
+  const userNotifications = useMemo(() => {
+    if (!user?.id) return [];
+
+    return notifications
+      .filter(
+        (notification) =>
+          String(notification.userId) === String(user.id)
+      )
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }, [notifications, user?.id]);
 
   const value = useMemo(
     () => ({
       notifications,
       userNotifications,
       unreadCount,
+      error,
       isLoading,
+      refreshNotifications,
       addNotification,
       markAsRead,
       markAllAsRead,
@@ -167,15 +215,17 @@ export function NotificationProvider({ children }) {
       clearMyNotifications,
     }),
     [
-      notifications,
-      userNotifications,
-      unreadCount,
-      isLoading,
       addNotification,
-      markAsRead,
-      markAllAsRead,
-      removeNotification,
       clearMyNotifications,
+      error,
+      isLoading,
+      markAllAsRead,
+      markAsRead,
+      notifications,
+      removeNotification,
+      unreadCount,
+      userNotifications,
+      refreshNotifications,
     ]
   );
 

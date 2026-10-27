@@ -1,10 +1,14 @@
 import { Link } from "react-router-dom";
-import { courts, paymentMethods } from "../data/courts.js";
+import { paymentMethods } from "../data/courts.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useCatalog } from "../context/CatalogContext.jsx";
 
 export default function Footer() {
   const { t, pick } = useLanguage();
-  const sportTypes = [...new Set(courts.map((court) => court.type))];
+  const { courts } = useCatalog();
+  const sportTypes = [
+    ...new Set(courts.map((court) => pick(court.typeLabel))),
+  ];
 
   return (
     <footer className="site-footer">

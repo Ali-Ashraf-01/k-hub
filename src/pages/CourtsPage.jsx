@@ -1,51 +1,41 @@
 import { useEffect, useMemo, useState } from 'react';
 import CourtCard from '../components/CourtCard.jsx';
-import { courts as fallbackCourts } from '../data/courts.js';
-import { getCourts } from '../services/courtService.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { useCatalog } from '../context/CatalogContext.jsx';
 
 export default function CourtsPage() {
-  const { t, pick } = useLanguage();
+  const { language, t, pick } = useLanguage();
+  const {
+    courts,
+    isCourtsLoading,
+    courtsError,
+    refreshCourts,
+  } = useCatalog();
+  const [activeType, setActiveType] = useState(t('courts.all'));
   const [searchTerm, setSearchTerm] = useState('');
-  const [courts, setCourts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+
+  const sportTypes = useMemo(
+    () => [
+      t('courts.all'),
+      ...new Set(courts.map((court) => pick(court.typeLabel))),
+    ],
+    [courts, language, pick, t]
+  );
 
   useEffect(() => {
-    let cancelled = false;
-
-    getCourts()
-      .then((data) => {
-        if (!cancelled) setCourts(data);
-      })
-      .catch(() => {
-        if (!cancelled) setCourts(fallbackCourts);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, []);
+    setActiveType(t('courts.all'));
+  }, [language, t]);
 
   const filteredCourts = useMemo(() => {
     return courts.filter((court) => {
       const currentType = pick(court.typeLabel);
+      const matchesType = activeType === t('courts.all') || currentType === activeType;
       const search = searchTerm.trim().toLowerCase();
       const pool = [pick(court.name), currentType, pick(court.description)].join(' ').toLowerCase();
       const matchesSearch = !search || pool.includes(search);
-      return matchesSearch;
+      return matchesType && matchesSearch;
     });
-  }, [searchTerm, pick, courts]);
-
-  if (isLoading) {
-    return (
-      <div className="page section">
-        <div className="empty-state">
-          <h2>جاري تحميل الملاعب...</h2>
-        </div>
-      </div>
-    );
-  }
+  }, [activeType, courts, searchTerm, pick, t]);
 
   return (
     <div className="page section">
@@ -71,9 +61,34 @@ export default function CourtsPage() {
             placeholder={t('courts.searchPlaceholder')}
           />
         </div>
+
+        <div className="sport-tabs">
+          {sportTypes.map((type) => (
+            <button
+              key={type}
+              type="button"
+              className={activeType === type ? 'active' : ''}
+              onClick={() => setActiveType(type)}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {filteredCourts.length === 0 ? (
+      {isCourtsLoading ? (
+        <div className="empty-state">
+          <h2>جاري تحميل الملاعب...</h2>
+        </div>
+      ) : courtsError ? (
+        <div className="empty-state">
+          <h2>تعذر تحميل الملاعب</h2>
+          <p>{courtsError}</p>
+          <button className="btn btn-primary" type="button" onClick={refreshCourts}>
+            إعادة المحاولة
+          </button>
+        </div>
+      ) : filteredCourts.length === 0 ? (
         <div className="empty-state">
           <h2>{t('courts.emptyTitle')}</h2>
           <p>{t('courts.emptyText')}</p>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { useBookings } from "../context/BookingContext.jsx";
-import { useUserProfiles } from "../context/UserProfileContext.jsx";
+import { Link } from "react-router-dom";import { useUserProfiles } from "../context/UserProfileContext.jsx";
+import ProtectedImage from "../components/ProtectedImage.jsx";
 import "./UserProfilePage.css";
 
 function initials(name) {
@@ -14,7 +13,7 @@ function initials(name) {
 }
 
 export default function AdminUsersPage() {
-  const { bookings } = useBookings();
+  
   const { knownUsers, trainingRegistrations } = useUserProfiles();
   const [search, setSearch] = useState("");
 
@@ -38,8 +37,9 @@ export default function AdminUsersPage() {
           <p className="eyebrow">Private Member Management</p>
           <h1>ملفات المستخدمين</h1>
           <p>
-            عرض بيانات المستخدم، حجوزاته، صور الدفع، طلبات التمرين، وإدارة
-            نقاطه. هذه الصفحة للإدارة فقط.
+            عرض بيانات المستخدم، صور الدفع، طلبات التمرين، وإدارة نقاطه.
+            بيانات الحجوزات غير متاحة من واجهة الـ API الحالية. هذه الصفحة
+            للإدارة فقط.
           </p>
         </div>
         <span className="admin-badge-big">USERS</span>
@@ -63,18 +63,15 @@ export default function AdminUsersPage() {
       ) : (
         <section className="admin-users-grid">
           {filteredUsers.map((profile) => {
-            const bookingCount = bookings.filter(
-              (booking) => booking.userId === profile.userId
-            ).length;
-            const trainingCount = trainingRegistrations.filter(
-              (registration) => registration.userId === profile.userId
-            ).length;
+              const trainingCount = trainingRegistrations.filter(
+                (registration) => registration.userId === profile.userId
+              ).length;
 
             return (
               <article className="admin-user-card" key={profile.userId}>
                 <div className="admin-user-avatar">
                   {profile.profileImage ? (
-                    <img src={profile.profileImage} alt={profile.name} />
+                    <ProtectedImage src={profile.profileImage} alt={profile.name} />
                   ) : (
                     <span>{initials(profile.name)}</span>
                   )}
@@ -85,7 +82,7 @@ export default function AdminUsersPage() {
                   <p>{profile.phone || "لا يوجد موبايل"}</p>
                 </div>
                 <div className="admin-user-mini-stats">
-                  <span><strong>{bookingCount}</strong> حجز</span>
+                  <span><strong>—</strong> حجز</span>
                   <span><strong>{trainingCount}</strong> تمرين</span>
                   <span><strong>{profile.points}</strong> نقطة</span>
                 </div>

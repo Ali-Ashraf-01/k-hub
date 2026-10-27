@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { useUserProfiles } from "../context/UserProfileContext.jsx";
 
 export default function RegisterPage() {
   const { register } = useAuth();
-  const { upsertProfile } = useUserProfiles();
   const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
@@ -33,17 +31,14 @@ export default function RegisterPage() {
       setError("تأكيد الباسورد مش مطابق للباسورد.");
       return;
     }
+    if (form.password.length < 8) {
+      setError("الباسورد لازم يكون 8 أحرف على الأقل.");
+      return;
+    }
 
     try {
       setIsSubmitting(true);
       const registeredUser = await register(form);
-
-      const profileFormData = new FormData();
-      profileFormData.append("name", registeredUser.name ?? form.name.trim());
-      profileFormData.append("phone", form.phone.trim());
-      profileFormData.append("age", "");
-
-      upsertProfile(registeredUser.id, profileFormData);
 
       navigate(
         registeredUser.role === "Admin" ? "/admin" : "/courts",
@@ -96,7 +91,7 @@ export default function RegisterPage() {
           </label>
           <label>
             الباسورد
-            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="6 حروف أو أرقام على الأقل" autoComplete="new-password" disabled={isSubmitting} />
+            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="8 أحرف على الأقل" autoComplete="new-password" disabled={isSubmitting} />
           </label>
           <label>
             تأكيد الباسورد

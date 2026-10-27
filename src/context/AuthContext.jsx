@@ -1,52 +1,36 @@
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
-import { loginApi, registerApi } from "../services/authService.js";
+import { useLocation, useNavigate } from "react-router-dom";
+import { apiRequest } from "../services/api.js";
 
 const AuthContext = createContext(null);
 
 const ACCESS_TOKEN_KEY = "accessToken";
 const SESSION_USER_KEY = "khub-user";
+const TOKEN_EXPIRES_AT_KEY = "khub-token-expires-at";
 
 const NAME_CLAIM =
   "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name";
-
 const EMAIL_CLAIM =
   "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress";
-
 const ROLE_CLAIM =
   "http://schemas.microsoft.com/ws/2008/06/identity/claims/role";
-
 const ID_CLAIM =
   "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier";
 
-const PHONE_CLAIM =
-  "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/mobilephone";
-
-function readSavedToken() {
-  return localStorage.getItem(ACCESS_TOKEN_KEY);
-}
-
-function readSavedUser() {
-  try {
-    const savedUser =
-      localStorage.getItem(SESSION_USER_KEY);
-
-    return savedUser
-      ? JSON.parse(savedUser)
-      : null;
-  } catch {
-    return null;
-  }
+function normalizeEmail(email) {
+  return String(email ?? "").trim().toLowerCase();
 }
 
 function decodeJwtPayload(token) {
   try {
     const payloadPart = token.split(".")[1];
-
     if (!payloadPart) {
       return null;
     }
@@ -54,251 +38,175 @@ function decodeJwtPayload(token) {
     const normalizedPayload = payloadPart
       .replace(/-/g, "+")
       .replace(/_/g, "/");
-
-    const padding = "=".repeat(
-      (4 - (normalizedPayload.length % 4)) % 4
-    );
-
-    const binaryValue = window.atob(
-      normalizedPayload + padding
-    );
-
+    const padding = "=".repeat((4 - (normalizedPayload.length % 4)) % 4);
+    const binaryValue = window.atob(normalizedPayload + padding);
     const bytes = Uint8Array.from(
       binaryValue,
       (character) => character.charCodeAt(0)
     );
-
-    const decodedValue =
-      new TextDecoder().decode(bytes);
-
-    return JSON.parse(decodedValue);
+    return JSON.parse(new TextDecoder().decode(bytes));
   } catch {
     return null;
   }
 }
 
-function isTokenExpired(token) {
-  const payload = decodeJwtPayload(token);
-
-  if (!payload?.exp) {
+function isTokenExpired(token, expiresAt) {
+  if (expiresAt && Date.now() >= new Date(expiresAt).getTime()) {
     return true;
   }
 
-  return Date.now() >= payload.exp * 1000;
+  const expiration = decodeJwtPayload(token)?.exp;
+  return !expiration || Date.now() >= expiration * 1000;
 }
 
-function createUserFromToken(token) {
-  const payload = decodeJwtPayload(token);
-
-  if (!payload) {
-    return null;
-  }
+function createSessionUser(data, token) {
+  const claims = decodeJwtPayload(token) ?? {};
 
   return {
-    id:
-      payload[ID_CLAIM] ??
-      payload.sub ??
-      null,
-
-    name:
-      payload[NAME_CLAIM] ??
-      payload.name ??
-      "K-HUB User",
-
-    email:
-      payload[EMAIL_CLAIM] ??
-      payload.email ??
-      "",
-
-    phone:
-      payload[PHONE_CLAIM] ?? "",
-
-    role:
-      payload[ROLE_CLAIM] ??
-      payload.role ??
-      "User",
+    id: data.userId ?? claims[ID_CLAIM] ?? claims.sub ?? null,
+    name: data.fullName ?? claims[NAME_CLAIM] ?? claims.name ?? "K-HUB User",
+    email: data.email ?? claims[EMAIL_CLAIM] ?? claims.email ?? "",
+    phone: data.phoneNumber ?? "",
+    role: data.role ?? claims[ROLE_CLAIM] ?? claims.role ?? "User",
   };
 }
 
-function getInitialSession() {
-  const token = readSavedToken();
-  const savedUser = readSavedUser();
+function readInitialSession() {
+  const token = localStorage.getItem(ACCESS_TOKEN_KEY);
+  const expiresAt = localStorage.getItem(TOKEN_EXPIRES_AT_KEY);
 
-  if (
-    !token ||
-    !savedUser ||
-    isTokenExpired(token)
-  ) {
-    localStorage.removeItem(ACCESS_TOKEN_KEY);
-    localStorage.removeItem(SESSION_USER_KEY);
-
-    return {
-      user: null,
-      accessToken: null,
-    };
+  try {
+    const user = JSON.parse(localStorage.getItem(SESSION_USER_KEY) ?? "null");
+    if (!token || !user || isTokenExpired(token, expiresAt)) {
+      return { accessToken: null, user: null };
+    }
+    return { accessToken: token, user };
+  } catch {
+    return { accessToken: null, user: null };
   }
-
-  return {
-    user: savedUser,
-    accessToken: token,
-  };
 }
 
 export function AuthProvider({ children }) {
-  const [initialSession] =
-    useState(getInitialSession);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [initialSession] = useState(readInitialSession);
+  const [user, setUser] = useState(initialSession.user);
+  const [accessToken, setAccessToken] = useState(initialSession.accessToken);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const [user, setUser] = useState(
-    initialSession.user
-  );
-
-  const [accessToken, setAccessToken] =
-    useState(initialSession.accessToken);
-
-  const [isLoading, setIsLoading] =
-    useState(false);
-
-  function saveSession(token, sessionUser) {
-    localStorage.setItem(
-      ACCESS_TOKEN_KEY,
-      token
-    );
-
-    localStorage.setItem(
-      SESSION_USER_KEY,
-      JSON.stringify(sessionUser)
-    );
-
-    setAccessToken(token);
-    setUser(sessionUser);
-  }
-
-  async function login(credentials) {
-    const email = String(
-      credentials.email ?? ""
-    ).trim().toLowerCase();
-
-    const password = String(
-      credentials.password ?? ""
-    );
-
-    if (!email || !password) {
-      throw new Error(
-        "اكتب الإيميل والباسورد."
-      );
-    }
-
-    setIsLoading(true);
-
-    try {
-      const data = await loginApi({
-        email,
-        password,
-      });
-
-      const token = data?.accessToken;
-
-      if (!token) {
-        throw new Error(
-          "السيرفر لم يرجع Access Token."
-        );
-      }
-
-      if (isTokenExpired(token)) {
-        throw new Error(
-          "التوكن المستلمة من السيرفر منتهية."
-        );
-      }
-
-      const sessionUser =
-        createUserFromToken(token);
-
-      if (!sessionUser) {
-        throw new Error(
-          "تعذر قراءة بيانات المستخدم من التوكن."
-        );
-      }
-
-      saveSession(token, sessionUser);
-
-      return sessionUser;
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  async function register(userData) {
-    setIsLoading(true);
-
-    try {
-      await registerApi(userData);
-
-      return await login({
-        email:
-          userData.email,
-        password:
-          userData.password,
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  function logout() {
-    localStorage.removeItem(
-      ACCESS_TOKEN_KEY
-    );
-
-    localStorage.removeItem(
-      SESSION_USER_KEY
-    );
-
+  const clearSession = useCallback(() => {
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(SESSION_USER_KEY);
+    localStorage.removeItem(TOKEN_EXPIRES_AT_KEY);
     setAccessToken(null);
     setUser(null);
-  }
+  }, []);
 
-  const isAuthenticated =
-    Boolean(user && accessToken);
+  const saveSession = useCallback((data) => {
+    const token = data?.accessToken;
+    if (!token) {
+      throw new Error("السيرفر لم يرجع Access Token.");
+    }
 
-  const isAdmin =
-    String(user?.role ?? "").toLowerCase() ===
-    "admin";
+    const sessionUser = createSessionUser(data, token);
+    if (!sessionUser.id) {
+      throw new Error("تعذر قراءة معرّف المستخدم من استجابة تسجيل الدخول.");
+    }
 
-  const value = useMemo(
-    () => ({
-      user,
-      accessToken,
-      login,
-      register,
-      logout,
-      isAdmin,
-      isAuthenticated,
-      isLoading,
-    }),
-    [
-      user,
-      accessToken,
-      isAdmin,
-      isAuthenticated,
-      isLoading,
-    ]
-  );
+    localStorage.setItem(ACCESS_TOKEN_KEY, token);
+    localStorage.setItem(SESSION_USER_KEY, JSON.stringify(sessionUser));
+    if (data.expiresAt) {
+      localStorage.setItem(TOKEN_EXPIRES_AT_KEY, data.expiresAt);
+    } else {
+      localStorage.removeItem(TOKEN_EXPIRES_AT_KEY);
+    }
+    setAccessToken(token);
+    setUser(sessionUser);
+    return sessionUser;
+  }, []);
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  useEffect(() => {
+    function handleUnauthorized() {
+      clearSession();
+      if (location.pathname !== "/login") {
+        navigate("/login", {
+          replace: true,
+          state: { from: location.pathname },
+        });
+      }
+    }
+
+    window.addEventListener("khub:unauthorized", handleUnauthorized);
+    return () =>
+      window.removeEventListener("khub:unauthorized", handleUnauthorized);
+  }, [clearSession, location.pathname, navigate]);
+
+  const login = useCallback(async ({ email, password }) => {
+    const normalizedEmail = normalizeEmail(email);
+    if (!normalizedEmail || !password) {
+      throw new Error("اكتب الإيميل والباسورد.");
+    }
+
+    setIsLoading(true);
+    try {
+      const data = await apiRequest("/api/auth/login", {
+        method: "POST",
+        body: { email: normalizedEmail, password },
+      });
+      return saveSession(data);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [saveSession]);
+
+  const register = useCallback(async (userData) => {
+    const fullName = String(userData.fullName ?? userData.name ?? "").trim();
+    const email = normalizeEmail(userData.email);
+    const password = String(userData.password ?? "");
+    const phoneNumber = String(userData.phoneNumber ?? userData.phone ?? "").trim();
+
+    if (!fullName || !email || !password || !phoneNumber) {
+      throw new Error("كمّل الاسم والإيميل ورقم الموبايل والباسورد.");
+    }
+
+    setIsLoading(true);
+    try {
+      const data = await apiRequest("/api/auth/register", {
+        method: "POST",
+        body: { fullName, email, password, phoneNumber },
+      });
+      return saveSession(data);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [saveSession]);
+
+  const logout = useCallback(() => {
+    clearSession();
+  }, [clearSession]);
+
+  const isAuthenticated = Boolean(user && accessToken);
+  const isAdmin = String(user?.role ?? "").toLowerCase() === "admin";
+
+  const value = useMemo(() => ({
+    user,
+    accessToken,
+    login,
+    register,
+    logout,
+    isAdmin,
+    isAuthenticated,
+    isLoading,
+    isDemoMode: false,
+  }), [accessToken, isAdmin, isAuthenticated, isLoading, login, logout, register, user]);
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
   const context = useContext(AuthContext);
-
   if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
+    throw new Error("useAuth must be used inside AuthProvider");
   }
-
   return context;
 }

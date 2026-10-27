@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-import { useBookings } from "../context/BookingContext.jsx";
+
 import { useUserProfiles } from "../context/UserProfileContext.jsx";
-import {
-  validateImageFile,
-} from "../utils/imageUtils.js";
+import ProtectedImage from "../components/ProtectedImage.jsx";
+import { validateImageFile } from "../utils/imageUtils.js";
 import "./UserProfilePage.css";
 
 const sportLabels = {
@@ -13,22 +12,33 @@ const sportLabels = {
   Handball: "هاند بول",
   Tennis: "تنس",
   Padel: "بادل",
+  Fitness: "فتنس",
 };
 
-function bookingStatus(status) {
-  if (status === "pending") return { label: "قيد المراجعة", className: "warning" };
-  if (status === "rejected") return { label: "مرفوض", className: "danger-chip" };
-  if (status === "cancelled") return { label: "ملغي", className: "muted-chip" };
-  return { label: "مؤكد", className: "success" };
-}
+
 
 function registrationStatus(status) {
-  const s = String(status ?? "").toLowerCase();
-  if (s === "approved") return { label: "مقبول", className: "success" };
-  if (s === "rejected") return { label: "مرفوض", className: "danger-chip" };
-  return { label: "قيد المراجعة", className: "warning" };
-}
+  const normalizedStatus = String(status ?? "").toLowerCase();
 
+  if (normalizedStatus === "approved") {
+    return {
+      label: "مقبول",
+      className: "success",
+    };
+  }
+
+  if (normalizedStatus === "rejected") {
+    return {
+      label: "مرفوض",
+      className: "danger-chip",
+    };
+  }
+
+  return {
+    label: "قيد المراجعة",
+    className: "warning",
+  };
+}
 function formatDate(value) {
   if (!value) return "--";
 
@@ -36,11 +46,6 @@ function formatDate(value) {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
-}
-
-function formatTime(timeStr) {
-  if (!timeStr) return "";
-  return timeStr.length > 5 ? timeStr.slice(0, 5) : timeStr;
 }
 
 function getInitials(name) {
@@ -56,15 +61,14 @@ function getInitials(name) {
 export default function UserProfilePage() {
   const { userId: routeUserId } = useParams();
   const { user, isAdmin } = useAuth();
-  const { bookings } = useBookings();
+
   const {
     getProfile,
-    fetchProfile,
     upsertProfile,
     trainingRegistrations,
+    refreshAttendance,
     adjustPoints,
     updateTrainingStatus,
-    isLoadingProfile,
   } = useUserProfiles();
 
   const targetUserId = routeUserId ?? user?.id;
@@ -72,23 +76,12 @@ export default function UserProfilePage() {
   const isOwner = user?.id === targetUserId;
   const canView = Boolean(profile && (isOwner || isAdmin));
 
-  const userBookings = useMemo(
-    () =>
-      bookings
-        .filter((booking) => booking.userId === targetUserId)
-        .sort((a, b) =>
-          String(b.createdAt ?? `${b.date}T${b.startTime}`).localeCompare(
-            String(a.createdAt ?? `${a.date}T${a.startTime}`)
-          )
-        ),
-    [bookings, targetUserId]
-  );
-
+ 
   const userRegistrations = useMemo(
     () =>
       trainingRegistrations
         .filter((registration) => registration.userId === targetUserId)
-        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     [targetUserId, trainingRegistrations]
   );
 
@@ -105,10 +98,39 @@ export default function UserProfilePage() {
   const [pointsNote, setPointsNote] = useState("");
   const [pointsMessage, setPointsMessage] = useState("");
   const [previewImage, setPreviewImage] = useState(null);
+  const [attendanceHistory, setAttendanceHistory] = useState([]);
+  const [attendanceError, setAttendanceError] = useState("");
+  const [isAttendanceLoading, setIsAttendanceLoading] = useState(true);
+  const [reviewingRegistrationId, setReviewingRegistrationId] = useState(null);
+
+  useEffect(() => {
+    let isActive = true;
+    setIsAttendanceLoading(true);
+    refreshAttendance({ userId: targetUserId })
+      .then((records) => {
+        if (isActive) {
+          setAttendanceHistory(records);
+          setAttendanceError("");
+        }
+      })
+      .catch((requestError) => {
+        if (isActive) {
+          setAttendanceError(requestError.message);
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsAttendanceLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [refreshAttendance, targetUserId]);
 
   useEffect(() => {
     if (!profile) {
-      if (isAdmin && targetUserId) fetchProfile(targetUserId);
       return;
     }
 
@@ -130,16 +152,6 @@ export default function UserProfilePage() {
   ]);
 
   if (!canView) {
-    if (isLoadingProfile) {
-      return (
-        <div className="page section">
-          <div className="empty-state">
-            <h2>جاري تحميل الملف الشخصي...</h2>
-          </div>
-        </div>
-      );
-    }
-
     return (
       <div className="page section">
         <div className="empty-state">
@@ -152,88 +164,124 @@ export default function UserProfilePage() {
       </div>
     );
   }
+const approvedRegistrationCount = userRegistrations.filter(
+  (registration) =>
+    String(registration.status ?? "").toLowerCase() === "approved"
+).length;
 
-  const trainingPendingCount = userRegistrations.filter(
-    (r) => String(r.status ?? "").toLowerCase() === "pending"
-  ).length;
-  const trainingApprovedCount = userRegistrations.filter(
-    (r) => String(r.status ?? "").toLowerCase() === "approved"
-  ).length;
+const pendingRegistrationCount = userRegistrations.filter(
+  (registration) =>
+    String(registration.status ?? "").toLowerCase() === "pending"
+).length;
 
-  async function saveProfile(event) {
-    event.preventDefault();
-    setProfileError("");
-    setProfileMessage("");
+async function saveProfile(event) {
+  event.preventDefault();
 
-    const age = Number(editForm.age);
+  setProfileError("");
+  setProfileMessage("");
 
-    if (editForm.name.trim().length < 2) {
-      setProfileError("اكتب الاسم بشكل صحيح.");
-      return;
-    }
+  const age = Number(editForm.age);
 
-    if (editForm.age && (!Number.isInteger(age) || age < 5 || age > 100)) {
-      setProfileError("اكتب سن صحيح من 5 إلى 100 سنة.");
-      return;
-    }
-
-    try {
-      const formData = new FormData();
-      formData.append("name", editForm.name.trim());
-      formData.append("phone", editForm.phone.trim());
-      formData.append("age", editForm.age ? String(age) : "");
-
-      if (editForm.preferredSport) {
-        formData.append("preferredSport", editForm.preferredSport);
-      }
-
-      if (profileImageFile) {
-        const imageError = validateImageFile(profileImageFile, "الصورة الشخصية");
-
-        if (imageError) {
-          setProfileError(imageError);
-          return;
-        }
-
-        formData.append("profileImage", profileImageFile);
-      }
-
-      await upsertProfile(targetUserId, formData);
-
-      setProfileImageFile(null);
-      setProfileMessage("تم تحديث بيانات الصفحة الشخصية.");
-    } catch (error) {
-      setProfileError(error.message ?? "تعذر تحديث البيانات.");
-    }
+  if (editForm.name.trim().length < 2) {
+    setProfileError("اكتب الاسم بشكل صحيح.");
+    return;
   }
 
-  async function changePoints(direction) {
-    setPointsMessage("");
-
-    try {
-      const amount = Math.abs(Number(pointsAmount)) * direction;
-      const updated = await adjustPoints({
-        userId: targetUserId,
-        amount,
-        note: pointsNote,
-      });
-
-      setPointsMessage(`تم تحديث الرصيد إلى ${updated.points} نقطة.`);
-      setPointsNote("");
-    } catch (error) {
-      setPointsMessage(error.message ?? "تعذر تعديل النقاط.");
-    }
+  if (
+    editForm.age &&
+    (!Number.isInteger(age) || age < 5 || age > 100)
+  ) {
+    setProfileError("اكتب سن صحيح من 5 إلى 100 سنة.");
+    return;
   }
+
+  try {
+    if (profileImageFile) {
+      const imageError = validateImageFile(
+        profileImageFile,
+        "الصورة الشخصية"
+      );
+
+      if (imageError) {
+        setProfileError(imageError);
+        return;
+      }
+    }
+
+    await upsertProfile(targetUserId, {
+      name: editForm.name.trim(),
+      phone: editForm.phone.trim(),
+      age: editForm.age ? age : "",
+      preferredSport: editForm.preferredSport,
+      ...(profileImageFile ? { profileImage: profileImageFile } : {}),
+    });
+
+    setProfileImageFile(null);
+    setProfileMessage(
+      "تم تحديث بيانات الصفحة الشخصية."
+    );
+  } catch (error) {
+    setProfileError(
+      error instanceof Error
+        ? error.message
+        : "تعذر تحديث البيانات."
+    );
+  }
+}
+
+async function changePoints(direction) {
+  setPointsMessage("");
+
+  try {
+    const amount =
+      Math.abs(Number(pointsAmount)) * direction;
+
+    const updated = await adjustPoints({
+      userId: targetUserId,
+      amount,
+      note: pointsNote,
+    });
+
+    setPointsMessage(
+      `تم تحديث الرصيد إلى ${updated.points} نقطة.`
+    );
+
+    setPointsNote("");
+  } catch (error) {
+    setPointsMessage(
+      error instanceof Error
+        ? error.message
+        : "تعذر تعديل النقاط."
+    );
+  }
+}
+
+async function reviewFromProfile(registrationId, status) {
+  setReviewingRegistrationId(registrationId);
+  setProfileError("");
+  setProfileMessage("");
+  try {
+    await updateTrainingStatus(registrationId, status);
+    setProfileMessage(
+      status === "approved" ? "تم قبول التسجيل." : "تم رفض التسجيل."
+    );
+  } catch (requestError) {
+    setProfileError(requestError.message || "تعذر مراجعة التسجيل.");
+  } finally {
+    setReviewingRegistrationId(null);
+  }
+}
 
   return (
     <div className="page section user-profile-page" dir="rtl">
       <section className="profile-hero-card">
         <div className="profile-avatar-wrap">
-          {profile.profileImage ? (
-            <img src={profile.profileImage} alt={`صورة ${profile.name}`} />
-          ) : (
-            <span>{getInitials(profile.name)}</span>
-          )}
+          <ProtectedImage
+            src={profile.profileImage}
+            alt={`صورة ${profile.name}`}
+            className="profile-avatar-image"
+            fallback={<span>{getInitials(profile.name)}</span>}
+          />
         </div>
 
         <div className="profile-hero-content">
@@ -256,215 +304,191 @@ export default function UserProfilePage() {
         </div>
       </section>
 
-      <section className="profile-stats-grid">
-        <article>
-          <span>🏟️</span>
-          <strong>{userRegistrations.length}</strong>
-          <p>إجمالي طلبات التدريب</p>
-        </article>
-        <article>
-          <span>⏳</span>
-          <strong>{trainingPendingCount}</strong>
-          <p>قيد المراجعة</p>
-        </article>
-        <article>
-          <span>✅</span>
-          <strong>{trainingApprovedCount}</strong>
-          <p>مقبولة</p>
-        </article>
-        <article>
-          <span>🏅</span>
-          <strong>{profile.points}</strong>
-          <p>النقاط الحالية</p>
-        </article>
-      </section>
+     <section className="profile-stats-grid">
+  <article>
+    <span>🏋️</span>
 
-      <section className="profile-panel profile-wide-panel">
-        <div className="profile-panel-heading">
-          <div>
-            <p className="eyebrow">Member Information</p>
-            <h2>معلومات المستخدم</h2>
-          </div>
-        </div>
+    <strong>
+      {userRegistrations.length}
+    </strong>
 
-        <dl className="profile-details-list">
-          <div><dt>👤 الاسم</dt><dd>{profile.name}</dd></div>
-          <div><dt>✉️ الإيميل</dt><dd>{profile.email || "--"}</dd></div>
-          <div><dt>📱 الموبايل</dt><dd>{profile.phone || "--"}</dd></div>
-          <div><dt>🎂 السن</dt><dd>{profile.age ? `${profile.age} سنة` : "--"}</dd></div>
-          <div><dt>🏅 اللعبة المفضلة</dt><dd>{sportLabels[profile.preferredSport] ?? (profile.preferredSport || "--")}</dd></div>
-        </dl>
+    <p>طلبات التمرين</p>
+  </article>
 
-        {isOwner && (
-          <form className="profile-edit-form" onSubmit={saveProfile}>
-            <h3>✏️ تعديل بياناتي</h3>
-            <div className="profile-edit-grid">
-              <label>
-                الاسم
-                <input
-                  value={editForm.name}
-                  onChange={(event) =>
-                    setEditForm({ ...editForm, name: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                رقم الموبايل
-                <input
-                  value={editForm.phone}
-                  onChange={(event) =>
-                    setEditForm({ ...editForm, phone: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                السن
-                <input
-                  type="number"
-                  min="5"
-                  max="100"
-                  value={editForm.age}
-                  onChange={(event) =>
-                    setEditForm({ ...editForm, age: event.target.value })
-                  }
-                />
-              </label>
-              <label>
-                اللعبة المفضلة
-                <select
-                  value={editForm.preferredSport}
-                  onChange={(event) =>
-                    setEditForm({
-                      ...editForm,
-                      preferredSport: event.target.value,
-                    })
-                  }
-                >
-                  <option value="">اختار اللعبة</option>
-                  {Object.entries(sportLabels).map(([value, label]) => (
-                    <option key={value} value={value}>{label}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
+  <article>
+    <span>✅</span>
 
-            <label className="profile-image-input">
-              تحديث الصورة الشخصية
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) =>
-                  setProfileImageFile(event.target.files?.[0] ?? null)
-                }
-              />
-            </label>
+    <strong>
+      {approvedRegistrationCount}
+    </strong>
 
-            {profileError && <p className="profile-error">{profileError}</p>}
-            {profileMessage && <p className="profile-success">{profileMessage}</p>}
+    <p>طلبات مقبولة</p>
+  </article>
 
-            <button className="btn btn-primary" type="submit">
-              حفظ التعديلات
-            </button>
-          </form>
-        )}
-      </section>
+  <article>
+    <span>⏳</span>
 
-      {isAdmin && (
-        <section className="profile-panel profile-wide-panel admin-points-panel">
+    <strong>
+      {pendingRegistrationCount}
+    </strong>
+
+    <p>قيد المراجعة</p>
+  </article>
+
+  <article>
+    <span>🏅</span>
+
+    <strong>{profile.points}</strong>
+
+    <p>النقاط الحالية</p>
+  </article>
+</section>
+
+      <div className="profile-columns">
+        <section className="profile-panel">
           <div className="profile-panel-heading">
             <div>
-              <p className="eyebrow">Admin Only</p>
-              <h2>إدارة نقاط المستخدم</h2>
+              <p className="eyebrow">Member Information</p>
+              <h2>معلومات المستخدم</h2>
             </div>
           </div>
 
-          <label>
-            عدد النقاط
-            <input
-              type="number"
-              min="1"
-              value={pointsAmount}
-              onChange={(event) => setPointsAmount(event.target.value)}
-            />
-          </label>
-          <label>
-            سبب التعديل
-            <input
-              value={pointsNote}
-              onChange={(event) => setPointsNote(event.target.value)}
-              placeholder="مثال: مكافأة انتظام"
-            />
-          </label>
-          <div className="points-actions">
-            <button className="btn btn-primary" type="button" onClick={() => changePoints(1)}>
-              إضافة نقاط
-            </button>
-            <button className="btn btn-danger" type="button" onClick={() => changePoints(-1)}>
-              خصم نقاط
-            </button>
-          </div>
-          {pointsMessage && <p className="points-message">{pointsMessage}</p>}
+          <dl className="profile-details-list">
+            <div><dt>الاسم</dt><dd>{profile.name}</dd></div>
+            <div><dt>الإيميل</dt><dd>{profile.email || "--"}</dd></div>
+            <div><dt>الموبايل</dt><dd>{profile.phone || "--"}</dd></div>
+            <div><dt>السن</dt><dd>{profile.age ? `${profile.age} سنة` : "--"}</dd></div>
+            <div>
+              <dt>اللعبة المفضلة</dt>
+              <dd>{sportLabels[profile.preferredSport] ?? (profile.preferredSport || "--")}</dd>
+            </div>
+          </dl>
+
+          {isOwner && (
+            <form className="profile-edit-form" onSubmit={saveProfile}>
+              <h3>تعديل بياناتي</h3>
+              <div className="profile-edit-grid">
+                <label>
+                  الاسم
+                  <input
+                    value={editForm.name}
+                    onChange={(event) =>
+                      setEditForm({ ...editForm, name: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  رقم الموبايل
+                  <input
+                    value={editForm.phone}
+                    onChange={(event) =>
+                      setEditForm({ ...editForm, phone: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  السن
+                  <input
+                    type="number"
+                    min="5"
+                    max="100"
+                    value={editForm.age}
+                    onChange={(event) =>
+                      setEditForm({ ...editForm, age: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  اللعبة المفضلة
+                  <select
+                    value={editForm.preferredSport}
+                    onChange={(event) =>
+                      setEditForm({
+                        ...editForm,
+                        preferredSport: event.target.value,
+                      })
+                    }
+                  >
+                    <option value="">اختار اللعبة</option>
+                    {Object.entries(sportLabels).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <label className="profile-image-input">
+                تحديث الصورة الشخصية
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0] ?? null;
+                    const imageError = file
+                      ? validateImageFile(file, "الصورة الشخصية")
+                      : null;
+                    if (imageError) {
+                      event.target.value = "";
+                      setProfileImageFile(null);
+                      setProfileError(imageError);
+                      return;
+                    }
+                    setProfileImageFile(file);
+                    setProfileError("");
+                  }}
+                />
+              </label>
+
+              {profileError && <p className="profile-error">{profileError}</p>}
+              {profileMessage && <p className="profile-success">{profileMessage}</p>}
+
+              <button className="btn btn-primary" type="submit">
+                حفظ التعديلات
+              </button>
+            </form>
+          )}
         </section>
-      )}
 
-      <section className="profile-panel profile-wide-panel">
-        <div className="profile-panel-heading">
-          <div>
-            <p className="eyebrow">Booking History</p>
-            <h2>الحجوزات وصور تأكيد الدفع</h2>
-          </div>
-          {isOwner && <Link className="btn btn-primary" to="/courts">حجز جديد</Link>}
-        </div>
+        {isAdmin && (
+          <section className="profile-panel admin-points-panel">
+            <div className="profile-panel-heading">
+              <div>
+                <p className="eyebrow">Admin Only</p>
+                <h2>إدارة نقاط المستخدم</h2>
+              </div>
+            </div>
 
-        {userBookings.length === 0 ? (
-          <div className="empty-state compact-empty">
-            <h3>لا توجد حجوزات حتى الآن</h3>
-          </div>
-        ) : (
-          <div className="profile-bookings-grid">
-            {userBookings.map((booking) => {
-              const status = bookingStatus(booking.status);
-
-              return (
-                <article className="profile-booking-card" key={booking.id}>
-                  <div className="profile-booking-head">
-                    <span className={`chip ${status.className}`}>{status.label}</span>
-                    <small>{booking.date}</small>
-                  </div>
-                  <h3>{booking.courtName}</h3>
-                  <p>{booking.time}</p>
-                  <p>{booking.playersCount || "--"} لاعب</p>
-                  <p>{booking.paymentMethodLabel || "--"}</p>
-                  {booking.paymentReference && (
-                    <p>مرجع الدفع: {booking.paymentReference}</p>
-                  )}
-                  {booking.adminNote && <p className="admin-note-text">{booking.adminNote}</p>}
-                  {booking.paymentProof ? (
-                    <button
-                      className="image-preview-trigger"
-                      type="button"
-                      onClick={() =>
-                        setPreviewImage({
-                          src: booking.paymentProof,
-                          alt: "صورة تأكيد الدفع",
-                        })
-                      }
-                    >
-                      <img
-                        className="profile-proof-image"
-                        src={booking.paymentProof}
-                        alt="صورة تأكيد الدفع"
-                      />
-                    </button>
-                  ) : (
-                    <div className="proof-placeholder">لا توجد صورة دفع</div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+            <label>
+              عدد النقاط
+              <input
+                type="number"
+                min="1"
+                value={pointsAmount}
+                onChange={(event) => setPointsAmount(event.target.value)}
+              />
+            </label>
+            <label>
+              سبب التعديل
+              <input
+                value={pointsNote}
+                onChange={(event) => setPointsNote(event.target.value)}
+                placeholder="مثال: مكافأة انتظام"
+              />
+            </label>
+            <div className="points-actions">
+              <button className="btn btn-primary" type="button" onClick={() => changePoints(1)}>
+                إضافة نقاط
+              </button>
+              <button className="btn btn-danger" type="button" onClick={() => changePoints(-1)}>
+                خصم نقاط
+              </button>
+            </div>
+            {pointsMessage && <p className="points-message">{pointsMessage}</p>}
+          </section>
         )}
-      </section>
+      </div>
+
+
 
       <section className="profile-panel profile-wide-panel">
         <div className="profile-panel-heading">
@@ -479,87 +503,93 @@ export default function UserProfilePage() {
           )}
         </div>
 
+        {!isOwner && profileError && (
+          <p className="profile-error">{profileError}</p>
+        )}
+        {!isOwner && profileMessage && (
+          <p className="profile-success">{profileMessage}</p>
+        )}
+
         {userRegistrations.length === 0 ? (
           <div className="empty-state compact-empty">
             <h3>لا توجد طلبات تمرين</h3>
           </div>
         ) : (
-          <div className="training-reg-grid">
+          <div className="training-history-grid">
             {userRegistrations.map((registration) => {
               const status = registrationStatus(registration.status);
 
               return (
-                <article className="training-reg-card" key={registration.id}>
-                  <div className="training-reg-head">
-                    <div className="training-reg-sport">
-                      <span className="training-reg-icon">🏋️</span>
-                      <div>
-                        <strong>{registration.sportName ?? sportLabels[registration.sportType] ?? registration.sportType}</strong>
-                        <span>{registration.courtName}</span>
-                      </div>
-                    </div>
+                <article className="training-history-card" key={registration.id}>
+                  <div className="training-history-copy">
                     <span className={`chip ${status.className}`}>{status.label}</span>
-                  </div>
-
-                  <div className="training-reg-body">
-                    <div className="training-reg-info">
-                      <div className="training-reg-dl">
-                        {registration.assignedCoachName && (
-                          <div><dt>الكابتن</dt><dd>{registration.assignedCoachName}</dd></div>
-                        )}
-                        {registration.assignedDate && (
-                          <div><dt>الموعد</dt><dd>{registration.assignedDate} {registration.assignedTime ? formatTime(registration.assignedTime) : ""}</dd></div>
-                        )}
-                        <div><dt>العمر</dt><dd>{registration.age} سنة</dd></div>
-                        <div><dt>الدفع</dt><dd>{registration.paymentMethod}</dd></div>
-                        {registration.trainingPrice && (
-                          <div><dt>القيمة</dt><dd>{registration.trainingPrice} ج.م</dd></div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="training-reg-images">
-                      {registration.profileImageUrl && (
-                        <div className="training-reg-avatar">
-                          <img src={registration.profileImageUrl} alt="صورة اللاعب" />
-                        </div>
-                      )}
-                      {registration.paymentProofImageUrl && (
-                        <button
-                          className="training-reg-proof"
-                          type="button"
-                          onClick={() =>
-                            setPreviewImage({
-                              src: registration.paymentProofImageUrl,
-                              alt: "إثبات الدفع",
-                            })
-                          }
-                        >
-                          <img src={registration.paymentProofImageUrl} alt="إثبات الدفع" />
-                          <span>إثبات الدفع</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="training-reg-footer">
+                    <h3>{registration.sportName ?? sportLabels[registration.sportType] ?? registration.sportType}</h3>
+                    {registration.assignedCoachName && (
+  <p>
+    الكابتن: {registration.assignedCoachName}
+  </p>
+)}
+                    {registration.courtName && <p>الملعب: {registration.courtName}</p>}
+                    <p>العمر: {registration.age} سنة</p>
+                    <p>الدفع: {registration.paymentMethod}</p>
+                    <p>حالة الدفع: {registration.paymentStatus ?? "--"}</p>
+                    {registration.trainingPrice && <p>القيمة: {registration.trainingPrice} ج.م</p>}
+                    <p>مرجع العملية: {registration.transactionReference}</p>
                     <small>{formatDate(registration.createdAt)}</small>
-                    <span className="training-reg-ref">مرجع: {registration.transactionReference}</span>
                   </div>
 
-                  {isAdmin && String(registration.status ?? "").toLowerCase() === "pending" && (
+                 <div className="training-history-images">
+  {registration.profileImageUrl && (
+    <div className="training-profile-image">
+      <ProtectedImage
+        src={registration.profileImageUrl}
+        alt={`صورة ${registration.participantName}`}
+      />
+
+      <span>اللاعب</span>
+    </div>
+  )}
+
+  {registration.paymentProofImageUrl && (
+    <button
+      className="training-payment-trigger"
+      type="button"
+      onClick={() =>
+        setPreviewImage({
+          src: registration.paymentProofImageUrl,
+          alt: `إثبات دفع ${registration.participantName}`,
+          isProtected: true,
+        })
+      }
+    >
+      <ProtectedImage
+        src={registration.paymentProofImageUrl}
+        alt={`إثبات دفع ${registration.participantName}`}
+        className="profile-proof-image"
+      />
+
+      <span>إثبات الدفع</span>
+      <small>اضغط لعرض الفاتورة كاملة</small>
+    </button>
+  )}
+</div>
+
+                 {isAdmin &&
+  String(registration.status).toLowerCase() === "pending" && (
                     <div className="training-admin-actions">
                       <button
                         className="btn btn-primary"
                         type="button"
-                        onClick={() => updateTrainingStatus(registration.id, "Approved")}
+                        disabled={reviewingRegistrationId === registration.id}
+                        onClick={() => reviewFromProfile(registration.id, "approved")}
                       >
                         قبول
                       </button>
                       <button
                         className="btn btn-danger"
                         type="button"
-                        onClick={() => updateTrainingStatus(registration.id, "Rejected")}
+                        disabled={reviewingRegistrationId === registration.id}
+                        onClick={() => reviewFromProfile(registration.id, "rejected")}
                       >
                         رفض
                       </button>
@@ -568,6 +598,43 @@ export default function UserProfilePage() {
                 </article>
               );
             })}
+          </div>
+        )}
+      </section>
+
+      <section className="profile-panel profile-wide-panel">
+        <div className="profile-panel-heading">
+          <div>
+            <p className="eyebrow">Training Attendance</p>
+            <h2>سجل الحضور</h2>
+          </div>
+        </div>
+
+        {isAttendanceLoading ? (
+          <p className="muted-paragraph">جاري تحميل سجل الحضور...</p>
+        ) : attendanceError ? (
+          <p className="profile-error">{attendanceError}</p>
+        ) : attendanceHistory.length === 0 ? (
+          <p className="muted-paragraph">لا يوجد سجل حضور بعد.</p>
+        ) : (
+          <div className="points-history-list">
+            {attendanceHistory.map((attendance) => (
+              <article key={attendance.id}>
+                <strong className={
+                  String(attendance.status).toLowerCase() === "present"
+                    ? "points-positive"
+                    : "points-negative"
+                }>
+                  {attendance.status}
+                </strong>
+                <div>
+                  <p>{attendance.courtName ?? "--"} · {attendance.sessionDate}</p>
+                  <small>
+                    {attendance.sessionTime ?? "--"} · {attendance.coachName ?? "--"}
+                  </small>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </section>
@@ -619,11 +686,22 @@ export default function UserProfilePage() {
             >
               ×
             </button>
-            <img src={previewImage.src} alt={previewImage.alt} />
-            <p>{previewImage.alt}</p>
-          </div>
+           {previewImage.isProtected ? (
+            <ProtectedImage
+              src={previewImage.src}
+              alt={previewImage.alt}
+              className="payment-proof-image"
+            />
+          ) : (
+            <img
+              src={previewImage.src}
+              alt={previewImage.alt}
+              className="payment-proof-image"
+            />
+          )}
         </div>
-      )}
-    </div>
-  );
+      </div>
+    )}
+  </div>
+);
 }

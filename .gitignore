@@ -6,13 +6,7 @@ dist/
 .env.test.local
 .env.production.local
 .DS_Store
-@"
-node_modules/
-dist/
-.env
 .env.*
 !.env.example
 *.log
 .vscode/
-.DS_Store
-"@ | Set-Content .gitignore

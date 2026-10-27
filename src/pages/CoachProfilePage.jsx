@@ -1,48 +1,54 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { getCoach as getFallbackCoach, getTrainingSport } from "../data/trainingCatalog.js";
-import { getCoach } from "../services/coachService.js";
-import { getCourt as getFallbackCourt, getCourtTrainingSportId } from "../data/courts.js";
-import { getCourt } from "../services/courtService.js";
+import { getCourtTrainingSportId } from "../data/courts.js";
+import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
+import { fetchCoachDetails } from "../services/catalog.js";
 import "./TrainingCatalog.css";
 
 export default function CoachProfilePage() {
   const { coachId } = useParams();
   const [searchParams] = useSearchParams();
+  const { findCourt, isCourtsLoading, courtsError, refreshCourts } = useCatalog();
   const [coach, setCoach] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [coachError, setCoachError] = useState("");
+  const [isCoachLoading, setIsCoachLoading] = useState(true);
   const sportId = searchParams.get("sport") || coach?.sportId;
   const courtId = searchParams.get("court") || "";
-  const sport = getTrainingSport(sportId);
-  const [court, setCourt] = useState(null);
+  const court = findCourt(courtId);
 
   useEffect(() => {
-    let cancelled = false;
-
-    getCoach(coachId)
-      .then((data) => { if (!cancelled) setCoach(data); })
-      .catch(() => {
-        const fallback = getFallbackCoach(coachId);
-        if (!cancelled) setCoach(fallback ?? null);
+    let isActive = true;
+    setIsCoachLoading(true);
+    setCoachError("");
+    fetchCoachDetails(coachId)
+      .then((result) => {
+        if (isActive) setCoach(result);
       })
-      .finally(() => { if (!cancelled) setIsLoading(false); });
+      .catch((error) => {
+        if (isActive) {
+          setCoach(null);
+          setCoachError(error instanceof Error ? error.message : "تعذر تحميل بيانات الكابتن.");
+        }
+      })
+      .finally(() => {
+        if (isActive) setIsCoachLoading(false);
+      });
+    return () => {
+      isActive = false;
+    };
+  }, [coachId]);
 
-    if (courtId) {
-      getCourt(courtId)
-        .then((data) => { if (!cancelled) setCourt(data); })
-        .catch(() => { if (!cancelled) setCourt(getFallbackCourt(courtId)); });
-    }
+  const sport = getTrainingSportForCourt(sportId, court);
 
-    return () => { cancelled = true; };
-  }, [coachId, courtId]);
+  const courtMatchesSport =
+    court && sport && getCourtTrainingSportId(court) === sport.id;
 
-  const courtMatchesSport = court && sport && getCourtTrainingSportId(court) === sport.id;
-
-  if (isLoading) {
+  if (isCoachLoading || (courtId && isCourtsLoading && !court)) {
     return (
       <div className="training-catalog-page" dir="rtl">
         <div className="training-catalog-empty">
-          <h1>جاري تحميل بيانات الكابتن...</h1>
+          <h1>جاري تحميل بيانات الكابتن والملعب...</h1>
         </div>
       </div>
     );
@@ -52,7 +58,13 @@ export default function CoachProfilePage() {
     return (
       <div className="training-catalog-page" dir="rtl">
         <div className="training-catalog-empty">
-          <h1>بيانات الكابتن أو الملعب غير مكتملة</h1>
+          <h1>{coachError || courtsError ? "تعذر تحميل بيانات الكابتن أو الملعب" : "بيانات الكابتن أو الملعب غير مكتملة"}</h1>
+          {(coachError || courtsError) && <p>{coachError || courtsError}</p>}
+          {courtsError && (
+            <button className="training-action-button" type="button" onClick={refreshCourts}>
+              إعادة تحميل الملاعب
+            </button>
+          )}
           <p>اختار الملعب أولًا، وبعدها افتح الكباتن المتاحين للتدريب عليه.</p>
           <Link className="training-action-button" to="/courts">
             الرجوع للملاعب
@@ -79,7 +91,7 @@ export default function CoachProfilePage() {
           <h1>{coach.name}</h1>
           <p>{coach.bio}</p>
           <div className="coach-profile-chips">
-            {(coach.specialties ?? []).map((specialty) => (
+            {coach.specialties.map((specialty) => (
               <span key={specialty}>{specialty}</span>
             ))}
           </div>
@@ -111,7 +123,7 @@ export default function CoachProfilePage() {
             <p className="coach-profile-eyebrow">CHAMPIONSHIPS</p>
             <h2>البطولات والإنجازات</h2>
             <div className="coach-achievements-list">
-              {(coach.championships ?? []).map((championship, index) => (
+              {coach.championships.map((championship, index) => (
                 <div key={championship}>
                   <span>🏆</span>
                   <div>
@@ -127,7 +139,7 @@ export default function CoachProfilePage() {
             <p className="coach-profile-eyebrow">EXPERIENCE</p>
             <h2>الخبرات العملية</h2>
             <div className="coach-timeline">
-              {(coach.experience ?? []).map((item) => (
+              {coach.experience.map((item) => (
                 <div key={`${item.place}-${item.period}`}>
                   <span />
                   <div>
@@ -144,7 +156,7 @@ export default function CoachProfilePage() {
             <p className="coach-profile-eyebrow">CERTIFICATES</p>
             <h2>الشهادات والدورات</h2>
             <div className="coach-certificates-grid">
-              {(coach.certificates ?? []).map((certificate) => (
+              {coach.certificates.map((certificate) => (
                 <div key={certificate}>
                   <span>✓</span>
                   <strong>{certificate}</strong>
@@ -170,7 +182,7 @@ export default function CoachProfilePage() {
 
           <div className="coach-selected-slot">
             <small>الملعب</small>
-            <strong>{court.name}</strong>
+            <strong>{court.name.ar}</strong>
           </div>
 
           <div className="coach-selected-slot">

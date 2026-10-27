@@ -2,14 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useUserProfiles } from "../context/UserProfileContext.jsx";
-import { getCourt as getFallbackCourt, getCourtTrainingSportId } from "../data/courts.js";
-import { getTrainingSport } from "../data/trainingCatalog.js";
-import { getCourt } from "../services/courtService.js";
+import { getCourtTrainingSportId } from "../data/courts.js";
+import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
 
-import {
-  validateImageFile,
-} from "../utils/imageUtils.js";
-import { convertImageToJpeg } from "../utils/convertImageToJpeg.js";
+import { validateImageFile } from "../utils/imageUtils.js";
 import "./TrainingRegistrationPage.css";
 
 const paymentMethods = [
@@ -34,38 +31,24 @@ function useImagePreview(file) {
 
   return preview;
 }
+        
+
+
 
 export default function TrainingRegistrationPage() {
   const navigate = useNavigate();
   const { sportId } = useParams();
   const [searchParams] = useSearchParams();
   const courtId = searchParams.get("court") || "";
+  const {
+    findCourt,
+    isCourtsLoading,
+    courtsError,
+    refreshCourts,
+  } = useCatalog();
 
-  const sport = getTrainingSport(sportId);
-  const [court, setCourt] = useState(null);
-  const [apiCourt, setApiCourt] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    getCourt(courtId)
-      .then((data) => {
-        if (!cancelled) {
-          setApiCourt(data);
-          setCourt(data);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          const fallback = getFallbackCourt(courtId);
-          setApiCourt(null);
-          setCourt(fallback);
-        }
-      });
-
-    return () => { cancelled = true; };
-  }, [courtId]);
-
+  const court = findCourt(courtId);
+  const sport = getTrainingSportForCourt(sportId, court);
   const courtMatchesSport =
     court && sport && getCourtTrainingSportId(court) === sport.id;
 
@@ -79,11 +62,13 @@ export default function TrainingRegistrationPage() {
     paymentMethod: "",
     transactionReference: "",
   });
+  const [profileImage, setProfileImage] = useState(null);
   const [paymentProofImage, setPaymentProofImage] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const profilePreview = useImagePreview(profileImage);
   const paymentPreview = useImagePreview(paymentProofImage);
 
   function handleInputChange(event) {
@@ -93,48 +78,34 @@ export default function TrainingRegistrationPage() {
     setSuccess("");
   }
 
-  async function handleImageChange(event, setter, label) {
-    const selectedFile = event.target.files?.[0] ?? null;
+function handleImageChange(event, setter, label) {
+  const selectedFile = event.target.files?.[0] ?? null;
+  setter(null);
+  setError("");
+  setSuccess("");
 
-    if (!selectedFile) {
-      setter(null);
-      return;
-    }
-
-    try {
-      setError("");
-      setSuccess("");
-
-      const convertedFile = await convertImageToJpeg(selectedFile);
-      const validationError = validateImageFile(convertedFile, label);
-
-      if (validationError) {
-        event.target.value = "";
-        setter(null);
-        setError(validationError);
-        return;
-      }
-
-      setter(convertedFile);
-    } catch (error) {
-      event.target.value = "";
-      setter(null);
-
-      setError(
-        error instanceof Error
-          ? error.message
-          : "تعذر تجهيز الصورة."
-      );
-    }
+  if (!selectedFile) {
+    return;
   }
+
+  const validationError = validateImageFile(selectedFile, label);
+  if (validationError) {
+    event.target.value = "";
+    setError(validationError);
+    return;
+  }
+
+  setter(selectedFile);
+}
 
   function validateForm() {
     if (!sport || !court || !courtMatchesSport) {
       return "اختار الملعب قبل التسجيل.";
     }
 
-    if (form.participantName.trim().length < 2) {
-      return "اكتب اسم اللاعب بشكل صحيح.";
+    const participantName = form.participantName.trim();
+    if (participantName.length < 2 || participantName.length > 150) {
+      return "اسم اللاعب يجب أن يكون من 2 إلى 150 حرفًا.";
     }
 
     const age = Number(form.age);
@@ -155,7 +126,26 @@ export default function TrainingRegistrationPage() {
       return "صورة إثبات الدفع مطلوبة.";
     }
 
-    return validateImageFile(paymentProofImage, "صورة إثبات الدفع");
+    const profileImageError = profileImage
+      ? validateImageFile(profileImage, "الصورة الشخصية")
+      : null;
+    if (profileImageError) {
+      return profileImageError;
+    }
+
+    const proofImageError = validateImageFile(paymentProofImage, "صورة إثبات الدفع");
+    if (proofImageError) {
+      return proofImageError;
+    }
+
+    if (
+      (profileImage?.size ?? 0) + paymentProofImage.size >
+      12 * 1024 * 1024
+    ) {
+      return "إجمالي حجم الصور لا يمكن أن يتجاوز 12 ميجابايت.";
+    }
+
+    return null;
   }
 
   async function handleSubmit(event) {
@@ -163,7 +153,9 @@ export default function TrainingRegistrationPage() {
     setError("");
     setSuccess("");
 
-    const returnUrl = `/training/register/${sportId}?court=${encodeURIComponent(courtId)}`;
+    const returnUrl = `/training/register/${sportId}?court=${encodeURIComponent(
+      courtId
+    )}`;
 
     if (!user || !accessToken) {
       navigate("/login", {
@@ -183,24 +175,31 @@ export default function TrainingRegistrationPage() {
     try {
       setIsSubmitting(true);
 
-      const formData = new FormData();
-      formData.append("courtId", apiCourt?.id ?? court.id);
-      formData.append("participantName", form.participantName.trim());
-      formData.append("age", String(Number(form.age)));
-      formData.append("phone", existingProfile?.phone ?? user.phone ?? "");
-      formData.append("paymentMethod", form.paymentMethod);
-      formData.append("transactionReference", form.transactionReference.trim());
-
-      if (paymentProofImage) {
-        formData.append("paymentProofImage", paymentProofImage);
+      const registrationForm = new FormData();
+      registrationForm.append("courtId", court.id);
+      registrationForm.append("participantName", form.participantName.trim());
+      registrationForm.append("age", String(Number(form.age)));
+      registrationForm.append("paymentMethod", form.paymentMethod);
+      registrationForm.append(
+        "transactionReference",
+        form.transactionReference.trim()
+      );
+      const phone = existingProfile?.phone ?? user.phone ?? "";
+      if (phone) {
+        registrationForm.append("phone", phone);
       }
+      if (profileImage) {
+        registrationForm.append("profileImage", profileImage);
+      }
+      registrationForm.append("paymentProofImage", paymentProofImage);
 
-      await submitTrainingRegistration(formData);
+      await submitTrainingRegistration(registrationForm);
 
       setSuccess(
         "تم إرسال طلب التدريب للإدارة بنجاح. الإدارة هتحدد الكابتن والموعد النهائي بعد مراجعة الطلب."
       );
       setPaymentProofImage(null);
+      setProfileImage(null);
 
       window.setTimeout(() => {
         navigate("/profile", { replace: true });
@@ -216,6 +215,16 @@ export default function TrainingRegistrationPage() {
     }
   }
 
+  if (courtId && isCourtsLoading && !court) {
+    return (
+      <main className="training-registration-page" dir="rtl">
+        <section className="training-registration-missing">
+          <h1>جاري تحميل بيانات الملعب...</h1>
+        </section>
+      </main>
+    );
+  }
+
   if (!sport || !court || !courtMatchesSport) {
     return (
       <main className="training-registration-page" dir="rtl">
@@ -225,6 +234,12 @@ export default function TrainingRegistrationPage() {
             التسجيل يبدأ من صفحة الملاعب. اختار الملعب، وبعدها افتح تفاصيل
             التدريب واستكمل التسجيل.
           </p>
+          {courtsError && <p className="profile-error">{courtsError}</p>}
+          {courtsError && (
+            <button className="registration-primary-button" type="button" onClick={refreshCourts}>
+              إعادة تحميل الملاعب
+            </button>
+          )}
           <Link className="registration-primary-button" to="/courts">
             الرجوع للملاعب
           </Link>
@@ -246,7 +261,8 @@ export default function TrainingRegistrationPage() {
           <span>K-HUB TRAINING REQUEST</span>
           <h1>استكمال تسجيل التدريب</h1>
           <p>
-            راجع الملعب واللعبة، ثم أدخل بيانات اللاعب والدفع.
+            راجع الملعب واللعبة، ثم أدخل بيانات اللاعب والدفع. الكابتن والموعد
+            النهائي تحددهما الإدارة بعد مراجعة الطلب.
           </p>
         </header>
 
@@ -257,14 +273,16 @@ export default function TrainingRegistrationPage() {
               <small>اللعبة المختارة</small>
               <strong>{sport.name}</strong>
               <span>
-                {sport.duration} دقيقة • {sport.level}
+                {sport.duration != null && sport.level
+                  ? `${sport.duration} دقيقة • ${sport.level}`
+                  : sport.englishName}
               </span>
             </div>
           </div>
 
           <div className="training-selection-detail">
             <small>الملعب</small>
-            <strong>{court.name?.ar ?? court.name}</strong>
+            <strong>{court.name.ar}</strong>
           </div>
 
           <div className="training-selection-detail">
@@ -274,9 +292,18 @@ export default function TrainingRegistrationPage() {
 
           <div className="training-selection-detail">
             <small>قيمة التدريب</small>
-            <strong>{sport.price} ج.م</strong>
+            <strong>{sport.price == null ? "غير معلنة" : `${sport.price} ج.م`}</strong>
           </div>
         </section>
+
+        <div className="registration-schedule-notice">
+          <strong>الكابتن والمواعيد تحددهما الإدارة</strong>
+          <span>
+            المواعيد والكباتن المعروضين في صفحة التفاصيل للمشاهدة فقط. الإدارة
+            هتختار الكابتن والموعد المتاح وتؤكدهما معاك بعد مراجعة التسجيل
+            والدفع.
+          </span>
+        </div>
 
         <form
           className="training-registration-form"
@@ -319,6 +346,20 @@ export default function TrainingRegistrationPage() {
               </label>
             </div>
 
+            <FileUploadField
+              title="الصورة الشخصية"
+              description={
+                existingProfile?.profileImage
+                  ? "اختار صورة جديدة أو احتفظ بالصورة الحالية."
+                  : "ارفع صورة واضحة للاعب."
+              }
+              inputName="profileImage"
+              preview={profilePreview || existingProfile?.profileImage || null}
+              variant="profile"
+              onChange={(event) =>
+                handleImageChange(event, setProfileImage, "الصورة الشخصية")
+              }
+            />
           </section>
 
           <section className="registration-form-section">
@@ -420,9 +461,9 @@ function FileUploadField({
        <input
         type="file"
         name={inputName}
-        accept="image/*,.heic,.heif"
+        accept="image/jpeg,image/png,image/webp"
         onChange={onChange}
-      />
+/>
 
         {safePreview ? (
           <img

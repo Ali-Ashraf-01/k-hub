@@ -1,30 +1,28 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { courts as fallbackCourts, paymentMethods } from "../data/courts.js";
+import { paymentMethods } from "../data/courts.js";
 import CourtCard from "../components/CourtCard.jsx";
-import { getCourts } from "../services/courtService.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useCatalog } from "../context/CatalogContext.jsx";
 
 export default function HomePage() {
   const { t, pick } = useLanguage();
-  const [courts, setCourts] = useState([]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    getCourts()
-      .then((data) => {
-        if (!cancelled) setCourts(data);
-      })
-      .catch(() => {
-        if (!cancelled) setCourts(fallbackCourts);
-      });
-
-    return () => { cancelled = true; };
-  }, []);
-
+  const {
+    courts,
+    isCourtsLoading,
+    courtsError,
+    refreshCourts,
+  } = useCatalog();
   const featuredCourts = courts.slice(0, 3);
+  const sports = courts.map((court) => ({
+    id: court.id,
+    icon: court.icon,
+    type: pick(court.typeLabel),
+  }));
   const sportCards = [...new Map(courts.map((court) => [court.type, court])).values()];
+  const featuredSports = [...new Map(sports.map((sport) => [sport.type, sport])).values()];
+  const trainingPaymentMethods = paymentMethods.filter(
+    (method) => method.id === "instapay" || method.id === "vodafone-cash"
+  );
 
   return (
     <div className="page">
@@ -47,8 +45,8 @@ export default function HomePage() {
           </div>
 
           <div className="hero-sports-strip" aria-label="Available sports">
-            {sportCards.map((court) => (
-              <span key={court.id}>{court.icon} {pick(court.typeLabel)}</span>
+            {featuredSports.map((sport) => (
+              <span key={sport.id}>{sport.icon} {sport.type}</span>
             ))}
           </div>
         </div>
@@ -118,8 +116,17 @@ export default function HomePage() {
           </div>
         </div>
 
+        {courtsError && (
+          <p className="profile-error">{courtsError}</p>
+        )}
         <div className="sports-showcase-grid">
-          {sportCards.map((court) => (
+          {isCourtsLoading ? (
+            <p>جاري تحميل الرياضات والملاعب...</p>
+          ) : courtsError ? (
+            <button className="btn btn-light" type="button" onClick={refreshCourts}>
+              إعادة تحميل الملاعب
+            </button>
+          ) : sportCards.map((court) => (
             <Link
               key={court.type}
               className="sport-showcase-card"
@@ -144,7 +151,7 @@ export default function HomePage() {
         </div>
 
         <div className="payment-grid">
-          {paymentMethods.map((method) => (
+          {trainingPaymentMethods.map((method) => (
             <article
               className="payment-card"
               key={method.id}
@@ -172,7 +179,19 @@ export default function HomePage() {
         </div>
 
         <div className="cards-grid">
-          {featuredCourts.map((court) => (
+          {isCourtsLoading ? (
+            <div className="empty-state">
+              <h2>جاري تحميل الملاعب...</h2>
+            </div>
+          ) : courtsError ? (
+            <div className="empty-state">
+              <h2>تعذر تحميل الملاعب</h2>
+              <p>{courtsError}</p>
+              <button className="btn btn-primary" type="button" onClick={refreshCourts}>
+                إعادة المحاولة
+              </button>
+            </div>
+          ) : featuredCourts.map((court) => (
             <CourtCard key={court.id} court={court} />
           ))}
         </div>

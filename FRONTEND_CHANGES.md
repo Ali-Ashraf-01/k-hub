@@ -15,20 +15,18 @@
 
 - Added `/notifications` as a protected user page.
 - Added a notification bell in the navbar with an unread badge.
-- Training approval/rejection creates a user notification.
-- Booking approval/rejection creates a user notification.
 - Users can filter unread notifications, mark all as read, open, delete, or clear notifications.
-- The current demo stores notifications in `localStorage`. Production use across devices requires a backend database and SignalR/Web Push.
+- Notification inbox and unread count use the backend API.
+- SignalR connects to `/hubs/notifications` and handles `NotificationReceived` events carrying the notification DTO.
 
 ## Coach selection removed
 - Coach cards and CV pages are now view-only.
 - Users can register without selecting a coach.
 - The administration assigns the coach and final appointment after reviewing the request.
 - Coach cards were made smaller and more compact.
+- Coach cards and profiles load active coach data from the backend API.
 
 
 ## Court catalog update
-- Removed Padel Court 2.
-- Removed Football, Volta, and Bad Ball courts.
-- Added a full Handball court entry linked to the Handball training flow.
-- Remaining court catalog: Padel Court 1, Basketball, Handball, and Tennis.
+- Public court cards and detail pages load the active court catalog from the backend API.
+- Training registration uses the backend court GUID returned by the catalog.

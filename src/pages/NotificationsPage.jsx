@@ -33,8 +33,11 @@ export default function NotificationsPage() {
     markAllAsRead,
     removeNotification,
     clearMyNotifications,
+    error,
+    isLoading,
   } = useNotifications();
   const [filter, setFilter] = useState("all");
+  const [actionError, setActionError] = useState("");
 
   const visibleNotifications = useMemo(
     () =>
@@ -44,9 +47,22 @@ export default function NotificationsPage() {
     [filter, userNotifications]
   );
 
-  function openNotification(notification) {
-    markAsRead(notification.id);
-    navigate(notification.link || "/profile");
+  async function runAction(action) {
+    setActionError("");
+    try {
+      await action();
+      return true;
+    } catch (requestError) {
+      setActionError(requestError.message || "تعذر تنفيذ العملية.");
+      return false;
+    }
+  }
+
+  async function openNotification(notification) {
+    const markedRead = await runAction(() => markAsRead(notification.id));
+    if (markedRead) {
+      navigate(notification.link || "/profile");
+    }
   }
 
   return (
@@ -99,7 +115,7 @@ export default function NotificationsPage() {
               <button
                 type="button"
                 className="notifications-text-button"
-                onClick={markAllAsRead}
+                onClick={() => runAction(markAllAsRead)}
               >
                 تعليم الكل كمقروء
               </button>
@@ -109,7 +125,7 @@ export default function NotificationsPage() {
               <button
                 type="button"
                 className="notifications-text-button danger"
-                onClick={clearMyNotifications}
+                onClick={() => runAction(clearMyNotifications)}
               >
                 مسح الكل
               </button>
@@ -117,7 +133,20 @@ export default function NotificationsPage() {
           </div>
         </div>
 
-        {visibleNotifications.length === 0 ? (
+        {(actionError || error) && (
+          <p className="profile-error">{actionError || error}</p>
+        )}
+
+        {isLoading && userNotifications.length === 0 ? (
+          <div className="notifications-empty">
+            <h2>جاري تحميل الإشعارات...</h2>
+          </div>
+        ) : error && userNotifications.length === 0 ? (
+          <div className="notifications-empty">
+            <h2>تعذر تحميل الإشعارات</h2>
+            <p>{error}</p>
+          </div>
+        ) : visibleNotifications.length === 0 ? (
           <div className="notifications-empty">
             <div aria-hidden="true">🔔</div>
             <h2>
@@ -169,7 +198,7 @@ export default function NotificationsPage() {
                   type="button"
                   className="notification-delete-button"
                   aria-label="حذف الإشعار"
-                  onClick={() => removeNotification(notification.id)}
+                  onClick={() => runAction(() => removeNotification(notification.id))}
                 >
                   ×
                 </button>
