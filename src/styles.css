@@ -1,5 +1,37 @@
 /* Design tokens are defined in design-tokens.css */
 
+/* ===== Tournaments redesign ===== */
+.tournament-featured-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  margin-block-end: 20px;
+}
+.tournament-progress {
+  margin-block: 12px;
+}
+.tournament-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.tournament-progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+.tournament-countdown {
+  color: var(--accent);
+  font-weight: 700;
+}
+.tournament-card .court-image-wrap {
+  aspect-ratio: 16 / 9;
+}
+
 /* ===== Courts redesign ===== */
 .court-image-16x9 {
   aspect-ratio: 16 / 9;

@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import { Users } from "lucide-react";
 import { getCourtTrainingSportId } from "../data/courts.js";
 import ImageCredit from "./ImageCredit.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
-export default function CourtCard({ court, coachCount = 0 }) {
+export default function CourtCard({ court }) {
   const { t, pick } = useLanguage();
   const trainingSportId = getCourtTrainingSportId(court);
   const trainingUrl = trainingSportId
@@ -40,11 +39,8 @@ export default function CourtCard({ court, coachCount = 0 }) {
         <p className="court-description">{pick(court.description)}</p>
 
         <div className="court-meta-row">
-          <span className="court-meta-chip">
-            <Users size={14} />
-            {coachCount} {t("coaches.title") ?? "coaches"}
-          </span>
           <span className="court-meta-chip">{court.price} {t("common.cash")}</span>
+          <span className="court-meta-chip">{court.duration} min</span>
         </div>
 
         <div className="card-actions">

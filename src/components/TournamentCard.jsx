@@ -28,7 +28,7 @@ export default function TournamentCard({ tournament }) {
   const deadlineLabel = formatCountdownLabel(deadlineRemaining, language);
 
   return (
-    <article className="court-card premium-card tournament-card">
+    <article className="kh-card tournament-card">
       <div className="court-image-wrap">
         {sportImage ? (
           <img
@@ -94,6 +94,17 @@ export default function TournamentCard({ tournament }) {
             </strong>
           </div>
         </div>
+
+        {tournament.maxParticipants != null && (
+          <div className="tournament-progress">
+            <div className="tournament-progress-bar">
+              <span style={{ width: `${Math.min(100, (tournament.usedCapacity / tournament.maxParticipants) * 100)}%` }} />
+            </div>
+            <small>
+              {tournament.usedCapacity} / {tournament.maxParticipants}
+            </small>
+          </div>
+        )}
 
         <div className="card-actions">
           <Link className="btn btn-light full-width" to={detailUrl}>

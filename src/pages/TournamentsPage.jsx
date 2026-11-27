@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import TournamentCard from "../components/TournamentCard.jsx";
+import TournamentStatusChip from "../components/TournamentStatusChip.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useTournaments } from "../context/TournamentContext.jsx";
+import { getTimeRemaining, formatCountdownLabel } from "../utils/tournamentDisplay.js";
 import "./TournamentsPage.css";
 
 export default function TournamentsPage() {
@@ -48,8 +50,26 @@ export default function TournamentsPage() {
     });
   }, [activeType, searchTerm, tournaments, t]);
 
+  const featuredTournament = tournaments.find((t) => t.status === "Open" || t.status === "RegistrationOpen") || tournaments[0];
+  const featuredCountdown = featuredTournament
+    ? formatCountdownLabel(getTimeRemaining(featuredTournament.startsAt || featuredTournament.registrationDeadline, new Date()), language)
+    : "";
+
   return (
     <div className="page section tournaments-page" dir={language === "ar" ? "rtl" : "ltr"}>
+      {featuredTournament && (
+        <div className="kh-card tournament-featured-hero">
+          <div>
+            <p className="eyebrow">Featured Tournament</p>
+            <h2>{featuredTournament.title}</h2>
+            <TournamentStatusChip status={featuredTournament.status} />
+            {featuredCountdown && <p className="tournament-countdown">Starts in {featuredCountdown}</p>}
+          </div>
+          <Link className="kh-btn kh-btn-primary" to={`/tournaments/${encodeURIComponent(featuredTournament.slug)}`}>
+            View
+          </Link>
+        </div>
+      )}
       <div className="courts-hero" dir={language === "ar" ? "rtl" : "ltr"}>
         <div className="courts-hero-copy">
           <p className="eyebrow tournaments-hero-eyebrow">{t("tournaments.eyebrow")}</p>
