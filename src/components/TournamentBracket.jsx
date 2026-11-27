@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { matchStatusMeta } from "../utils/tournamentDisplay.js";
 
@@ -36,6 +37,7 @@ export default function TournamentBracket({
   const { pick, t } = useLanguage();
   const isAdmin = variant === "admin";
   const rounds = Array.isArray(bracket?.rounds) ? bracket.rounds : [];
+  const [activeRound, setActiveRound] = useState(0);
 
   if (rounds.length === 0) {
     return (
@@ -68,9 +70,21 @@ export default function TournamentBracket({
         )}
       </div>
 
+      <div className="bracket-round-tabs" aria-label="rounds">
+        {rounds.map((round, index) => (
+          <button
+            key={`tab-${round.roundNumber}-${round.roundType}`}
+            type="button"
+            className={`bracket-round-tab ${activeRound === index ? "active" : ""}`}
+            onClick={() => setActiveRound(index)}
+          >
+            {round.name}
+          </button>
+        ))}
+      </div>
       <div className="bracket-rounds">
-        {rounds.map((round) => (
-          <section className="bracket-round" key={`${round.roundNumber}-${round.roundType}`}>
+        {rounds.map((round, index) => (
+          <section className={`bracket-round ${activeRound === index ? "is-active" : ""}`} key={`${round.roundNumber}-${round.roundType}`}>
             <header className="bracket-round-header">
               <h3>{round.name}</h3>
               <span>

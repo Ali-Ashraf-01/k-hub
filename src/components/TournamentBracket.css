@@ -1,4 +1,4 @@
-/* Tournament bracket (public + admin) */
+/* Tournament bracket (public + admin) - dark theme */
 
 .bracket-scroll {
   overflow-x: auto;
@@ -6,9 +6,10 @@
 }
 
 .bracket-scroll--admin {
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 18px;
+  background: var(--card);
 }
 
 .bracket-meta {
@@ -17,7 +18,7 @@
   gap: 10px 24px;
   margin-bottom: 16px;
   font-size: 14px;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .bracket-rounds {
@@ -37,18 +38,20 @@
 .bracket-round-header {
   text-align: center;
   padding: 10px 12px;
-  border-radius: 16px;
-  background: rgba(15, 23, 42, 0.04);
+  border-radius: var(--radius-card);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
 }
 
 .bracket-round-header h3 {
   margin: 0;
   font-size: 15px;
+  color: var(--text);
 }
 
 .bracket-round-header span {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .bracket-matches {
@@ -60,15 +63,15 @@
 }
 
 .bracket-match {
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   padding: 10px 12px;
-  background: #fff;
+  background: var(--card);
 }
 
 .bracket-match--completed {
-  border-color: rgba(15, 111, 73, 0.45);
-  background: rgba(220, 248, 235, 0.35);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .bracket-match--cancelled,
@@ -81,13 +84,13 @@
   justify-content: space-between;
   align-items: center;
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
 .bracket-match-header span:last-child {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .bracket-match-line {
@@ -103,12 +106,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .bracket-participant.is-winner {
   font-weight: 700;
-  color: #0f6f49;
+  color: var(--primary);
 }
 
 .bracket-score {
@@ -117,30 +120,63 @@
   gap: 6px;
   font-weight: 700;
   white-space: nowrap;
+  color: var(--text);
 }
 
 .bracket-score small {
   font-weight: 500;
   font-size: 10px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .bracket-tiebreak {
   margin: 8px 0 0;
   font-size: 12px;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.08);
-  border-radius: 10px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-card);
   padding: 6px 10px;
 }
 
 .bracket-match-actions {
   margin-top: 10px;
-  border-top: 1px dashed rgba(148, 163, 184, 0.4);
+  border-top: 1px dashed var(--border);
   padding-top: 10px;
 }
 
-.bracket-empty .empty-state,
-.bracket-empty {
+.bracket-empty,
+.bracket-empty .empty-state {
   text-align: center;
+}
+
+/* Mobile: tabs per round */
+@media (max-width: 768px) {
+  .bracket-rounds {
+    flex-direction: column;
+    min-width: 0;
+  }
+  .bracket-round {
+    display: none;
+  }
+  .bracket-round.is-active {
+    display: flex;
+  }
+  .bracket-round-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .bracket-round-tab {
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .bracket-round-tab.active {
+    background: var(--primary);
+    color: #04130a;
+  }
 }
