@@ -1,0 +1,77 @@
+/* K-HUB Design Tokens — single source of truth for colors, spacing, radius, shadows */
+:root {
+  /* Surfaces */
+  --bg: #0B1220;
+  --bg-elevated: #0F1828;
+  --card: #121A2B;
+  --card-hover: #162036;
+  --border: #1F2A40;
+  --border-strong: #2A3A55;
+
+  /* Text */
+  --text: #E6EDF7;
+  --text-secondary: #8A97AD;
+  --text-muted: #6B7A94;
+
+  /* Brand */
+  --primary: #22C55E;
+  --primary-dark: #16A34A;
+  --primary-soft: rgba(34, 197, 94, 0.14);
+  --accent: #F5B301;
+  --accent-soft: rgba(245, 179, 1, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #60A5FA;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  /* Typography */
+  --font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Legacy aliases (keep existing class names working) */
+  --primary-dark-legacy: var(--primary-dark);
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --card-bg: var(--card);
+  --soft: var(--bg-elevated);
+  --dark: var(--bg);
+  --dark-2: var(--bg-elevated);
+  --lime: var(--accent);
+  --warning: var(--accent);
+  --danger-legacy: var(--danger);
+  --shadow: var(--shadow-card);
+  --shadow-small: var(--shadow-sm);
+}
+
+html {
+  font-family: var(--font-family);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+}
+
+* {
+  box-sizing: border-box;
+}
