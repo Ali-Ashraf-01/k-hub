@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { getCourtTrainingSportId } from "../data/courts.js";
 import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
+import ImageCredit from "../components/ImageCredit.jsx";
 import "./TrainingCatalog.css";
 
 export default function TrainingSportDetailsPage() {
@@ -91,6 +92,7 @@ export default function TrainingSportDetailsPage() {
         style={{ "--sport-accent": sport.accent }}
       >
         <img src={sport.image} alt={sport.name} />
+        <ImageCredit credit={sport.imageCredit} className="training-image-credit" />
         <div className="training-sport-hero__overlay" />
         <div className="training-sport-hero__content">
           <Link to={`/courts/${court.id}`} className="training-back-link">

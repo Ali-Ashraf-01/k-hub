@@ -38,20 +38,20 @@ export default function CourtsPage() {
   }, [activeType, courts, searchTerm, pick, t]);
 
   return (
-    <div className="page section">
-      <div className="courts-hero">
-        <div>
-          <p className="eyebrow">{t('courts.eyebrow')}</p>
+    <div className="page section courts-page">
+      <div className="courts-hero" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="courts-hero-copy">
+          <p className="eyebrow courts-hero-eyebrow">{t('courts.eyebrow')}</p>
           <h1>{t('courts.title')}</h1>
-          <p>{t('courts.desc')}</p>
+          <p className="courts-hero-description">{t('courts.desc')}</p>
         </div>
-        <div className="courts-hero-card">
-          <strong>{filteredCourts.length}</strong>
+        <div className="courts-hero-card courts-hero-stat">
+          <strong aria-live="polite" aria-atomic="true">{filteredCourts.length}</strong>
           <span>{t('courts.visible')}</span>
         </div>
       </div>
 
-      <div className="filter-bar">
+      <div className="filter-bar" role="search">
         <div className="search-box">
           <span>🔎</span>
           <input
@@ -59,6 +59,7 @@ export default function CourtsPage() {
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
             placeholder={t('courts.searchPlaceholder')}
+            aria-label={t('courts.searchPlaceholder')}
           />
         </div>
 
@@ -68,6 +69,7 @@ export default function CourtsPage() {
               key={type}
               type="button"
               className={activeType === type ? 'active' : ''}
+              aria-pressed={activeType === type}
               onClick={() => setActiveType(type)}
             >
               {type}

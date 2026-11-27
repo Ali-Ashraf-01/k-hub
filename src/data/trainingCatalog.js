@@ -1,11 +1,15 @@
+import {
+  getCourtImageForSport,
+  handballImageCredit,
+} from "./courts.js";
+
 export const trainingSports = [
   {
     id: "basketball",
     value: "Basketball",
     name: "باسكت بول",
     englishName: "Basketball",
-    image:
-      "https://images.pexels.com/photos/6777247/pexels-photo-6777247.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: getCourtImageForSport("basketball"),
     accent: "#f97316",
     shortDescription:
       "تدريب مهارات فردية وجماعية: تحكم في الكرة، تصويب، لياقة وتحركات الملعب.",
@@ -33,8 +37,8 @@ export const trainingSports = [
     value: "Handball",
     name: "هاند بول",
     englishName: "Handball",
-    image:
-      "https://images.pexels.com/photos/32681162/pexels-photo-32681162.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: getCourtImageForSport("handball"),
+    imageCredit: handballImageCredit,
     accent: "#2563eb",
     shortDescription:
       "تطوير الرميات، التمرير، التحرك الدفاعي والهجومي والعمل الجماعي.",

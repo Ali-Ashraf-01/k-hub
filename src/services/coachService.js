@@ -182,29 +182,12 @@ export async function getCoachBySlug(slug) {
 }
 
 export async function getCoachForAdmin(id) {
-  try {
-    const data = await apiGet(`/api/coaches/admin/${encodeURIComponent(id)}`);
-    if (data && (data.specialties || data.bio)) return mapCoachDetailsFromApi(data);
-    // Admin by-id may return a summary for inactive coaches; enrich from admin list.
-    if (data) {
-      const summary = mapCoachSummaryFromApi(data);
-      return {
-        ...summary,
-        specialties: [],
-        championships: [],
-        championshipsDetailed: [],
-        certificates: [],
-        certificatesDetailed: [],
-        experience: [],
-      };
-    }
-    return null;
-  } catch {
-    const list = await getCoachesForAdmin();
-    const found = list.find((item) => String(item.id) === String(id));
-    if (!found) return null;
+  const data = await apiGet(`/api/coaches/admin/${encodeURIComponent(id)}`);
+  if (data && (data.specialties || data.bio)) return mapCoachDetailsFromApi(data);
+  if (data) {
+    const summary = mapCoachSummaryFromApi(data);
     return {
-      ...found,
+      ...summary,
       specialties: [],
       championships: [],
       championshipsDetailed: [],
@@ -213,6 +196,7 @@ export async function getCoachForAdmin(id) {
       experience: [],
     };
   }
+  return null;
 }
 
 export async function createCoach(form) {
@@ -231,4 +215,44 @@ export async function deleteCoach(id) {
 
 export async function deleteCoachPermanently(id) {
   await apiDelete(`/api/coaches/${id}/permanent`);
+}
+
+export async function getCoachAccount(id) {
+  return apiGet(`/api/coaches/admin/${encodeURIComponent(id)}/account`);
+}
+
+export async function linkCoachAccount(id, account) {
+  const userId = String(account?.userId ?? "").trim();
+  const email = String(account?.email ?? "").trim();
+  if (Boolean(userId) === Boolean(email)) {
+    throw new Error("Provide exactly one of userId or email.");
+  }
+
+  return apiPost(
+    `/api/coaches/${encodeURIComponent(id)}/account-link`,
+    userId ? { userId } : { email }
+  );
+}
+
+export async function unlinkCoachAccount(id) {
+  return apiDelete(`/api/coaches/${encodeURIComponent(id)}/account-link`);
+}
+
+export async function getCoachCourts(id) {
+  const data = await apiGet(`/api/coaches/${encodeURIComponent(id)}/courts`);
+  if (!Array.isArray(data)) {
+    throw new Error("Unexpected response from coach courts API.");
+  }
+  return data;
+}
+
+export async function setCoachCourts(id, courtIds) {
+  const data = await apiPut(
+    `/api/coaches/${encodeURIComponent(id)}/courts`,
+    { courtIds }
+  );
+  if (!Array.isArray(data)) {
+    throw new Error("Unexpected response from coach courts API.");
+  }
+  return data;
 }

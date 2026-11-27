@@ -1,0 +1,887 @@
+/* Tournament registration + my-registrations: navy/gold tournament surface. */
+
+.tournament-registration-page {
+  color: #12223b;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(201, 162, 39, 0.16), transparent 30rem),
+    radial-gradient(circle at 4% 40%, rgba(11, 31, 59, 0.08), transparent 26rem),
+    linear-gradient(180deg, #f7f9fc, #edf1f7);
+}
+
+.tournament-registration-page .training-registration-shell {
+  border-color: #dbe3ee;
+  box-shadow: 0 28px 80px rgba(9, 24, 46, 0.16);
+}
+
+.tournament-registration-page .training-registration-header {
+  background:
+    radial-gradient(circle at 85% -30%, rgba(201, 162, 39, 0.42), transparent 24rem),
+    linear-gradient(125deg, #081a33, #123b66);
+}
+
+.tournament-registration-page .training-registration-header > span {
+  color: #e7c766;
+}
+
+.tournament-registration-page .registration-back-link {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.tournament-registration-page .registration-back-link:hover {
+  color: #fff;
+}
+
+.tournament-registration-summary {
+  margin: -22px clamp(18px, 5vw, 42px) 0;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #dce4ef;
+  border-radius: 18px;
+  background: #dce4ef;
+  box-shadow: 0 12px 34px rgba(9, 24, 46, 0.1);
+}
+
+.tournament-registration-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: #fff;
+}
+
+.tournament-registration-summary small {
+  color: #6b7a90;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.tournament-registration-summary strong {
+  color: #0b1f3b;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.tournament-registration-summary span {
+  color: #6b7a90;
+  font-size: 0.74rem;
+}
+
+.tournament-registration-summary .chip {
+  align-self: flex-start;
+}
+
+.tournament-registration-page .training-registration-form {
+  margin-top: 8px;
+}
+
+.tournament-registration-page .registration-section-title > span {
+  color: #b08a18;
+  border-color: rgba(201, 162, 39, 0.45);
+  background: #fff9e9;
+}
+
+.tournament-registration-page .registration-section-title small {
+  color: #a48a45;
+}
+
+.tournament-registration-page .registration-section-title h2 {
+  color: #0b1f3b;
+}
+
+.tournament-registration-page .registration-field > span {
+  color: #34445f;
+}
+
+.tournament-registration-page .registration-field input[type="text"] {
+  border-color: #cfd9e6;
+  background: #fbfcfe;
+}
+
+.tournament-registration-page .registration-field input[type="text"]:focus {
+  border-color: #b08a18;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+.tournament-field-hint,
+.tournament-section-note {
+  display: block;
+  margin: 0;
+  color: #6b7a90;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.tournament-section-note {
+  margin-bottom: 12px;
+}
+
+.tournament-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid #dce4ef;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fbfcfe, #f3f6fb);
+}
+
+.tournament-profile-avatar {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 1000;
+  background: linear-gradient(145deg, #0b1f3b, #1b4b7d);
+}
+
+.tournament-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tournament-profile-card > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tournament-profile-card small {
+  color: #6b7a90;
+  font-size: 0.7rem;
+}
+
+.tournament-profile-card strong {
+  color: #0b1f3b;
+  font-size: 1rem;
+}
+
+.tournament-profile-card span:last-child {
+  color: #6b7a90;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.tournament-profile-card > .chip {
+  margin-inline-start: auto;
+}
+
+.tournament-image-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.tournament-image-label {
+  color: #34445f;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.tournament-image-label b {
+  color: #b42318;
+}
+
+.tournament-image-field--member {
+  align-items: flex-start;
+}
+
+.registration-upload--team {
+  width: 100%;
+  min-height: 190px;
+  padding: 12px;
+  border-radius: 17px;
+  border-color: #d4c69a;
+  background: #fffdf6;
+}
+
+.registration-image-preview--team {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f5f7fa;
+}
+
+.registration-upload--member {
+  width: 92px;
+  min-height: 92px;
+  padding: 6px;
+  border-radius: 16px;
+  border-color: #d4c69a;
+  background: #fffdf6;
+}
+
+.registration-image-preview--member {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.tournament-image-field .registration-upload-placeholder strong {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  color: #8a6a0e;
+  font-size: 1.3rem;
+  background: #f7ecc8;
+}
+
+.tournament-image-field--member .registration-upload-placeholder strong {
+  width: 28px;
+  height: 28px;
+  font-size: 1rem;
+}
+
+.tournament-image-field--member .registration-upload-placeholder small {
+  display: none;
+}
+
+.tournament-image-hint {
+  color: #6b7a90;
+  font-size: 0.72rem;
+}
+
+.tournament-image-error {
+  color: #b42318;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.tournament-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid #e2d3a6;
+  border-radius: 14px;
+  color: #5c4a1b;
+  background: #fffae9;
+  cursor: pointer;
+}
+
+.tournament-checkbox input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #b08a18;
+}
+
+.tournament-checkbox span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.tournament-deadline-note {
+  margin: 0;
+  padding: 0 clamp(18px, 5vw, 44px);
+  color: #6b7a90;
+  font-size: 0.76rem;
+}
+
+.tournament-members-list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.tournament-member-row {
+  position: relative;
+  padding: 16px;
+  border: 1px solid #dce4ef;
+  border-radius: 16px;
+  background: #fbfcfe;
+}
+
+.tournament-member-row > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tournament-member-row > header strong {
+  color: #0b1f3b;
+  font-size: 0.9rem;
+}
+
+.tournament-member-remove {
+  border: 0;
+  padding: 4px 0;
+  color: #b42318;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: none;
+  cursor: pointer;
+}
+
+.tournament-member-remove:disabled {
+  color: #9aa6b6;
+  cursor: not-allowed;
+}
+
+.tournament-member-index {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 16px;
+  color: #e3d4a4;
+  font-size: 1.6rem;
+  font-weight: 1000;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tournament-member-row .registration-form-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+/* Success */
+
+.tournament-success-panel {
+  display: grid;
+  gap: 18px;
+  padding: clamp(26px, 5vw, 46px);
+}
+
+.tournament-success-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tournament-success-panel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.tournament-success-panel dl > div {
+  padding: 14px 16px;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  background: #fbfcfe;
+}
+
+.tournament-success-panel dt {
+  color: #6b7a90;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.tournament-success-panel dd {
+  margin: 4px 0 0;
+  color: #0b1f3b;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.tournament-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tournament-success-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e2d3a6;
+  border-radius: 16px;
+  background: #fffaf0;
+}
+
+.tournament-success-team > img,
+.tournament-success-team > span {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 1000;
+  object-fit: cover;
+  background: linear-gradient(145deg, #0b1f3b, #1b4b7d);
+}
+
+.tournament-success-team > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tournament-success-team strong {
+  color: #0b1f3b;
+  font-size: 1.05rem;
+}
+
+.tournament-success-team small {
+  color: #6b7a90;
+  font-size: 0.76rem;
+}
+
+.tournament-success-team > .chip {
+  margin-inline-start: auto;
+}
+
+.tournament-success-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tournament-success-members li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #34445f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #eef2f8;
+}
+
+/* My registrations */
+
+.my-tournaments-page {
+  min-height: 100vh;
+  padding: 34px clamp(12px, 4vw, 48px) 72px;
+  color: #12223b;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(201, 162, 39, 0.14), transparent 28rem),
+    linear-gradient(180deg, #f7f9fc, #edf1f7);
+}
+
+.my-tournaments-shell {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 20px;
+}
+
+.my-tournaments-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 38px);
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% -20%, rgba(201, 162, 39, 0.4), transparent 22rem),
+    linear-gradient(125deg, #081a33, #123b66);
+  box-shadow: 0 22px 60px rgba(9, 24, 46, 0.18);
+}
+
+.my-tournaments-header small {
+  color: #e7c766;
+  font-size: 0.7rem;
+  font-weight: 1000;
+  letter-spacing: 0.12em;
+}
+
+.my-tournaments-header h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+}
+
+.my-tournaments-header p {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.86rem;
+}
+
+.my-tournaments-header .btn-light {
+  flex: 0 0 auto;
+}
+
+.my-tournaments-state {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 22px;
+  text-align: center;
+  border: 1px dashed #c8d2e0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.my-tournaments-state h2 {
+  margin: 0;
+  color: #0b1f3b;
+}
+
+.my-tournaments-state p {
+  max-width: 55ch;
+  margin: 0;
+  color: #6b7a90;
+}
+
+.my-registration-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.my-registration-filters .chip {
+  border: 1px solid #d7dfea;
+  padding: 7px 15px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: #fff;
+}
+
+.my-registration-filters .chip.success {
+  border-color: #0b1f3b;
+  color: #fff;
+  background: #0b1f3b;
+}
+
+.my-registration-list {
+  display: grid;
+  gap: 16px;
+}
+
+.my-registration-card {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #dbe3ee;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(9, 24, 46, 0.07);
+}
+
+.my-registration-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.my-registration-card > header small {
+  color: #a48a45;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.my-registration-card > header h2 {
+  margin: 4px 0 0;
+  color: #0b1f3b;
+  font-size: 1.15rem;
+}
+
+.my-registration-card > header h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.my-registration-card > header h2 a:hover {
+  color: #9a7612;
+}
+
+.my-registration-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.my-registration-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.my-registration-meta > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f7fb;
+}
+
+.my-registration-meta dt {
+  color: #6b7a90;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.my-registration-meta dd {
+  margin: 3px 0 0;
+  color: #26374f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.my-registration-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #6b7a90;
+  font-size: 0.78rem;
+}
+
+.my-registration-contact strong {
+  color: #26374f;
+}
+
+.my-registration-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid #e2d3a6;
+  border-radius: 14px;
+  color: #7a5e10;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-decoration: none;
+  background: #fffaf0;
+}
+
+.my-registration-proof img {
+  width: 64px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.my-registration-lock {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #8a4b0f;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #fff4df;
+}
+
+.my-registration-card > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid #edf1f6;
+}
+
+.my-registration-cancel {
+  color: #b42318;
+}
+
+.my-registration-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #f0c9c4;
+  border-radius: 12px;
+  color: #8d2f24;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #fff7f6;
+}
+
+.my-teams-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.my-teams-section > h2 {
+  margin: 0;
+  color: #0b1f3b;
+  font-size: 1.25rem;
+}
+
+.my-teams-empty {
+  margin: 0;
+  color: #6b7a90;
+  font-size: 0.84rem;
+}
+
+.my-teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.my-team-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #dbe3ee;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(9, 24, 46, 0.06);
+}
+
+.my-team-card > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-team-card > header > img,
+.my-team-card > header > span {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 1000;
+  object-fit: cover;
+  background: linear-gradient(145deg, #0b1f3b, #1b4b7d);
+}
+
+.my-team-card > header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.my-team-card > header strong {
+  color: #0b1f3b;
+}
+
+.my-team-card > header small {
+  color: #6b7a90;
+  font-size: 0.72rem;
+}
+
+.my-team-card > header > .chip {
+  margin-inline-start: auto;
+}
+
+.my-team-count {
+  margin: 0;
+  color: #6b7a90;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.my-team-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-team-card li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  color: #34445f;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #eef2f8;
+}
+
+.my-team-card li img,
+.my-team-card li span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.68rem;
+  object-fit: cover;
+  background: #526783;
+}
+
+@media (max-width: 900px) {
+  .tournament-registration-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .my-registration-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tournament-registration-page {
+    padding: 14px 8px 46px;
+  }
+
+  .tournament-registration-summary {
+    margin-inline: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .tournament-success-panel dl {
+    grid-template-columns: 1fr;
+  }
+
+  .tournament-member-row .registration-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-image-preview--team {
+    height: 180px;
+  }
+
+  .my-tournaments-page {
+    padding: 14px 8px 48px;
+  }
+
+  .my-tournaments-header {
+    align-items: flex-start;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .my-registration-card > header {
+    flex-direction: column;
+  }
+
+  .my-registration-chips {
+    justify-content: flex-start;
+  }
+
+  .my-registration-meta {
+    grid-template-columns: 1fr;
+  }
+}

@@ -10,6 +10,7 @@ import {
   updateCourt,
 } from "../services/courtService.js";
 import "./AdminManage.css";
+import "./AdminExperience.css";
 
 const emptyForm = {
   name: "",
@@ -198,7 +199,7 @@ export default function AdminCourtsPage() {
   }
 
   return (
-    <div className="page section" dir={language === "ar" ? "rtl" : "ltr"}>
+    <div className="page section admin-experience-page" dir={language === "ar" ? "rtl" : "ltr"}>
       <section className="courts-hero admin-hero">
         <div>
           <p className="eyebrow">{t("admin.courtsEyebrow")}</p>

@@ -28,6 +28,18 @@ function normalizeEmail(email) {
   return String(email ?? "").trim().toLowerCase();
 }
 
+export function hasRole(user, role) {
+  const requestedRole = String(role ?? "").toLowerCase();
+  if (!requestedRole || !user) {
+    return false;
+  }
+
+  const roles = Array.isArray(user.roles) ? user.roles : [];
+  return [user.role, ...roles].some(
+    (userRole) => String(userRole ?? "").toLowerCase() === requestedRole
+  );
+}
+
 function decodeJwtPayload(token) {
   try {
     const payloadPart = token.split(".")[1];
@@ -61,13 +73,15 @@ function isTokenExpired(token, expiresAt) {
 
 function createSessionUser(data, token) {
   const claims = decodeJwtPayload(token) ?? {};
+  const role = data.role ?? claims[ROLE_CLAIM] ?? claims.role ?? "User";
 
   return {
     id: data.userId ?? claims[ID_CLAIM] ?? claims.sub ?? null,
     name: data.fullName ?? claims[NAME_CLAIM] ?? claims.name ?? "K-HUB User",
     email: data.email ?? claims[EMAIL_CLAIM] ?? claims.email ?? "",
     phone: data.phoneNumber ?? "",
-    role: data.role ?? claims[ROLE_CLAIM] ?? claims.role ?? "User",
+    role,
+    roles: Array.isArray(data.roles) ? data.roles : [],
   };
 }
 
@@ -186,7 +200,7 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   const isAuthenticated = Boolean(user && accessToken);
-  const isAdmin = String(user?.role ?? "").toLowerCase() === "admin";
+  const isAdmin = hasRole(user, "Admin");
 
   const value = useMemo(() => ({
     user,

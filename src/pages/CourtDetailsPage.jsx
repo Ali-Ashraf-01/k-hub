@@ -4,6 +4,7 @@ import {
 } from "../data/courts.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useCatalog } from "../context/CatalogContext.jsx";
+import ImageCredit from "../components/ImageCredit.jsx";
 
 export default function CourtDetailsPage() {
   const { courtId } = useParams();
@@ -55,6 +56,7 @@ export default function CourtDetailsPage() {
       <div className="details-hero premium-card" style={{ "--accent": court.accent }}>
         <div className="details-image-col">
           <img src={court.gallery[0]} alt={pick(court.name)} className="details-main-image" />
+          <ImageCredit credit={court.imageCredit} />
           <div className="details-gallery-row">
             {court.gallery.map((image, index) => (
               <img

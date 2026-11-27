@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { ApiError, apiRequest } from "../services/api.js";
+import { fileToOptimizedFile, validateImageFile } from "../utils/imageUtils.js";
 import { useAuth } from "./AuthContext.jsx";
 
 const UserProfileContext = createContext(null);
@@ -244,18 +245,30 @@ export function UserProfileProvider({ children }) {
     }
 
     const formData = new FormData();
-    formData.append("name", String(patch.name ?? "").trim());
+    formData.append("Name", String(patch.name ?? "").trim());
     if (patch.phone !== undefined) {
-      formData.append("phone", String(patch.phone));
+      formData.append("Phone", String(patch.phone));
     }
     if (patch.age !== undefined && patch.age !== "") {
-      formData.append("age", String(Number(patch.age)));
+      formData.append("Age", String(Number(patch.age)));
     }
     if (patch.preferredSport !== undefined) {
-      formData.append("preferredSport", String(patch.preferredSport));
+      formData.append("PreferredSport", String(patch.preferredSport));
     }
     if (isFile(patch.profileImage)) {
-      formData.append("profileImage", patch.profileImage);
+      const sourceImageError = validateImageFile(
+        patch.profileImage,
+        "الصورة الشخصية"
+      );
+      if (sourceImageError) {
+        throw new Error(sourceImageError);
+      }
+      const profileImage = await fileToOptimizedFile(patch.profileImage);
+      const imageError = validateImageFile(profileImage, "الصورة الشخصية");
+      if (imageError) {
+        throw new Error(imageError);
+      }
+      formData.append("ProfileImage", profileImage, profileImage.name);
     }
 
     const data = await apiRequest(`/api/profiles/${encodeURIComponent(userId)}`, {
@@ -273,7 +286,7 @@ export function UserProfileProvider({ children }) {
       throw new Error("يجب تسجيل الدخول أولًا.");
     }
 
-    const formData = registration instanceof FormData
+    const sourceFormData = registration instanceof FormData
       ? registration
       : new FormData();
     if (!(registration instanceof FormData)) {
@@ -289,10 +302,36 @@ export function UserProfileProvider({ children }) {
       ]) {
         const value = registration?.[field];
         if (isFile(value)) {
-          formData.append(field, value);
-        } else if (value !== undefined && value !== null && field !== "profileImage" && field !== "paymentProofImage") {
-          formData.append(field, String(value));
+          sourceFormData.append(field, value, value.name);
+        } else if (field === "profileImage" || field === "paymentProofImage") {
+          continue;
+        } else if (value !== undefined && value !== null) {
+          sourceFormData.append(field, String(value));
         }
+      }
+    }
+
+    const formData = new FormData();
+    for (const [field, value] of sourceFormData.entries()) {
+      if (
+        (field === "profileImage" || field === "paymentProofImage") &&
+        isFile(value)
+      ) {
+        const label = field === "profileImage"
+          ? "الصورة الشخصية"
+          : "صورة إثبات الدفع";
+        const sourceImageError = validateImageFile(value, label);
+        if (sourceImageError) {
+          throw new Error(sourceImageError);
+        }
+        const optimizedFile = await fileToOptimizedFile(value);
+        const imageError = validateImageFile(optimizedFile, label);
+        if (imageError) {
+          throw new Error(imageError);
+        }
+        formData.append(field, optimizedFile, optimizedFile.name);
+      } else {
+        formData.append(field, value);
       }
     }
 
@@ -305,9 +344,17 @@ export function UserProfileProvider({ children }) {
       "paymentProofImage",
     ];
     for (const field of requiredFields) {
-      if (!formData.get(field)) {
+      const value = formData.get(field);
+      if (!value || (field === "paymentProofImage" && !isFile(value))) {
         throw new Error(`${field} is required for a training registration.`);
       }
+    }
+    const totalImageSize = ["profileImage", "paymentProofImage"]
+      .map((field) => formData.get(field))
+      .filter(isFile)
+      .reduce((total, file) => total + file.size, 0);
+    if (totalImageSize > 12 * 1024 * 1024) {
+      throw new Error("إجمالي حجم الصور لا يمكن أن يتجاوز 12 ميجابايت.");
     }
 
     const response = await apiRequest("/api/training-registrations", {
@@ -453,12 +500,10 @@ export function UserProfileProvider({ children }) {
         await refreshAttendance({ sessionDate, courtId });
       } catch (refreshError) {
         throw new Error(
-          `Attendance was already recorded by another request. Refresh failed: ${refreshError.message}`
+          `${requestError.message} ${refreshError.message}`
         );
       }
-      throw new Error(
-        "Attendance was already recorded by another request. The list has been refreshed."
-      );
+      throw requestError;
     }
     setAttendanceRecords((current) => replaceById(current, response));
     try {
@@ -493,8 +538,8 @@ export function UserProfileProvider({ children }) {
       throw new Error("إدارة النقاط متاحة للإدارة فقط.");
     }
     const numericAmount = Number(amount);
-    if (!Number.isFinite(numericAmount) || numericAmount === 0) {
-      throw new Error("اكتب عدد نقاط صحيح أكبر أو أقل من صفر.");
+    if (!Number.isInteger(numericAmount) || numericAmount === 0) {
+      throw new Error("Points amount must be a non-zero integer.");
     }
     const data = await apiRequest(
       `/api/profiles/${encodeURIComponent(userId)}/points`,

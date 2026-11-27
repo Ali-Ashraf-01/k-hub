@@ -4,6 +4,12 @@ import { Link } from "react-router-dom";
 import { useUserProfiles } from "../context/UserProfileContext.jsx";
 import ProtectedImage from "../components/ProtectedImage.jsx";
 import { useCatalog } from "../context/CatalogContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import {
+  getAttendanceOverwriteMessage,
+  getAttendanceRecorder,
+} from "../utils/attendanceDisplay.js";
+import "./AdminExperience.css";
 
 function normalizeStatus(status) {
   return String(status ?? "").toLowerCase();
@@ -30,21 +36,29 @@ function getLocalDateKey(value) {
   return `${year}-${month}-${day}`;
 }
 
-function formatDate(value) {
-  if (!value) {
-    return "--";
-  }
+function formatDate(value, language) {
+  if (!value || Number.isNaN(new Date(value).getTime())) return "--";
 
-  return new Intl.DateTimeFormat(
-    "ar-EG",
-    {
+  const locale = language === "ar" ? "ar-EG" : language === "fr" ? "fr-FR" : "en-US";
+  return new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
       timeStyle: "short",
-    }
-  ).format(new Date(value));
+  }).format(new Date(value));
+}
+
+function translatedValue(t, key, fallback) {
+  const value = t(key);
+  return value === key ? fallback : value;
 }
 
 export default function AdminDashboardPage() {
+  const { language, t } = useLanguage();
+  const isArabic = language === "ar";
+  const dashboardText = (key) => t(`adminExperience.dashboard.${key}`);
+  const formatNumber = (value) => new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : language === "fr" ? "fr-FR" : "en-US",
+    { maximumFractionDigits: 2 }
+  ).format(value);
   const {
     trainingRegistrations,
     attendanceRecords,
@@ -86,6 +100,7 @@ export default function AdminDashboardPage() {
   const [attendanceUpdatingId, setAttendanceUpdatingId] = useState(null);
   const [attendanceError, setAttendanceError] = useState("");
   const [attendanceMessage, setAttendanceMessage] = useState("");
+  const [attendanceWriteResponse, setAttendanceWriteResponse] = useState(null);
 
   const today = getLocalDateKey(
     new Date()
@@ -178,14 +193,14 @@ export default function AdminDashboardPage() {
 
       setActionMessage(
         status === "approved"
-          ? "تم قبول طلب التدريب."
-          : "تم رفض طلب التدريب."
+          ? dashboardText("registrationApproved")
+          : dashboardText("registrationRejected")
       );
     } catch (requestError) {
       setActionError(
         requestError instanceof Error
           ? requestError.message
-          : "تعذر مراجعة الطلب."
+          : dashboardText("reviewFailed")
       );
     } finally {
       setReviewingId(null);
@@ -198,9 +213,9 @@ export default function AdminDashboardPage() {
     setPaymentMessage("");
     try {
       await updateTrainingPayment(registrationId, changes);
-      setPaymentMessage("تم تحديث بيانات الدفع.");
+      setPaymentMessage(dashboardText("paymentSaved"));
     } catch (requestError) {
-      setPaymentError(requestError.message || "تعذر تحديث بيانات الدفع.");
+      setPaymentError(requestError.message || dashboardText("paymentSaveFailed"));
     } finally {
       setPaymentUpdatingId(null);
     }
@@ -210,17 +225,19 @@ export default function AdminDashboardPage() {
     setAttendanceUpdatingId(registration.id);
     setAttendanceError("");
     setAttendanceMessage("");
+    setAttendanceWriteResponse(null);
     try {
-      await recordAttendance({
+      const response = await recordAttendance({
         trainingRegistrationId: registration.id,
         sessionDate: attendanceDate,
         ...(attendanceTime ? { sessionTime: `${attendanceTime}:00` } : {}),
         status,
         courtId: attendanceCourtId || undefined,
       });
-      setAttendanceMessage("تم حفظ الحضور وتحديث القائمة.");
+      setAttendanceWriteResponse(response);
+      setAttendanceMessage(dashboardText("attendanceSaved"));
     } catch (requestError) {
-      setAttendanceError(requestError.message || "تعذر حفظ الحضور.");
+      setAttendanceError(requestError.message || dashboardText("attendanceSaveFailed"));
     } finally {
       setAttendanceUpdatingId(null);
     }
@@ -230,198 +247,178 @@ export default function AdminDashboardPage() {
     setAttendanceUpdatingId(attendanceId);
     setAttendanceError("");
     setAttendanceMessage("");
+    setAttendanceWriteResponse(null);
     try {
-      await updateAttendanceStatus(attendanceId, status);
-      setAttendanceMessage("تم تحديث حالة الحضور.");
+      const response = await updateAttendanceStatus(attendanceId, status);
+      setAttendanceWriteResponse(response);
+      setAttendanceMessage(dashboardText("attendanceUpdated"));
     } catch (requestError) {
-      setAttendanceError(requestError.message || "تعذر تحديث حالة الحضور.");
+      setAttendanceError(requestError.message || dashboardText("attendanceUpdateFailed"));
     } finally {
       setAttendanceUpdatingId(null);
     }
   }
 
   return (
-    <div
-      className="page section"
-      dir="rtl"
-    >
-      <section className="courts-hero admin-hero">
+    <div className="page section admin-experience-page admin-dashboard-page" dir={isArabic ? "rtl" : "ltr"}>
+      <section className="courts-hero admin-hero admin-dashboard-hero">
         <div>
-          <p className="eyebrow">
-            Admin Dashboard
-          </p>
-
-          <h1>لوحة تحكم K-HUB</h1>
-
-          <p>
-            راجع طلبات التدريب وإثباتات
-            الدفع، واقبل أو ارفض الطلبات
-            من مكان واحد.
-          </p>
+          <p className="eyebrow">{dashboardText("eyebrow")}</p>
+          <h1>{dashboardText("title")}</h1>
+          <p>{dashboardText("description")}</p>
         </div>
-
-        <span className="admin-badge-big">
-          ADMIN
+        <span className="admin-badge-big" aria-label={dashboardText("adminRole")}>
+          K-HUB <span aria-hidden="true">/</span> {dashboardText("adminRole")}
         </span>
       </section>
 
-      <section className="admin-stats-grid">
+      <section className="admin-stats-grid admin-dashboard-stats" aria-label={dashboardText("eyebrow")}>
         <article className="admin-stat-card">
-          <span>📅</span>
-
-          <strong>
-            {todayRegistrations.length}
-          </strong>
-
-          <p>طلبات اليوم</p>
+          <span aria-hidden="true">◷</span>
+          <strong>{formatNumber(todayRegistrations.length)}</strong>
+          <p>{dashboardText("todayRequests")}</p>
         </article>
 
         <article className="admin-stat-card">
-          <span>⏳</span>
-
-          <strong>
-            {pendingRegistrations.length}
-          </strong>
-
-          <p>طلبات قيد المراجعة</p>
+          <span aria-hidden="true">◌</span>
+          <strong>{formatNumber(pendingRegistrations.length)}</strong>
+          <p>{dashboardText("pendingRequests")}</p>
         </article>
 
         <article className="admin-stat-card">
-          <span>✅</span>
-
-          <strong>
-            {approvedRegistrations.length}
-          </strong>
-
-          <p>طلبات مقبولة</p>
+          <span aria-hidden="true">✓</span>
+          <strong>{formatNumber(approvedRegistrations.length)}</strong>
+          <p>{dashboardText("approvedRequests")}</p>
         </article>
 
         <article className="admin-stat-card">
-          <span>💰</span>
-
-          <strong>{revenue}</strong>
-
-          <p>إجمالي المقبول ج.م</p>
+          <span aria-hidden="true">{t("userProfile.currency")}</span>
+          <strong>{formatNumber(revenue)}</strong>
+          <p>{dashboardText("approvedRevenue")} · {t("userProfile.currency")}</p>
         </article>
 
         <article className="admin-stat-card">
-          <span>👤</span>
-
-          <strong>
-            {knownUsers.length}
-          </strong>
-
-          <p>عدد المستخدمين</p>
+          <span aria-hidden="true">♙</span>
+          <strong>{formatNumber(knownUsers.length)}</strong>
+          <p>{dashboardText("usersCount")}</p>
         </article>
       </section>
 
-      <section className="admin-actions-grid">
-        <a
-          className="admin-action-card"
-          href="#pending-training-requests"
-        >
-          <span>📋</span>
-
+      <section className="admin-dashboard-actions-section">
+        <div className="section-heading admin-dashboard-section-heading">
           <div>
-            <h3>طلبات التدريب</h3>
-
-            <p>
-              مراجعة الطلبات المعلقة
-              وصور إثبات الدفع.
-            </p>
+            <h2>{dashboardText("quickActions")}</h2>
           </div>
-        </a>
-
-        <Link
-          className="admin-action-card"
-          to="/courts"
-        >
-          <span>🏟️</span>
-
-          <div>
-            <h3>الملاعب</h3>
-
-            <p>
-              عرض الملاعب وأنواع التدريب
-              المتاحة للعملاء.
-            </p>
-          </div>
-        </Link>
-
-        <Link
-          className="admin-action-card"
-          to="/admin/users"
-        >
-          <span>👤</span>
-
-          <div>
-            <h3>ملفات المستخدمين</h3>
-
-            <p>
-              عرض بيانات المستخدمين
-              وطلبات التدريب وإدارة النقاط.
-            </p>
-          </div>
-        </Link>
+        </div>
+        <div className="admin-actions-grid admin-dashboard-actions">
+          <a className="admin-action-card" href="#pending-training-requests">
+            <span aria-hidden="true">01</span>
+            <div>
+              <h3>{dashboardText("reviewRequests")}</h3>
+              <p>{dashboardText("reviewRequestsDescription")}</p>
+            </div>
+          </a>
+          <Link className="admin-action-card" to="/courts">
+            <span aria-hidden="true">02</span>
+            <div>
+              <h3>{dashboardText("publicCourts")}</h3>
+              <p>{dashboardText("publicCourtsDescription")}</p>
+            </div>
+          </Link>
+          <Link className="admin-action-card" to="/admin/users">
+            <span aria-hidden="true">03</span>
+            <div>
+              <h3>{dashboardText("users")}</h3>
+              <p>{dashboardText("usersDescription")}</p>
+            </div>
+          </Link>
+          <Link className="admin-action-card" to="/admin/courts">
+            <span aria-hidden="true">04</span>
+            <div>
+              <h3>{dashboardText("manageCourts")}</h3>
+              <p>{dashboardText("manageCourtsDescription")}</p>
+            </div>
+          </Link>
+          <Link className="admin-action-card" to="/admin/coaches">
+            <span aria-hidden="true">05</span>
+            <div>
+              <h3>{dashboardText("manageCoaches")}</h3>
+              <p>{dashboardText("manageCoachesDescription")}</p>
+            </div>
+          </Link>
+          <Link className="admin-action-card" to="/admin/training-registrations">
+            <span aria-hidden="true">06</span>
+            <div>
+              <h3>{dashboardText("allRequests")}</h3>
+              <p>{dashboardText("allRequestsDescription")}</p>
+            </div>
+          </Link>
+          <Link className="admin-action-card" to="/admin/tournaments">
+            <span aria-hidden="true">07</span>
+            <div>
+              <h3>{dashboardText("manageTournaments")}</h3>
+              <p>{dashboardText("manageTournamentsDescription")}</p>
+            </div>
+          </Link>
+          <a className="admin-action-card" href="#payment-management">
+            <span aria-hidden="true">08</span>
+            <div>
+              <h3>{dashboardText("paymentUpdateTitle")}</h3>
+              <p>{dashboardText("paymentsShortcutDescription")}</p>
+            </div>
+          </a>
+          <a className="admin-action-card" href="#attendance-management">
+            <span aria-hidden="true">09</span>
+            <div>
+              <h3>{dashboardText("attendanceTitle")}</h3>
+              <p>{dashboardText("attendanceShortcutDescription")}</p>
+            </div>
+          </a>
+        </div>
       </section>
 
       <section
         id="pending-training-requests"
-        className="section compact-section"
+        className="section compact-section admin-dashboard-section"
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">
-              Payment Review
-            </p>
-
-            <h2>
-              طلبات التدريب المنتظرة
-            </h2>
+            <p className="eyebrow">{dashboardText("pendingEyebrow")}</p>
+            <h2>{dashboardText("pendingTitle")}</h2>
           </div>
 
           <span className="chip warning">
-            {pendingRegistrations.length}
-            {" "}
-            طلب
+            {formatNumber(pendingRegistrations.length)} {dashboardText("requestUnit")}
           </span>
         </div>
 
         {error && (
-          <p className="profile-error">
+          <p className="profile-error" role="alert">
             {error}
           </p>
         )}
 
         {actionError && (
-          <p className="profile-error">
+          <p className="profile-error" role="alert">
             {actionError}
           </p>
         )}
 
         {actionMessage && (
-          <p className="profile-success">
+          <p className="profile-success" role="status">
             {actionMessage}
           </p>
         )}
 
         {isLoading ? (
           <div className="empty-state">
-            <h2>
-              جاري تحميل الطلبات...
-            </h2>
+            <h2>{dashboardText("loadingRequests")}</h2>
           </div>
         ) : pendingRegistrations.length ===
           0 ? (
           <div className="empty-state">
-            <h2>
-              لا توجد طلبات قيد المراجعة
-            </h2>
-
-            <p>
-              ستظهر هنا طلبات التدريب
-              الجديدة بعد رفع إثبات الدفع.
-            </p>
+            <h2>{dashboardText("noPendingTitle")}</h2>
+            <p>{dashboardText("noPendingDescription")}</p>
           </div>
         ) : (
           <div className="admin-pending-grid">
@@ -433,7 +430,7 @@ export default function AdminDashboardPage() {
                 >
                   <div>
                     <span className="chip warning">
-                      قيد المراجعة
+                      {dashboardText("pending")}
                     </span>
 
                     <h3>
@@ -443,49 +440,32 @@ export default function AdminDashboardPage() {
                     </h3>
 
                     <p>
-                      المتدرب:{" "}
-                      {
-                        registration.participantName
-                      }
+                      {dashboardText("trainee")}: {registration.participantName}
                     </p>
 
                     <p>
-                      الهاتف:{" "}
-                      {registration.phone ||
-                        "--"}
+                      {dashboardText("phone")}: {registration.phone || "--"}
                     </p>
 
                     <p>
-                      العمر:{" "}
-                      {registration.age} سنة
+                      {dashboardText("age")}: {registration.age} {dashboardText("years")}
                     </p>
 
                     <p>
-                      طريقة الدفع:{" "}
-                      {
-                        registration.paymentMethod
-                      }
+                      {dashboardText("paymentMethod")}: {registration.paymentMethod || "--"}
                     </p>
 
                     <p>
-                      القيمة:{" "}
-                      {
-                        registration.trainingPrice
-                      }{" "}
-                      ج.م
+                      {dashboardText("amount")}: {formatNumber(registration.trainingPrice ?? 0)}{" "}
+                      {t("userProfile.currency")}
                     </p>
 
                     <p>
-                      رقم العملية:{" "}
-                      {
-                        registration.transactionReference
-                      }
+                      {dashboardText("transactionReference")}: {registration.transactionReference || "--"}
                     </p>
 
                     <small>
-                      {formatDate(
-                        registration.createdAt
-                      )}
+                      {formatDate(registration.createdAt, language)}
                     </small>
                   </div>
 
@@ -494,18 +474,18 @@ export default function AdminDashboardPage() {
                       src={
                         registration.paymentProofImageUrl
                       }
-                      alt={`إثبات دفع ${registration.participantName}`}
+                      alt={`${t("userProfile.paymentProof")} ${registration.participantName}`}
                       className="profile-proof-image"
                     />
                   ) : (
                     <div className="proof-placeholder">
-                      لا توجد صورة إثبات دفع
+                      {dashboardText("noProof")}
                     </div>
                   )}
 
                   <div className="profile-edit-grid">
                     <label>
-                      الكابتن (اختياري)
+                      {dashboardText("coachOptional")}
                       <select
                         value={reviewAssignments[registration.id]?.coachId ?? ""}
                         disabled={isCoachesLoading}
@@ -517,7 +497,7 @@ export default function AdminDashboardPage() {
                           },
                         }))}
                       >
-                        <option value="">بدون تعيين كابتن</option>
+                        <option value="">{dashboardText("noCoach")}</option>
                         {coaches
                           .filter((coach) =>
                             String(coach.sportType).toLowerCase() ===
@@ -531,7 +511,7 @@ export default function AdminDashboardPage() {
                       </select>
                     </label>
                     <label>
-                      تاريخ التدريب (اختياري)
+                      {dashboardText("assignedDate")}
                       <input
                         type="date"
                         value={reviewAssignments[registration.id]?.assignedDate ?? ""}
@@ -545,7 +525,7 @@ export default function AdminDashboardPage() {
                       />
                     </label>
                     <label>
-                      وقت التدريب (اختياري)
+                      {dashboardText("assignedTime")}
                       <input
                         type="time"
                         value={reviewAssignments[registration.id]?.assignedTime ?? ""}
@@ -560,10 +540,10 @@ export default function AdminDashboardPage() {
                     </label>
                   </div>
                   {coachesError && (
-                    <p className="profile-error">
-                      تعذر تحميل قائمة الكباتن: {coachesError}
+                    <p className="profile-error" role="alert">
+                      {dashboardText("coachesLoadFailed")} {coachesError}
                       <button type="button" className="btn btn-light" onClick={refreshCoaches}>
-                        إعادة المحاولة
+                        {dashboardText("retry")}
                       </button>
                     </p>
                   )}
@@ -574,7 +554,7 @@ export default function AdminDashboardPage() {
                       String(registration.sportType).toLowerCase()
                     ) && (
                       <p className="muted-paragraph">
-                        لا يوجد كابتن نشط لهذه اللعبة حاليًا.
+                        {dashboardText("noCoachForSport")}
                       </p>
                     )}
 
@@ -595,8 +575,8 @@ export default function AdminDashboardPage() {
                     >
                       {reviewingId ===
                       registration.id
-                        ? "جاري المراجعة..."
-                        : "قبول"}
+                        ? dashboardText("reviewing")
+                        : dashboardText("approve")}
                     </button>
 
                     <button
@@ -613,7 +593,7 @@ export default function AdminDashboardPage() {
                         )
                       }
                     >
-                      رفض
+                      {dashboardText("reject")}
                     </button>
                   </div>
                 </article>
@@ -623,23 +603,23 @@ export default function AdminDashboardPage() {
         )}
       </section>
 
-      <section className="section compact-section">
+      <section id="payment-management" className="section compact-section admin-dashboard-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Payment Management</p>
-            <h2>إدارة مدفوعات التسجيلات</h2>
+            <p className="eyebrow">{dashboardText("paymentUpdateEyebrow")}</p>
+            <h2>{dashboardText("paymentUpdateTitle")}</h2>
           </div>
         </div>
 
-        {paymentError && <p className="profile-error">{paymentError}</p>}
-        {paymentMessage && <p className="profile-success">{paymentMessage}</p>}
+        {paymentError && <p className="profile-error" role="alert">{paymentError}</p>}
+        {paymentMessage && <p className="profile-success" role="status">{paymentMessage}</p>}
 
         {trainingRegistrations.length === 0 ? (
           <div className="empty-state">
-            <h2>لا توجد تسجيلات لإدارة مدفوعاتها</h2>
+            <h2>{dashboardText("noPayments")}</h2>
           </div>
         ) : (
-          <div className="admin-pending-grid">
+          <div className="admin-pending-grid admin-payment-grid">
             {trainingRegistrations.map((registration) => (
               <PaymentManagementForm
                 key={`${registration.id}-${registration.paymentStatus}-${registration.amountPaid ?? ""}-${registration.paymentNote ?? ""}`}
@@ -652,17 +632,17 @@ export default function AdminDashboardPage() {
         )}
       </section>
 
-      <section className="section compact-section">
+      <section id="attendance-management" className="section compact-section admin-dashboard-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Training Attendance</p>
-            <h2>الحضور</h2>
+            <p className="eyebrow">{dashboardText("attendanceEyebrow")}</p>
+            <h2>{dashboardText("attendanceTitle")}</h2>
           </div>
         </div>
 
-        <div className="profile-edit-grid">
+        <div className="profile-edit-grid admin-attendance-filters">
           <label>
-            تاريخ الجلسة
+            {dashboardText("sessionDate")}
             <input
               type="date"
               value={attendanceDate}
@@ -670,12 +650,12 @@ export default function AdminDashboardPage() {
             />
           </label>
           <label>
-            الملعب
+            {dashboardText("court")}
             <select
               value={attendanceCourtId}
               onChange={(event) => setAttendanceCourtId(event.target.value)}
             >
-              <option value="">كل الملاعب</option>
+              <option value="">{dashboardText("allCourts")}</option>
               {[...new Map(
                 trainingRegistrations
                   .filter((item) => item.courtId)
@@ -686,7 +666,7 @@ export default function AdminDashboardPage() {
             </select>
           </label>
           <label>
-            وقت الجلسة (اختياري)
+            {dashboardText("sessionTimeOptional")}
             <input
               type="time"
               value={attendanceTime}
@@ -695,12 +675,27 @@ export default function AdminDashboardPage() {
           </label>
         </div>
 
-        {attendanceError && <p className="profile-error">{attendanceError}</p>}
-        {attendanceMessage && <p className="profile-success">{attendanceMessage}</p>}
+        {attendanceError && <p className="profile-error" role="alert">{attendanceError}</p>}
+        {attendanceMessage && <p className="profile-success" role="status">{attendanceMessage}</p>}
+        {attendanceWriteResponse && (
+          <>
+            <p className="muted-paragraph" role="status">
+              {t("coachArea.attendanceRecordedBy").replace(
+                "{name}",
+                getAttendanceRecorder(attendanceWriteResponse, t)
+              )}
+            </p>
+            {getAttendanceOverwriteMessage(attendanceWriteResponse, language, t) && (
+              <p className="profile-success" role="status">
+                {getAttendanceOverwriteMessage(attendanceWriteResponse, language, t)}
+              </p>
+            )}
+          </>
+        )}
 
-        <h3>تسجيل حضور للطلبات المقبولة</h3>
+        <h3 className="admin-dashboard-subheading">{dashboardText("approvedForAttendance")}</h3>
         {approvedRegistrations.length === 0 ? (
-          <p className="muted-paragraph">لا توجد تسجيلات مقبولة.</p>
+          <p className="muted-paragraph">{dashboardText("noApprovedRegistrations")}</p>
         ) : (
           <div className="admin-pending-grid">
             {approvedRegistrations
@@ -708,11 +703,11 @@ export default function AdminDashboardPage() {
                 !attendanceCourtId || registration.courtId === attendanceCourtId
               )
               .map((registration) => (
-                <article className="pending-payment-card" key={registration.id}>
+                <article className="pending-payment-card admin-attendance-card" key={registration.id}>
                   <h3>{registration.participantName}</h3>
                   <p>{registration.courtName ?? registration.sportName}</p>
                   <label>
-                    حالة الحضور
+                    {dashboardText("attendanceStatus")}
                     <select
                       value={attendanceStatuses[registration.id] ?? "Present"}
                       onChange={(event) => setAttendanceStatuses((current) => ({
@@ -720,8 +715,8 @@ export default function AdminDashboardPage() {
                         [registration.id]: event.target.value,
                       }))}
                     >
-                      <option value="Present">Present</option>
-                      <option value="Absent">Absent</option>
+                      <option value="Present">{dashboardText("present")}</option>
+                      <option value="Absent">{dashboardText("absent")}</option>
                     </select>
                   </label>
                   <button
@@ -734,28 +729,39 @@ export default function AdminDashboardPage() {
                     )}
                   >
                     {attendanceUpdatingId === registration.id
-                      ? "جاري الحفظ..."
-                      : "حفظ الحضور"}
+                      ? dashboardText("saving")
+                      : dashboardText("saveAttendance")}
                   </button>
                 </article>
               ))}
           </div>
         )}
 
-        <h3>سجل الجلسة</h3>
+        <h3 className="admin-dashboard-subheading">{dashboardText("sessionHistory")}</h3>
         {attendanceRecords.length === 0 ? (
-          <p className="muted-paragraph">لا توجد سجلات حضور لهذا التاريخ.</p>
+          <p className="muted-paragraph">{dashboardText("noAttendance")}</p>
         ) : (
-          <div className="points-history-list">
+          <div className="points-history-list admin-attendance-list">
             {attendanceRecords.map((attendance) => (
               <article key={attendance.id}>
-                <strong>{attendance.status}</strong>
+                <strong className={String(attendance.status).toLowerCase() === "present" ? "admin-status-present" : "admin-status-absent"}>
+                  {String(attendance.status).toLowerCase() === "present" ? dashboardText("present") : dashboardText("absent")}
+                </strong>
                 <div>
                   <p>{attendance.sessionUserName} · {attendance.courtName}</p>
                   <small>{attendance.sessionDate} {attendance.sessionTime ?? ""}</small>
+                  <small>
+                    {t("coachArea.attendanceRecordedBy").replace(
+                      "{name}",
+                      getAttendanceRecorder(attendance, t)
+                    )}
+                  </small>
+                  {getAttendanceOverwriteMessage(attendance, language, t) && (
+                    <small>{getAttendanceOverwriteMessage(attendance, language, t)}</small>
+                  )}
                 </div>
                 <label>
-                  تغيير الحالة
+                  {dashboardText("changeStatus")}
                   <select
                     value={attendance.status}
                     onChange={(event) => saveAttendanceStatus(
@@ -764,8 +770,8 @@ export default function AdminDashboardPage() {
                     )}
                     disabled={attendanceUpdatingId === attendance.id}
                   >
-                    <option value="Present">Present</option>
-                    <option value="Absent">Absent</option>
+                    <option value="Present">{dashboardText("present")}</option>
+                    <option value="Absent">{dashboardText("absent")}</option>
                   </select>
                 </label>
               </article>
@@ -778,6 +784,8 @@ export default function AdminDashboardPage() {
 }
 
 function PaymentManagementForm({ registration, isSaving, onSave }) {
+  const { t } = useLanguage();
+  const text = (key) => t(`adminExperience.dashboard.${key}`);
   const [paymentStatus, setPaymentStatus] = useState(
     registration.paymentStatus ?? "Pending"
   );
@@ -831,45 +839,56 @@ function PaymentManagementForm({ registration, isSaving, onSave }) {
     <form className="pending-payment-card" onSubmit={submit}>
       <h3>{registration.participantName}</h3>
       <p>{registration.courtName ?? registration.sportName}</p>
-      <p>حالة التسجيل: {registration.status}</p>
+      <p className="admin-registration-status">
+        <span>{text("paymentStatus")}:</span>{" "}
+        {translatedValue(
+          t,
+          `userProfile.status${String(registration.status ?? "").toLowerCase().replace(/^./, (letter) => letter.toUpperCase())}`,
+          registration.status
+        )}
+      </p>
       <label>
-        حالة الدفع
+        {t("userProfile.paymentStatus")}
         <select
           value={paymentStatus}
           onChange={(event) => setPaymentStatus(event.target.value)}
         >
           {["Pending", "Paid", "Failed", "Refunded", "PartiallyPaid"].map((status) => (
-            <option key={status} value={status}>{status}</option>
+            <option key={status} value={status}>
+              {translatedValue(t, `userProfile.paymentStatuses.${status}`, status)}
+            </option>
           ))}
         </select>
       </label>
       <label>
-        المبلغ المدفوع
+        {text("amountPaid")}
         <input
           type="number"
           min="0"
           step="0.01"
           value={amountPaid}
           onChange={(event) => setAmountPaid(event.target.value)}
-          placeholder={registration.amountDue == null ? "غير محدد" : `المستحق ${registration.amountDue}`}
+          placeholder={registration.amountDue == null
+            ? text("amountUnspecified")
+            : `${text("dueAmount")} ${registration.amountDue}`}
         />
       </label>
       <label>
-        مرجع الدفع
+        {text("paymentReference")}
         <input
           value={reference}
           onChange={(event) => setReference(event.target.value)}
         />
       </label>
       <label>
-        ملاحظة الدفع
+        {text("paymentNote")}
         <input
           value={note}
           onChange={(event) => setNote(event.target.value)}
         />
       </label>
       <button className="btn btn-primary" type="submit" disabled={isSaving}>
-        {isSaving ? "جاري الحفظ..." : "حفظ بيانات الدفع"}
+        {isSaving ? text("saving") : text("savePayment")}
       </button>
     </form>
   );

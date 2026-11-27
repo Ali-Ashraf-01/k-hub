@@ -2,19 +2,35 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import ScrollManager from "./components/ScrollManager.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
+import CoachRoute from "./components/CoachRoute.jsx";
 
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import CourtsPage from "./pages/CourtsPage.jsx";
 import CourtDetailsPage from "./pages/CourtDetailsPage.jsx";
+import RankingsPage from "./pages/RankingsPage.jsx";
+import PlayerProfilePage from "./pages/PlayerProfilePage.jsx";
+import TournamentsPage from "./pages/TournamentsPage.jsx";
+import TournamentDetailsPage from "./pages/TournamentDetailsPage.jsx";
+import TournamentRegisterPage from "./pages/TournamentRegisterPage.jsx";
+import TournamentTeamRegisterPage from "./pages/TournamentTeamRegisterPage.jsx";
+import MyTournamentRegistrationsPage from "./pages/MyTournamentRegistrationsPage.jsx";
 
 import AboutPage from "./pages/AboutPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
 import AdminDeniedPage from "./pages/AdminDeniedPage.jsx";
+import AdminCoachesPage from "./pages/AdminCoachesPage.jsx";
+import AdminCourtsPage from "./pages/AdminCourtsPage.jsx";
+import AdminTrainingRegistrationsPage from "./pages/AdminTrainingRegistrationsPage.jsx";
+import AdminTournamentsPage from "./pages/AdminTournamentsPage.jsx";
+import AdminTournamentDetailPage from "./pages/AdminTournamentDetailPage.jsx";
+import CoachDashboardPage from "./pages/CoachDashboardPage.jsx";
+import CoachAttendancePage from "./pages/CoachAttendancePage.jsx";
 import TrainingSportDetailsPage from "./pages/TrainingSportDetailsPage.jsx";
 import CoachProfilePage from "./pages/CoachProfilePage.jsx";
 import TrainingRegistrationPage from "./pages/TrainingRegistrationPage.jsx";
@@ -25,6 +41,7 @@ import NotificationsPage from "./pages/NotificationsPage.jsx";
 export default function App() {
   return (
     <>
+      <ScrollManager />
       <Navbar />
 
       <main>
@@ -34,6 +51,40 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/courts" element={<CourtsPage />} />
           <Route path="/courts/:courtId" element={<CourtDetailsPage />} />
+
+          <Route path="/tournaments" element={<TournamentsPage />} />
+          <Route
+            path="/tournaments/my-registrations"
+            element={
+              <ProtectedRoute>
+                <MyTournamentRegistrationsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/rankings" element={<RankingsPage />} />
+
+          <Route
+            path="/players/:id"
+            element={<PlayerProfilePage />}
+          />
+          <Route path="/tournaments/:slug" element={<TournamentDetailsPage />} />
+          <Route
+            path="/tournaments/:slug/register"
+            element={
+              <ProtectedRoute>
+                <TournamentRegisterPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/tournaments/:slug/register-team"
+            element={
+              <ProtectedRoute>
+                <TournamentTeamRegisterPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin-denied" element={<AdminDeniedPage />} />
@@ -53,6 +104,24 @@ export default function App() {
               <ProtectedRoute>
                 <NotificationsPage />
               </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/coach"
+            element={
+              <CoachRoute>
+                <CoachDashboardPage />
+              </CoachRoute>
+            }
+          />
+
+          <Route
+            path="/coach/attendance"
+            element={
+              <CoachRoute>
+                <CoachAttendancePage />
+              </CoachRoute>
             }
           />
 
@@ -86,6 +155,51 @@ export default function App() {
             element={
               <AdminRoute>
                 <AdminUsersPage />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/admin/courts"
+            element={
+              <AdminRoute>
+                <AdminCourtsPage />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/admin/coaches"
+            element={
+              <AdminRoute>
+                <AdminCoachesPage />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/admin/training-registrations"
+            element={
+              <AdminRoute>
+                <AdminTrainingRegistrationsPage />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/admin/tournaments"
+            element={
+              <AdminRoute>
+                <AdminTournamentsPage />
+              </AdminRoute>
+            }
+          />
+
+          <Route
+            path="/admin/tournaments/:id"
+            element={
+              <AdminRoute>
+                <AdminTournamentDetailPage />
               </AdminRoute>
             }
           />

@@ -75,21 +75,43 @@ export default function CoachProfilePage() {
   }
 
   const trainingDetailsUrl = `/training/${sport.id}?court=${court.id}#coaches`;
+  const coachMetrics = [
+    Number.isFinite(coach.experienceYears) && coach.experienceYears > 0
+      ? { label: "الخبرة", value: `${coach.experienceYears} سنوات` }
+      : null,
+    Number.isFinite(coach.rating) && coach.rating > 0
+      ? { label: "التقييم", value: `⭐ ${coach.rating}` }
+      : null,
+    Number.isFinite(coach.sessions) && coach.sessions > 0
+      ? { label: "الحصص", value: `${coach.sessions}+` }
+      : null,
+    Number.isFinite(coach.price) && coach.price > 0
+      ? { label: "سعر الحصة", value: `${coach.price} ج.م` }
+      : null,
+  ].filter(Boolean);
 
   return (
     <div className="training-catalog-page" dir="rtl">
-      <section className="coach-profile-hero">
+      <section className="coach-profile-hero" aria-label="الملف المهني للكابتن">
         <div className="coach-profile-hero__image">
-          <img src={coach.image} alt={coach.name} />
+          {coach.image ? (
+            <img src={coach.image} alt={coach.name} />
+          ) : (
+            <span aria-hidden="true">{coach.name.charAt(0)}</span>
+          )}
         </div>
 
         <div className="coach-profile-hero__content">
           <Link className="training-back-link dark" to={trainingDetailsUrl}>
             → الرجوع لمدربي {sport.name}
           </Link>
-          <span>{coach.title}</span>
+          {coach.title && <span className="coach-profile-title">{coach.title}</span>}
           <h1>{coach.name}</h1>
-          <p>{coach.bio}</p>
+          <div className="coach-profile-specialization">
+            <span>{sport.name}</span>
+            {coach.sportType && <span>{coach.sportType}</span>}
+          </div>
+          {coach.bio && <p>{coach.bio}</p>}
           <div className="coach-profile-chips">
             {coach.specialties.map((specialty) => (
               <span key={specialty}>{specialty}</span>
@@ -98,72 +120,65 @@ export default function CoachProfilePage() {
         </div>
 
         <div className="coach-profile-hero__side">
-          <div>
-            <small>التقييم</small>
-            <strong>⭐ {coach.rating}</strong>
-          </div>
-          <div>
-            <small>الخبرة</small>
-            <strong>{coach.experienceYears} سنوات</strong>
-          </div>
-          <div>
-            <small>الحصص</small>
-            <strong>{coach.sessions}+</strong>
-          </div>
-          <div>
-            <small>سعر الحصة</small>
-            <strong>{coach.price} ج.م</strong>
-          </div>
+          {coachMetrics.map((metric) => (
+            <div key={metric.label}>
+              <small>{metric.label}</small>
+              <strong>{metric.value}</strong>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="coach-profile-layout">
         <main className="coach-profile-main">
-          <article className="coach-profile-panel">
-            <p className="coach-profile-eyebrow">CHAMPIONSHIPS</p>
-            <h2>البطولات والإنجازات</h2>
-            <div className="coach-achievements-list">
-              {coach.championships.map((championship, index) => (
-                <div key={championship}>
-                  <span>🏆</span>
-                  <div>
-                    <small>إنجاز {index + 1}</small>
+          {coach.experience.length > 0 && (
+            <article className="coach-profile-panel">
+              <p className="coach-profile-eyebrow">EXPERIENCE</p>
+              <h2>الخبرات العملية</h2>
+              <div className="coach-timeline">
+                {coach.experience.map((item) => (
+                  <div key={`${item.place}-${item.period}-${item.role}`}>
+                    <span />
+                    <div>
+                      {item.period && <small>{item.period}</small>}
+                      {item.role && <h3>{item.role}</h3>}
+                      {item.place && <p>{item.place}</p>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </article>
+          )}
+
+          {coach.certificates.length > 0 && (
+            <article className="coach-profile-panel">
+              <p className="coach-profile-eyebrow">QUALIFICATIONS</p>
+              <h2>الشهادات والدورات</h2>
+              <div className="coach-certificates-grid">
+                {coach.certificates.map((certificate) => (
+                  <div key={certificate}>
+                    <span>✓</span>
+                    <strong>{certificate}</strong>
+                  </div>
+                ))}
+              </div>
+            </article>
+          )}
+
+          {coach.championships.length > 0 && (
+            <article className="coach-profile-panel">
+              <p className="coach-profile-eyebrow">ACHIEVEMENTS</p>
+              <h2>البطولات والإنجازات</h2>
+              <div className="coach-achievements-list">
+                {coach.championships.map((championship, index) => (
+                  <div key={`${championship}-${index}`}>
+                    <span aria-hidden="true">🏆</span>
                     <strong>{championship}</strong>
                   </div>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="coach-profile-panel">
-            <p className="coach-profile-eyebrow">EXPERIENCE</p>
-            <h2>الخبرات العملية</h2>
-            <div className="coach-timeline">
-              {coach.experience.map((item) => (
-                <div key={`${item.place}-${item.period}`}>
-                  <span />
-                  <div>
-                    <small>{item.period}</small>
-                    <h3>{item.role}</h3>
-                    <p>{item.place}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="coach-profile-panel">
-            <p className="coach-profile-eyebrow">CERTIFICATES</p>
-            <h2>الشهادات والدورات</h2>
-            <div className="coach-certificates-grid">
-              {coach.certificates.map((certificate) => (
-                <div key={certificate}>
-                  <span>✓</span>
-                  <strong>{certificate}</strong>
-                </div>
-              ))}
-            </div>
-          </article>
+                ))}
+              </div>
+            </article>
+          )}
         </main>
 
         <aside className="coach-contact-card">
@@ -175,10 +190,12 @@ export default function CoachProfilePage() {
             مراجعة الطلب.
           </p>
 
-          <div className="coach-masked-phone">
-            <small>رقم الموبايل</small>
-            <strong>{coach.phoneMasked}</strong>
-          </div>
+          {coach.phoneMasked && (
+            <div className="coach-masked-phone">
+              <small>رقم الموبايل</small>
+              <strong>{coach.phoneMasked}</strong>
+            </div>
+          )}
 
           <div className="coach-selected-slot">
             <small>الملعب</small>

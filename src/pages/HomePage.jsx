@@ -5,7 +5,7 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 import { useCatalog } from "../context/CatalogContext.jsx";
 
 export default function HomePage() {
-  const { t, pick } = useLanguage();
+  const { language, t, pick } = useLanguage();
   const {
     courts,
     isCourtsLoading,
@@ -13,216 +13,219 @@ export default function HomePage() {
     refreshCourts,
   } = useCatalog();
   const featuredCourts = courts.slice(0, 3);
-  const sports = courts.map((court) => ({
-    id: court.id,
-    icon: court.icon,
-    type: pick(court.typeLabel),
-  }));
   const sportCards = [...new Map(courts.map((court) => [court.type, court])).values()];
-  const featuredSports = [...new Map(sports.map((sport) => [sport.type, sport])).values()];
+  const heroCourt = courts.find((court) => court.image);
   const trainingPaymentMethods = paymentMethods.filter(
     (method) => method.id === "instapay" || method.id === "vodafone-cash"
   );
+  const catalogUnavailable = isCourtsLoading || Boolean(courtsError);
 
   return (
-    <div className="page">
-      <section className="hero hero-v2">
-        <div className="hero-content hero-glass">
-          <p className="eyebrow">K-HUB Sports Club</p>
-          <h1>اختار الملعب وشوف التدريب والكباتن المتاحين</h1>
-          <p>
-            ابدأ من صفحة الملاعب، افتح تفاصيل الملعب، شوف مواعيد التدريب
-            المتاحة وملفات الكباتن، وبعدها ابعت طلب التسجيل للإدارة.
-          </p>
+    <div className="page home-page" dir={language === "ar" ? "rtl" : "ltr"}>
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero-copy">
+          <p className="home-eyebrow">{t("home.eyebrow")}</p>
+          <h1 id="home-hero-title">{t("home.title")}</h1>
+          <p className="home-hero-description">{t("home.desc")}</p>
 
-          <div className="hero-actions">
-            <Link className="btn btn-primary" to="/courts">
-              استعرض الملاعب
+          <div className="home-hero-actions">
+            <Link className="home-button home-button-primary" to="/courts">
+              {t("home.chooseCourt")}
+              <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="btn btn-outline" to="/about">
-              اعرف أكثر عن النادي
+            <Link className="home-button home-button-secondary" to="/about">
+              {t("nav.about")}
             </Link>
           </div>
 
-          <div className="hero-sports-strip" aria-label="Available sports">
-            {featuredSports.map((sport) => (
-              <span key={sport.id}>{sport.icon} {sport.type}</span>
-            ))}
+          <div className="home-hero-trust">
+            <span className="home-trust-mark" aria-hidden="true">✓</span>
+            <span>{t("home.heroNote")}</span>
           </div>
         </div>
 
-        <div className="hero-visual-card">
-          <div className="live-badge"><span /> Training programs</div>
-          <div className="booking-preview">
-            <div className="preview-top">
-              <div>
-                <small>المواعيد المتاحة</small>
-                <strong>تعرض قبل التسجيل</strong>
+        <div className="home-hero-visual">
+          <div className="home-hero-image-wrap">
+            <img
+              className="home-hero-image"
+              src={heroCourt?.image || "/training-placeholder.svg"}
+              alt={heroCourt ? pick(heroCourt.name) : t("home.heroImageAlt")}
+              fetchPriority="high"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = "/training-placeholder.svg";
+              }}
+            />
+            <div className="home-hero-image-shade" />
+            {heroCourt && (
+              <div className="home-hero-court-label">
+                <span className="home-hero-court-icon" aria-hidden="true">
+                  {heroCourt.icon}
+                </span>
+                <span>
+                  <small>{pick(heroCourt.typeLabel)}</small>
+                  <strong>{pick(heroCourt.name)}</strong>
+                </span>
               </div>
-              <span>🏅</span>
-            </div>
-            <h3>اختار الكابتن المناسب</h3>
-            <div className="preview-timeline">
-              <span className="done">ملعب</span>
-              <span className="active">مدرب</span>
-              <span>بيانات</span>
-              <span>مراجعة</span>
-            </div>
-            <div className="preview-user">
-              <div className="avatar-stack">
-                <i>م</i>
-                <i>أ</i>
-                <i>ك</i>
-              </div>
-              <p>الإدارة تحدد الموعد النهائي بعد مراجعة الطلب</p>
-            </div>
+            )}
           </div>
-
-          <div className="floating-stat one">
-            <strong>{courts.length}</strong>
-            <span>ملاعب</span>
-          </div>
-          <div className="floating-stat two">
-            <strong>CV</strong>
-            <span>ملفات مدربين</span>
+          <div className="home-hero-caption">
+            <span className="home-caption-indicator" aria-hidden="true" />
+            <span>{t("home.heroCaption")}</span>
+            {heroCourt && (
+              <strong>
+                {heroCourt.price} {t("common.cash")} / {heroCourt.duration} min
+              </strong>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="stats-row section compact-section">
-        <div>
-          <strong>{courts.length}</strong>
-          <span>ملاعب متاحة</span>
+      <section className="home-stats" aria-label={t("home.overviewLabel")}>
+        <div className="home-stat">
+          <strong>{catalogUnavailable ? "—" : courts.length}</strong>
+          <span>{t("home.courtsCount")}</span>
         </div>
-        <div>
-          <strong>{sportCards.length}</strong>
-          <span>ألعاب رياضية</span>
+        <div className="home-stat">
+          <strong>{catalogUnavailable ? "—" : sportCards.length}</strong>
+          <span>{t("home.sportsCount")}</span>
         </div>
-        <div>
-          <strong>08:00 - 23:00</strong>
-          <span>مواعيد العمل</span>
-        </div>
-        <div>
-          <strong>3</strong>
-          <span>لغات</span>
+        <div className="home-stat">
+          <strong>{trainingPaymentMethods.length}</strong>
+          <span>{t("home.onlineMethods")}</span>
         </div>
       </section>
 
-      <section className="section compact-section">
-        <div className="section-heading">
+      <section className="home-section" aria-labelledby="home-sports-title">
+        <div className="home-section-heading">
           <div>
-            <p className="eyebrow">Sports</p>
-            <h2>{t("nav.courts")}</h2>
+            <p className="home-section-kicker">{t("home.sportsEyebrow")}</p>
+            <h2 id="home-sports-title">{t("nav.courts")}</h2>
+            <p>{t("home.sportsDescription")}</p>
           </div>
+          <Link to="/courts" className="home-text-link">
+            {t("home.allCourts")}
+            <span aria-hidden="true">←</span>
+          </Link>
         </div>
 
-        {courtsError && (
-          <p className="profile-error">{courtsError}</p>
-        )}
-        <div className="sports-showcase-grid">
+        {courtsError && <p className="home-error" role="alert">{courtsError}</p>}
+        <div className="home-sports-grid">
           {isCourtsLoading ? (
-            <p>جاري تحميل الرياضات والملاعب...</p>
+            <p className="home-state-message" role="status">{t("home.loadingCourts")}</p>
           ) : courtsError ? (
-            <button className="btn btn-light" type="button" onClick={refreshCourts}>
-              إعادة تحميل الملاعب
+            <button className="home-retry-button" type="button" onClick={refreshCourts}>
+              {t("home.retry")}
             </button>
-          ) : sportCards.map((court) => (
-            <Link
-              key={court.type}
-              className="sport-showcase-card"
-              to="/courts"
-              style={{ "--accent": court.accent }}
-            >
-              <span>{court.icon}</span>
-              <strong>{pick(court.typeLabel)}</strong>
-              <p>{pick(court.description)}</p>
-            </Link>
-          ))}
+          ) : sportCards.length ? (
+            sportCards.map((court) => (
+              <Link
+                key={court.type}
+                className="home-sport-card"
+                to="/courts"
+                style={{ "--home-accent": court.accent }}
+              >
+                <span className="home-sport-icon" aria-hidden="true">{court.icon}</span>
+                <span className="home-sport-copy">
+                  <strong>{pick(court.typeLabel)}</strong>
+                  <span>{pick(court.description)}</span>
+                </span>
+                <span className="home-sport-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))
+          ) : (
+            <p className="home-state-message">{t("home.noCourts")}</p>
+          )}
         </div>
       </section>
 
-      <section className="section compact-section">
-        <div className="section-heading">
+      <section className="home-section home-courts-section" aria-labelledby="home-courts-title">
+        <div className="home-section-heading">
           <div>
-            <p className="eyebrow">طرق الدفع</p>
-            <h2>اختار وسيلة الدفع المناسبة عند التسجيل</h2>
-            <p>تسجيل التدريب الإلكتروني يحتاج رفع صورة واضحة لإثبات الدفع.</p>
+            <p className="home-section-kicker">{t("home.featuredEyebrow")}</p>
+            <h2 id="home-courts-title">{t("home.featuredTitle")}</h2>
+            <p>{t("home.courtsDescription")}</p>
           </div>
+          <Link to="/courts" className="home-text-link">
+            {t("home.allCourts")}
+            <span aria-hidden="true">←</span>
+          </Link>
         </div>
 
-        <div className="payment-grid">
-          {trainingPaymentMethods.map((method) => (
-            <article
-              className="payment-card"
-              key={method.id}
-              style={{ "--payment-accent": method.accent }}
-            >
-              <div className="payment-badge">{method.short}</div>
-              <div>
-                <h3>{pick(method.name)}</h3>
-                <p>{pick(method.description)}</p>
-              </div>
+        <div className="home-courts-grid">
+          {isCourtsLoading ? (
+            <p className="home-state-message" role="status">{t("home.loadingCourts")}</p>
+          ) : courtsError ? (
+            <div className="home-error-state" role="alert">
+              <p>{courtsError}</p>
+              <button className="home-retry-button" type="button" onClick={refreshCourts}>
+                {t("home.retry")}
+              </button>
+            </div>
+          ) : featuredCourts.length ? (
+            featuredCourts.map((court) => <CourtCard key={court.id} court={court} />)
+          ) : (
+            <p className="home-state-message">{t("home.noCourts")}</p>
+          )}
+        </div>
+      </section>
+
+      <section className="home-section home-steps-section" aria-labelledby="home-steps-title">
+        <div className="home-section-heading">
+          <div>
+            <p className="home-section-kicker">{t("home.stepsEyebrow")}</p>
+            <h2 id="home-steps-title">{t("home.stepsHeading")}</h2>
+          </div>
+        </div>
+        <div className="home-steps-grid">
+          {[
+            ["1", t("home.stepsTitle1"), t("home.stepsText1")],
+            ["2", t("home.stepsTitle2"), t("home.stepsText2")],
+            ["3", t("home.stepsTitle3"), t("home.stepsText3")],
+          ].map(([number, title, description]) => (
+            <article className="home-step-card" key={number}>
+              <span className="home-step-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-heading">
+      <section className="home-section home-payment-section" aria-labelledby="home-payment-title">
+        <div className="home-section-heading">
           <div>
-            <p className="eyebrow">Featured Courts</p>
-            <h2>ابدأ من الملعب المناسب</h2>
+            <p className="home-section-kicker">{t("home.paymentEyebrow")}</p>
+            <h2 id="home-payment-title">{t("home.paymentTitle")}</h2>
+            <p>{t("home.paymentDesc")}</p>
           </div>
-          <Link to="/courts" className="link-btn">
-            كل الملاعب ←
-          </Link>
         </div>
-
-        <div className="cards-grid">
-          {isCourtsLoading ? (
-            <div className="empty-state">
-              <h2>جاري تحميل الملاعب...</h2>
-            </div>
-          ) : courtsError ? (
-            <div className="empty-state">
-              <h2>تعذر تحميل الملاعب</h2>
-              <p>{courtsError}</p>
-              <button className="btn btn-primary" type="button" onClick={refreshCourts}>
-                إعادة المحاولة
-              </button>
-            </div>
-          ) : featuredCourts.map((court) => (
-            <CourtCard key={court.id} court={court} />
+        <div className="home-payment-grid">
+          {trainingPaymentMethods.map((method) => (
+            <article
+              className="home-payment-card"
+              key={method.id}
+              style={{ "--home-accent": method.accent }}
+            >
+              <span className="home-payment-badge">{method.short}</span>
+              <span>
+                <strong>{pick(method.name)}</strong>
+                <small>{pick(method.description)}</small>
+              </span>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="steps section compact-section">
-        <div className="step-card">
-          <span>1</span>
-          <h3>اختار الملعب</h3>
-          <p>شوف صور الملعب ومميزاته ومكانه داخل النادي.</p>
-        </div>
-        <div className="step-card featured-step">
-          <span>2</span>
-          <h3>شوف المواعيد والكباتن</h3>
-          <p>المواعيد للعرض فقط، وتقدر تفتح الـ CV الكامل لكل كابتن.</p>
-        </div>
-        <div className="step-card">
-          <span>3</span>
-          <h3>أرسل طلب التسجيل</h3>
-          <p>املأ بياناتك وارفع إثبات الدفع، والإدارة تتواصل معاك لتأكيد الموعد.</p>
-        </div>
-      </section>
-
-      <section className="cta-section section compact-section">
+      <section className="home-cta">
         <div>
-          <p className="eyebrow">Ready?</p>
-          <h2>ابدأ من صفحة الملاعب</h2>
-          <p>اختار الملعب المناسب وشوف كل تفاصيل التدريب قبل إرسال الطلب.</p>
+          <p className="home-section-kicker">{t("home.ctaEyebrow")}</p>
+          <h2>{t("home.ctaTitle")}</h2>
+          <p>{t("home.ctaDesc")}</p>
         </div>
-        <Link className="btn btn-primary" to="/courts">
-          اختار ملعب
+        <Link className="home-button home-button-primary" to="/courts">
+          {t("home.chooseCourt")}
+          <span aria-hidden="true">↗</span>
         </Link>
       </section>
     </div>

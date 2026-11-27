@@ -8,6 +8,7 @@ import { LanguageProvider } from "./context/LanguageContext.jsx";
 import { UserProfileProvider } from "./context/UserProfileContext.jsx";
 import { NotificationProvider } from "./context/NotificationContext.jsx";
 import { CatalogProvider } from "./context/CatalogContext.jsx";
+import { TournamentProvider } from "./context/TournamentContext.jsx";
 import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
@@ -17,9 +18,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <AuthProvider>
           <NotificationProvider>
             <CatalogProvider>
-              <UserProfileProvider>
-                <App />
-              </UserProfileProvider>
+              <TournamentProvider>
+                <UserProfileProvider>
+                  <App />
+                </UserProfileProvider>
+              </TournamentProvider>
             </CatalogProvider>
           </NotificationProvider>
         </AuthProvider>

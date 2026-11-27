@@ -1,5 +1,34 @@
+import { API_BASE_URL, resolveBackendUrl } from "../services/api.js";
+
 const DEFAULT_MAX_DIMENSION = 1280;
 const DEFAULT_QUALITY = 0.82;
+
+export function resolveImageUrl(path) {
+  if (!path) {
+    return "";
+  }
+
+  if (/^(?:https?:)?\/\//i.test(path) || /^(?:data|blob):/i.test(path)) {
+    return path;
+  }
+
+  return resolveBackendUrl(path);
+}
+
+export function toStoredImageUrl(value) {
+  const imageUrl = String(value ?? "").trim();
+  if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) {
+    return imageUrl;
+  }
+
+  const parsedUrl = new URL(imageUrl);
+  const backendUrl = new URL(API_BASE_URL);
+  if (parsedUrl.origin !== backendUrl.origin) {
+    return imageUrl;
+  }
+
+  return `${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+}
 
 export function validateImageFile(file, label = "الصورة", maximumBytes = 5 * 1024 * 1024) {
   if (!file) {
@@ -19,7 +48,7 @@ export function validateImageFile(file, label = "الصورة", maximumBytes = 5
   return null;
 }
 
-export function fileToOptimizedDataUrl(
+export function fileToOptimizedFile(
   file,
   {
     maxDimension = DEFAULT_MAX_DIMENSION,
@@ -27,6 +56,12 @@ export function fileToOptimizedDataUrl(
   } = {}
 ) {
   return new Promise((resolve, reject) => {
+    const supportedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    if (!supportedTypes.has(file?.type)) {
+      reject(new Error("الصورة لازم تكون JPG أو PNG أو WEBP."));
+      return;
+    }
+
     const reader = new FileReader();
 
     reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
@@ -55,8 +90,29 @@ export function fileToOptimizedDataUrl(
         context.drawImage(image, 0, 0, width, height);
 
         const outputType = file.type === "image/png" ? "image/webp" : file.type;
-        const dataUrl = canvas.toDataURL(outputType, quality);
-        resolve(dataUrl);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error("تعذر تجهيز الصورة."));
+            return;
+          }
+
+          const extensionByType = {
+            "image/jpeg": ".jpg",
+            "image/png": ".png",
+            "image/webp": ".webp",
+          };
+          const extension = extensionByType[blob.type];
+          if (!extension) {
+            reject(new Error("تعذر تجهيز الصورة بنوع ملف مدعوم."));
+            return;
+          }
+
+          const baseName = String(file.name ?? "image").replace(/\.[^.]*$/, "");
+          resolve(new File([blob], `${baseName}${extension}`, {
+            type: blob.type,
+            lastModified: Date.now(),
+          }));
+        }, outputType, quality);
       };
 
       image.src = String(reader.result);

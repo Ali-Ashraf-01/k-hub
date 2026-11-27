@@ -630,3 +630,749 @@
     height: 155px;
   }
 }
+
+.user-profile-page {
+  --profile-navy: var(--admin-navy, #0f2f46);
+  --profile-dark: var(--admin-dark, #071b2a);
+  --profile-gold: var(--admin-gold, #c4a46b);
+  --profile-cream: var(--admin-cream, #f6efe2);
+  --profile-card: var(--admin-surface, #fffaf0);
+  --profile-muted: var(--admin-muted, #746b5b);
+  --profile-line: var(--admin-border, rgba(15, 47, 70, 0.12));
+  width: min(1120px, 100%);
+  max-width: 100%;
+  margin-inline: auto;
+  gap: clamp(14px, 2vw, 22px);
+  color: var(--profile-dark);
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page *,
+.user-profile-page *::before,
+.user-profile-page *::after {
+  box-sizing: border-box;
+}
+
+.user-profile-page .profile-hero-card {
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: clamp(14px, 2.5vw, 28px);
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(196, 164, 107, 0.45);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(196, 164, 107, 0.2), transparent 38%),
+    linear-gradient(130deg, var(--profile-dark), var(--profile-navy));
+  box-shadow: 0 16px 38px rgba(7, 27, 42, 0.12);
+}
+
+.user-profile-page .profile-avatar-wrap {
+  width: 104px;
+  height: 104px;
+  border: 3px solid var(--profile-gold);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #efe1bf, var(--profile-gold));
+  color: var(--profile-navy);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.user-profile-page .profile-hero-content {
+  min-width: 0;
+}
+
+.user-profile-page .profile-hero-content .eyebrow {
+  margin: 0 0 7px;
+  color: #e8cf9d;
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.user-profile-page .profile-hero-content h1 {
+  max-width: 100%;
+  margin: 0 0 6px;
+  color: #fffaf0;
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-hero-content > p:not(.eyebrow) {
+  max-width: 100%;
+  color: rgba(255, 250, 240, 0.78);
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-meta-row {
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.user-profile-page .profile-meta-row span {
+  max-width: 100%;
+  padding: 6px 10px;
+  border-color: rgba(255, 250, 240, 0.2);
+  color: #fffaf0;
+  background: rgba(255, 250, 240, 0.09);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-meta-row .profile-account-active {
+  border-color: rgba(141, 213, 176, 0.35);
+  background: rgba(43, 125, 82, 0.28);
+}
+
+.user-profile-page .profile-meta-row .profile-account-inactive {
+  border-color: rgba(255, 184, 184, 0.38);
+  background: rgba(150, 45, 45, 0.28);
+}
+
+.user-profile-page .points-orb {
+  width: auto;
+  min-width: 116px;
+  min-height: 98px;
+  padding: 14px 18px;
+  border: 1px solid rgba(196, 164, 107, 0.8);
+  border-radius: 18px;
+  color: var(--profile-dark);
+  background: linear-gradient(145deg, #fffaf0, #efe1bf);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.13);
+}
+
+.user-profile-page .points-orb small,
+.user-profile-page .points-orb span {
+  color: var(--profile-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.user-profile-page .points-orb strong {
+  color: var(--profile-navy);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.user-profile-page .profile-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.user-profile-page .profile-stats-grid article {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--profile-line);
+  border-radius: 18px;
+  background: var(--profile-card);
+  box-shadow: 0 7px 20px rgba(7, 27, 42, 0.045);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.user-profile-page .profile-stats-grid article > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(196, 164, 107, 0.32);
+  border-radius: 11px;
+  color: var(--profile-navy);
+  background: #f1e5cc;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.user-profile-page .profile-stats-grid strong {
+  margin: 11px 0 3px;
+  color: var(--profile-navy);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.user-profile-page .profile-stats-grid p {
+  color: var(--profile-muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-columns {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.user-profile-page .profile-columns:not(.has-admin-tools) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.user-profile-page .profile-panel {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--profile-line);
+  border-radius: 20px;
+  background: var(--profile-card);
+  box-shadow: 0 8px 24px rgba(7, 27, 42, 0.055);
+}
+
+.user-profile-page .profile-panel-heading {
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.user-profile-page .profile-panel-heading .eyebrow {
+  margin: 0 0 5px;
+  color: #9a7941;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.user-profile-page .profile-panel-heading h2 {
+  color: var(--profile-navy);
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-details-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.user-profile-page .profile-details-list > div {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid rgba(15, 47, 70, 0.06);
+  border-radius: 13px;
+  background: #f7f2e8;
+}
+
+.user-profile-page .profile-details-list dt {
+  color: var(--profile-muted);
+  font-size: 0.75rem;
+}
+
+.user-profile-page .profile-details-list dd {
+  color: var(--profile-dark);
+  font-size: 0.9rem;
+}
+
+.user-profile-page .profile-edit-form {
+  border-color: var(--profile-line);
+}
+
+.user-profile-page .profile-edit-form h3 {
+  margin: 0 0 14px;
+  color: var(--profile-navy);
+  font-size: 1rem;
+}
+
+.user-profile-page .profile-edit-form label,
+.user-profile-page .admin-points-panel label {
+  min-width: 0;
+  margin-bottom: 12px;
+  color: var(--profile-navy);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.user-profile-page .profile-edit-form input,
+.user-profile-page .profile-edit-form select,
+.user-profile-page .admin-points-panel input {
+  min-width: 0;
+  min-height: 46px;
+  border-color: rgba(15, 47, 70, 0.2);
+  border-radius: 11px;
+  color: var(--profile-dark);
+  background: #fff;
+}
+
+.user-profile-page .profile-edit-form input:focus-visible,
+.user-profile-page .profile-edit-form select:focus-visible,
+.user-profile-page .admin-points-panel input:focus-visible {
+  border-color: var(--profile-gold);
+  outline: 3px solid rgba(196, 164, 107, 0.22);
+}
+
+.user-profile-page .profile-image-input input {
+  max-width: 100%;
+  font-size: 0.78rem;
+}
+
+.user-profile-page .admin-points-panel {
+  border-top: 3px solid var(--profile-gold);
+  background: linear-gradient(160deg, #fffaf0, #f3ead8);
+}
+
+.user-profile-page .points-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.user-profile-page .btn,
+.user-profile-page .link-btn {
+  min-height: 44px;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 800;
+}
+
+.user-profile-page .btn:focus-visible,
+.user-profile-page .link-btn:focus-visible,
+.user-profile-page .training-payment-trigger:focus-visible,
+.user-profile-page .image-lightbox-close:focus-visible {
+  outline: 3px solid rgba(196, 164, 107, 0.65);
+  outline-offset: 3px;
+}
+
+.user-profile-page .profile-save-button,
+.user-profile-page .profile-new-registration {
+  background: var(--profile-navy);
+}
+
+.user-profile-page .training-history-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.user-profile-page .training-history-card {
+  min-width: 0;
+  align-content: start;
+  gap: 13px;
+  padding: 15px;
+  border-color: var(--profile-line);
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+.user-profile-page .training-history-copy {
+  min-width: 0;
+}
+
+.user-profile-page .training-history-copy h3 {
+  margin: 10px 0 12px;
+  color: var(--profile-navy);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .training-history-copy p {
+  margin: 7px 0;
+  color: #344957;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .training-history-copy p > span {
+  color: var(--profile-muted);
+  font-weight: 800;
+}
+
+.user-profile-page .profile-transaction-reference {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.user-profile-page .training-history-copy small {
+  display: block;
+  margin-top: 11px;
+  color: var(--profile-muted);
+  line-height: 1.45;
+}
+
+.user-profile-page .training-history-images {
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+}
+
+.user-profile-page .training-profile-image {
+  min-width: 0;
+  color: var(--profile-muted);
+}
+
+.user-profile-page .training-profile-image img {
+  width: 52px;
+  height: 52px;
+  border-color: var(--profile-gold);
+}
+
+.user-profile-page .training-payment-trigger {
+  min-width: 0;
+  border-color: var(--profile-line);
+  border-radius: 12px;
+  color: var(--profile-navy);
+  background: #fff;
+  box-shadow: none;
+}
+
+.user-profile-page .training-payment-trigger img {
+  max-width: 100%;
+  height: 136px;
+  object-fit: cover;
+  background: #f1eee8;
+}
+
+.user-profile-page .training-payment-trigger > span,
+.user-profile-page .training-payment-trigger > small {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .training-payment-trigger > small {
+  color: var(--profile-muted);
+}
+
+.user-profile-page .training-admin-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.user-profile-page .profile-error,
+.user-profile-page .profile-success,
+.user-profile-page .points-message {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.user-profile-page .points-history-list {
+  gap: 8px;
+}
+
+.user-profile-page .points-history-list article {
+  min-width: 0;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 1px solid rgba(15, 47, 70, 0.06);
+  background: #f8f3e9;
+}
+
+.user-profile-page .points-history-list article > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.user-profile-page .points-history-list strong {
+  min-width: 52px;
+  padding: 2px 6px;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.user-profile-page .points-history-list p {
+  margin: 0 0 4px;
+  color: var(--profile-dark);
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .points-history-list small {
+  display: block;
+  color: var(--profile-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.user-profile-page .profile-attendance-present,
+.user-profile-page .profile-attendance-absent {
+  min-width: 74px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.82rem;
+}
+
+.user-profile-page .image-lightbox {
+  padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.user-profile-page .image-lightbox-content {
+  max-width: 100%;
+  border: 1px solid rgba(196, 164, 107, 0.35);
+  background: var(--profile-card);
+}
+
+.user-profile-page .image-lightbox-content img {
+  max-width: 100%;
+}
+
+.user-profile-page .profile-unavailable {
+  border: 1px solid var(--profile-line);
+  border-radius: 20px;
+  background: var(--profile-card);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .user-profile-page .profile-stats-grid article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 24px rgba(7, 27, 42, 0.09);
+  }
+
+  .user-profile-page .training-history-card {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .user-profile-page .training-history-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 25px rgba(7, 27, 42, 0.09);
+  }
+}
+
+@media (max-width: 760px) {
+  .user-profile-page .profile-hero-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 14px;
+    padding: 17px;
+    border-radius: 19px;
+    text-align: start;
+  }
+
+  .user-profile-page .profile-avatar-wrap {
+    width: 80px;
+    height: 80px;
+    font-size: 25px;
+    border-radius: 50%;
+  }
+
+  .user-profile-page .profile-hero-content h1 {
+    font-size: clamp(1.18rem, 5vw, 1.55rem);
+  }
+
+  .user-profile-page .profile-meta-row {
+    justify-content: flex-start;
+  }
+
+  .user-profile-page .points-orb {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr auto auto;
+    justify-items: start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 11px 14px;
+    border-radius: 13px;
+    text-align: start;
+  }
+
+  .user-profile-page .points-orb strong {
+    font-size: 1.45rem;
+  }
+
+  .user-profile-page .profile-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .user-profile-page .profile-stats-grid article {
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .user-profile-page .profile-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-profile-page .training-history-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-profile-page .profile-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .user-profile-page .profile-new-registration {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .user-profile-page {
+    gap: 12px;
+  }
+
+  .user-profile-page .profile-hero-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .user-profile-page .profile-avatar-wrap {
+    width: 64px;
+    height: 64px;
+    font-size: 21px;
+  }
+
+  .user-profile-page .profile-meta-row span {
+    padding: 5px 7px;
+    font-size: 0.68rem;
+  }
+
+  .user-profile-page .profile-panel {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .user-profile-page .profile-details-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-profile-page .profile-edit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-profile-page .points-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .user-profile-page .training-history-images {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .user-profile-page .training-profile-image img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .user-profile-page .training-payment-trigger img {
+    height: 116px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-profile-page *,
+  .user-profile-page *::before,
+  .user-profile-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Honorary tournament points (separate from training points) ── */
+
+.profile-honorary-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-honorary-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+}
+
+.profile-honorary-total span {
+  color: var(--muted, #64748b);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.profile-honorary-total strong {
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.profile-achievements-grid {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-achievement {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+}
+
+.profile-achievement strong {
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.profile-achievement span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.profile-achievement small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.profile-achievement em {
+  color: #64748b;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.profile-achievement-team {
+  display: block;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.profile-monthly-record {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-monthly-record h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.profile-monthly-record ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-monthly-record ul li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.profile-monthly-record ul li span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.profile-monthly-record ul li strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+@media (min-width: 620px) {
+  .profile-achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  }
+}

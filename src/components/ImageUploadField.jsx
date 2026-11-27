@@ -4,6 +4,17 @@ import { uploadImage } from "../services/uploadService.js";
 import { convertImageToJpeg } from "../utils/convertImageToJpeg.js";
 import { resolveImageUrl, validateImageFile } from "../utils/imageUtils.js";
 
+// Documented backend limit for the final stored image is 5 MB; the raw file gets
+// a larger, client-side-only cap because it is compressed before uploading.
+const RAW_ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const RAW_MAX_BYTES = 20 * 1024 * 1024;
+
+function isAllowedRawImage(file) {
+  if (RAW_ALLOWED_TYPES.includes(file.type)) return true;
+  const name = String(file.name ?? "").toLowerCase();
+  return name.endsWith(".heic") || name.endsWith(".heif");
+}
+
 export default function ImageUploadField({
   label,
   value,
@@ -34,6 +45,12 @@ export default function ImageUploadField({
     try {
       const uploaded = [];
       for (const rawFile of files) {
+        if (!isAllowedRawImage(rawFile)) {
+          throw new Error(t("admin.imageTypeSupported"));
+        }
+        if (rawFile.size > RAW_MAX_BYTES) {
+          throw new Error(t("admin.imageRawTooLarge"));
+        }
         const converted = await convertImageToJpeg(rawFile);
         const validationError = validateImageFile(converted, label);
         if (validationError) throw new Error(validationError);

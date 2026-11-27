@@ -423,3 +423,147 @@
   font-size: 0.78rem;
   line-height: 1.7;
 }
+
+.training-registration-page {
+  padding-block: clamp(20px, 4vw, 48px) 72px;
+}
+
+.training-registration-shell {
+  border-radius: 26px;
+}
+
+.training-registration-header {
+  padding-bottom: 42px;
+}
+
+.training-registration-header h1 {
+  max-width: 720px;
+  line-height: 1.25;
+}
+
+.training-selection-summary {
+  gap: 12px;
+  align-items: stretch;
+}
+
+.training-selection-sport {
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.training-selection-sport__main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-selection-sport__main > div {
+  min-width: 0;
+}
+
+.training-selection-sport__main strong,
+.training-selection-sport__main span {
+  overflow-wrap: anywhere;
+}
+
+.training-selection-detail {
+  min-width: 0;
+  border: 1px solid #e4eee8;
+}
+
+.registration-form-section {
+  background: linear-gradient(145deg, #fbfdfc, #f6faf8);
+}
+
+.registration-field input[type="text"],
+.registration-field input[type="number"] {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.registration-payment-card {
+  border-color: #e4eee8;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.registration-payment-card:focus-within {
+  outline: 3px solid rgba(13, 107, 71, 0.25);
+  outline-offset: 2px;
+}
+
+.registration-upload {
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.registration-upload:focus-within {
+  border-color: #0d6b47;
+  background: #f5fbf7;
+}
+
+.registration-submit-button,
+.registration-primary-button {
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.registration-submit-button:not(:disabled):hover,
+.registration-primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(33, 199, 124, 0.25);
+}
+
+.registration-submit-button:focus-visible,
+.registration-primary-button:focus-visible,
+.registration-profile-link:focus-visible,
+.registration-back-link:focus-visible {
+  outline: 3px solid #7bbd9d;
+  outline-offset: 3px;
+}
+
+.registration-message {
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .training-selection-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .training-registration-page {
+    padding: 12px 8px 40px;
+  }
+
+  .training-registration-shell {
+    border-radius: 20px;
+  }
+
+  .training-registration-header {
+    padding: 24px 20px 38px;
+  }
+
+  .training-selection-summary {
+    margin-inline: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .training-selection-detail {
+    min-height: 68px;
+  }
+
+  .training-registration-form {
+    gap: 14px;
+    padding: 20px 14px 26px;
+  }
+
+  .registration-form-section {
+    padding: 18px 14px;
+    border-radius: 17px;
+  }
+
+  .registration-upload--payment {
+    min-height: 190px;
+  }
+}

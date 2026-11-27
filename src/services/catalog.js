@@ -1,3 +1,7 @@
+import {
+  getCourtImageForSport,
+  handballImageCredit,
+} from "../data/courts.js";
 import { trainingSports } from "../data/trainingCatalog.js";
 import { apiRequest, resolveBackendUrl } from "./api.js";
 
@@ -48,6 +52,7 @@ export function mapCourtDto(court) {
     resolveBackendUrl(image)
   );
   const features = requireArray(court.features, "/api/courts");
+  const sportImage = getCourtImageForSport(court.sportType);
 
   return {
     ...court,
@@ -60,8 +65,12 @@ export function mapCourtDto(court) {
     duration: court.durationMinutes,
     capacity: getCapacityLabels(court.capacity),
     tag: localize(court.tag ?? ""),
-    image: resolveBackendUrl(court.imageUrl ?? ""),
-    gallery,
+    image: sportImage || resolveBackendUrl(court.imageUrl ?? ""),
+    imageCredit:
+      String(court.sportType).toLowerCase() === "handball"
+        ? handballImageCredit
+        : null,
+    gallery: sportImage ? [sportImage] : gallery,
     description: localize(description),
     longDescription: localize(longDescription),
     features: localize(features),
@@ -80,7 +89,9 @@ export function mapCoachDto(coach) {
     ...coach,
     sportId: getSportId(coach.sportType),
     image: resolveBackendUrl(coach.imageUrl),
-    sessions: coach.sessions,
+    sessions: coach.sessions ?? coach.sessionsCount,
+    price: coach.price ?? coach.sessionPrice,
+    phoneMasked: coach.phoneMasked ?? "",
     championships: Array.isArray(coach.championships)
       ? coach.championships.map((item) =>
         typeof item === "string"
@@ -95,7 +106,11 @@ export function mapCoachDto(coach) {
           : [item.title, item.issuer, item.year].filter(Boolean).join(" · ")
       )
       : [],
-    experience: Array.isArray(coach.experience) ? coach.experience : [],
+    experience: Array.isArray(coach.experience)
+      ? coach.experience
+      : Array.isArray(coach.experiences)
+        ? coach.experiences
+        : [],
     specialties: Array.isArray(coach.specialties) ? coach.specialties : [],
   };
 }

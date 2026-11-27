@@ -44,6 +44,8 @@ export default function Footer() {
         <div className="footer-col">
           <h3>Links</h3>
           <Link to="/courts">{t("nav.courts")}</Link>
+          <Link to="/tournaments">{t("nav.tournaments")}</Link>
+          <Link to="/rankings">{t("rankings.nav")}</Link>
           <Link to="/about">{t("nav.about")}</Link>
           <Link to="/contact">{t("nav.contact")}</Link>
         </div>

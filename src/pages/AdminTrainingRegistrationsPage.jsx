@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useUserProfiles } from "../context/UserProfileContext.jsx";
 import { getCoaches } from "../services/coachService.js";
 import "./AdminTrainingRegistrationsPage.css";
+import "./AdminExperience.css";
 
 const statusMeta = {
   Pending: { className: "chip warning", label: "قيد المراجعة" },
@@ -12,7 +13,12 @@ const statusMeta = {
 };
 
 export default function AdminTrainingRegistrationsPage() {
-  const { trainingRegistrations, updateTrainingStatus, isLoadingRegistrations } = useUserProfiles();
+  const {
+    trainingRegistrations,
+    updateTrainingStatus,
+    isLoading,
+    error: contextError,
+  } = useUserProfiles();
   const [statusFilter, setStatusFilter] = useState("all");
   const [reviewingId, setReviewingId] = useState(null);
   const [coaches, setCoaches] = useState([]);
@@ -24,6 +30,8 @@ export default function AdminTrainingRegistrationsPage() {
     reviewNote: "",
   });
   const [submitting, setSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewMessage, setReviewMessage] = useState("");
 
   const pendingCount = trainingRegistrations.filter((r) => r.status === "Pending").length;
   const approvedCount = trainingRegistrations.filter((r) => r.status === "Approved").length;
@@ -42,6 +50,8 @@ export default function AdminTrainingRegistrationsPage() {
 
   async function openReview(reg) {
     setReviewingId(reg.id);
+    setReviewError("");
+    setReviewMessage("");
     setForm({
       status: "Approved",
       assignedCoachId: reg.assignedCoachId ?? "",
@@ -52,13 +62,15 @@ export default function AdminTrainingRegistrationsPage() {
     try {
       const data = await getCoaches(reg.sportType);
       setCoaches(data ?? []);
-    } catch {
+    } catch (requestError) {
       setCoaches([]);
+      setReviewError(requestError.message || "تعذر تحميل قائمة الكباتن.");
     }
   }
 
   function closeReview() {
     setReviewingId(null);
+    setReviewError("");
   }
 
   function handleFormChange(e) {
@@ -68,25 +80,28 @@ export default function AdminTrainingRegistrationsPage() {
 
   async function handleSubmit(regId) {
     setSubmitting(true);
+    setReviewError("");
+    setReviewMessage("");
     try {
       const payload = { status: form.status };
       if (form.status === "Approved") {
         if (form.assignedCoachId) payload.assignedCoachId = form.assignedCoachId;
         if (form.assignedDate) payload.assignedDate = form.assignedDate;
-        if (form.assignedTime) payload.assignedTime = form.assignedTime;
+        if (form.assignedTime) payload.assignedTime = `${form.assignedTime}:00`;
       }
       if (form.reviewNote.trim()) payload.reviewNote = form.reviewNote.trim();
-      await updateTrainingStatus(regId, payload.status, payload);
+      await updateTrainingStatus(regId, payload);
       setReviewingId(null);
-    } catch {
-      // handled by context
+      setReviewMessage("تم تحديث طلب التدريب.");
+    } catch (requestError) {
+      setReviewError(requestError.message || "تعذر تحديث طلب التدريب.");
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="page section">
+    <div className="page section admin-experience-page">
       <section className="courts-hero admin-hero">
         <div>
           <p className="eyebrow">Admin Review</p>
@@ -140,7 +155,11 @@ export default function AdminTrainingRegistrationsPage() {
           </div>
         </div>
 
-        {isLoadingRegistrations ? (
+        {contextError && <p className="profile-error" role="alert">{contextError}</p>}
+        {reviewError && <p className="profile-error" role="alert">{reviewError}</p>}
+        {reviewMessage && <p className="profile-success" role="status">{reviewMessage}</p>}
+
+        {isLoading ? (
           <div className="empty-state"><p>جار التحميل...</p></div>
         ) : filtered.length === 0 ? (
           <div className="empty-state">

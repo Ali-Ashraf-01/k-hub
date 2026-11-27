@@ -1,3 +1,19 @@
+export const courtImagesBySport = {
+  basketball: "/court-images/basketball.jpg",
+  handball: "/court-images/handball.jpg",
+};
+
+export const handballImageCredit = {
+  photoUrl:
+    "https://commons.wikimedia.org/wiki/File:2011_World_Men%27s_Handball_Championship_-_Mamdouh_(Egypt)_in_the_middle_of_France%27s_defense.jpg",
+  authorUrl: "https://www.flickr.com/photos/84554176@N00/5538861941/",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+};
+
+export function getCourtImageForSport(sportType) {
+  return courtImagesBySport[String(sportType ?? "").toLowerCase()] ?? "";
+}
+
 export const courts = [
   {
     id: 'padel-1',
@@ -48,11 +64,9 @@ export const courts = [
     capacity: { ar: '10 لاعبين', en: '10 players', fr: '10 joueurs' },
     rating: 4.7,
     tag: { ar: 'مجموعات', en: 'Groups', fr: 'Groupes' },
-    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80',
+    image: courtImagesBySport.basketball,
     gallery: [
-      'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80'
+      courtImagesBySport.basketball,
     ],
     description: { ar: 'مساحة ممتازة للتمرين والماتشات السريعة مع أصحابك.', en: 'A great space for practice and fast matches with your friends.', fr: 'Un excellent espace pour l’entraînement et les matchs rapides avec vos amis.' },
     longDescription: { ar: 'الملعب مناسب للتدريبات الفردية والجماعية مع تجهيزات أساسية وإضاءة جيدة.', en: 'The court is suitable for individual and group training with basic equipment and good lighting.', fr: 'Le terrain convient aux entraînements individuels et en groupe avec des équipements de base et un bon éclairage.' },
@@ -73,12 +87,9 @@ export const courts = [
     capacity: { ar: '14 لاعبًا', en: '14 players', fr: '14 joueurs' },
     rating: 4.8,
     tag: { ar: 'احترافي', en: 'Professional', fr: 'Professionnel' },
-    image: 'https://images.pexels.com/photos/32681162/pexels-photo-32681162.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    gallery: [
-      'https://images.pexels.com/photos/32681162/pexels-photo-32681162.jpeg?auto=compress&cs=tinysrgb&w=1400',
-      'https://images.pexels.com/photos/32681162/pexels-photo-32681162.jpeg?auto=compress&cs=tinysrgb&w=1200',
-      'https://images.pexels.com/photos/32681162/pexels-photo-32681162.jpeg?auto=compress&cs=tinysrgb&w=1000'
-    ],
+    image: courtImagesBySport.handball,
+    imageCredit: handballImageCredit,
+    gallery: [courtImagesBySport.handball],
     description: {
       ar: 'ملعب هاند بول مجهز للتدريبات والمباريات الجماعية بأرضية آمنة ومساحة مناسبة للفرق.',
       en: 'A fully equipped handball court for training sessions and team matches, with a safe surface and suitable space for teams.',

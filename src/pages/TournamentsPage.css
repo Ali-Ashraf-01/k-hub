@@ -1,0 +1,29 @@
+/* Tournaments list page */
+
+.tournaments-hero-eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tournament-card-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 170px;
+  font-size: 56px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.32));
+}
+
+.tournament-card-status {
+  display: inline-flex;
+  padding: 0;
+  background: transparent;
+}
+
+.tournament-card-status .chip {
+  font-size: 12px;
+}
+
+.tournament-card .court-tag {
+  color: #fff;
+}

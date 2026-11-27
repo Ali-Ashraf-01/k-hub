@@ -7,6 +7,7 @@ import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 
 import { validateImageFile } from "../utils/imageUtils.js";
+import ImageCredit from "../components/ImageCredit.jsx";
 import "./TrainingRegistrationPage.css";
 
 const paymentMethods = [
@@ -217,7 +218,7 @@ function handleImageChange(event, setter, label) {
 
   if (courtId && isCourtsLoading && !court) {
     return (
-      <main className="training-registration-page" dir="rtl">
+      <main className="training-registration-page" dir="rtl" aria-busy="true">
         <section className="training-registration-missing">
           <h1>جاري تحميل بيانات الملعب...</h1>
         </section>
@@ -227,7 +228,7 @@ function handleImageChange(event, setter, label) {
 
   if (!sport || !court || !courtMatchesSport) {
     return (
-      <main className="training-registration-page" dir="rtl">
+      <main className="training-registration-page" dir="rtl" aria-busy="true">
         <section className="training-registration-missing">
           <h1>اختيارات التسجيل غير مكتملة</h1>
           <p>
@@ -268,16 +269,19 @@ function handleImageChange(event, setter, label) {
 
         <section className="training-selection-summary">
           <div className="training-selection-sport">
-            <img src={sport.image} alt={sport.name} />
-            <div>
-              <small>اللعبة المختارة</small>
-              <strong>{sport.name}</strong>
-              <span>
-                {sport.duration != null && sport.level
-                  ? `${sport.duration} دقيقة • ${sport.level}`
-                  : sport.englishName}
-              </span>
+            <div className="training-selection-sport__main">
+              <img src={sport.image} alt={sport.name} />
+              <div>
+                <small>اللعبة المختارة</small>
+                <strong>{sport.name}</strong>
+                <span>
+                  {sport.duration != null && sport.level
+                    ? `${sport.duration} دقيقة • ${sport.level}`
+                    : sport.englishName}
+                </span>
+              </div>
             </div>
+            <ImageCredit credit={sport.imageCredit} />
           </div>
 
           <div className="training-selection-detail">
@@ -308,6 +312,7 @@ function handleImageChange(event, setter, label) {
         <form
           className="training-registration-form"
           onSubmit={handleSubmit}
+          aria-busy={isSubmitting}
           noValidate
         >
           <section className="registration-form-section">
@@ -421,9 +426,9 @@ function handleImageChange(event, setter, label) {
             />
           </section>
 
-          {error && <div className="registration-message error">{error}</div>}
+          {error && <div className="registration-message error" role="alert">{error}</div>}
           {success && (
-            <div className="registration-message success">{success}</div>
+            <div className="registration-message success" role="status">{success}</div>
           )}
 
           <button
