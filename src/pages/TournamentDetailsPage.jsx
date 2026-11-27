@@ -121,6 +121,7 @@ export default function TournamentDetailsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState(readInitialTab);
+  const [feedFilter, setFeedFilter] = useState("all");
   const lastSequenceRef = useRef(0);
 
   const now = useNowTicker(60000);
@@ -276,6 +277,22 @@ export default function TournamentDetailsPage() {
     ],
     [dashboard]
   );
+
+  const filteredFeedEntries = useMemo(() => {
+    const today = new Date().toDateString();
+    return feedEntries.filter((entry) => {
+      if (feedFilter === "all") return true;
+      if (feedFilter === "live")
+        return entry.type === "MatchStarted" || entry.type === "PeriodResult";
+      if (feedFilter === "finished")
+        return entry.type === "MatchResult" || entry.type === "ChampionDecided";
+      if (feedFilter === "today")
+        return entry.postedAt
+          ? new Date(entry.postedAt).toDateString() === today
+          : false;
+      return true;
+    });
+  }, [feedEntries, feedFilter]);
 
   const feedTypeLabel = (type) => {
     const key = FEED_TYPE_LABELS[type];
@@ -490,12 +507,24 @@ export default function TournamentDetailsPage() {
 
       <section className="tournament-hub-section tournament-tab-content" data-tab="matches" data-active={isActive("matches") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.feed")}</h2>
+        <div className="feed-filters">
+          {["all", "live", "today", "finished"].map((filterKey) => (
+            <button
+              key={filterKey}
+              type="button"
+              className={`feed-filter-btn ${feedFilter === filterKey ? "active" : ""}`}
+              onClick={() => setFeedFilter(filterKey)}
+            >
+              {filterKey}
+            </button>
+          ))}
+        </div>
         <ul className="tournament-hub-feed">
-          {feedEntries.length === 0 ? (
+          {filteredFeedEntries.length === 0 ? (
             <li className="tournament-feed-empty">{t("tournaments.feedList.empty")}</li>
           ) : (
-            feedEntries.map((entry, index) => (
-              <li className="tournament-feed-entry" key={entry.sequenceNumber ?? entry.matchId ?? index}>
+            filteredFeedEntries.map((entry, index) => (
+              <li className="tournament-feed-entry slide-down" key={entry.sequenceNumber ?? entry.matchId ?? index}>
                 <span className="chip">{feedTypeLabel(entry.type)}</span>
                 <p>{entry.text}</p>
                 <div className="tournament-feed-meta">
