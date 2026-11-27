@@ -33,6 +33,18 @@
   flex-direction: column;
   gap: 12px;
   min-width: 260px;
+  position: relative;
+}
+
+.bracket-round:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -10px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: var(--border);
+  transform: translateY(-50%);
 }
 
 .bracket-round-header {
