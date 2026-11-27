@@ -33,13 +33,10 @@ import "./TournamentDetailsPage.css";
 
 const HUB_TABS = [
   "overview",
-  "participants",
+  "draw",
+  "matches",
   "standings",
-  "feed",
-  "groups",
-  "fixtures",
-  "bracket",
-  "champion",
+  "participants",
 ];
 
 const FEED_TYPE_LABELS = {
@@ -287,13 +284,10 @@ export default function TournamentDetailsPage() {
 
   const tabLabels = {
     overview: t("tournaments.tabs.overview"),
-    participants: t("tournaments.tabs.participants"),
+    draw: t("tournaments.tabs.bracket"),
+    matches: t("tournaments.tabs.fixtures"),
     standings: t("tournaments.tabs.standings"),
-    feed: t("tournaments.tabs.feed"),
-    groups: t("tournaments.tabs.groups"),
-    fixtures: t("tournaments.tabs.fixtures"),
-    bracket: t("tournaments.tabs.bracket"),
-    champion: t("tournaments.tabs.champion"),
+    participants: t("tournaments.tabs.participants"),
   };
 
   const isActive = (tab) => activeTab === tab;
@@ -494,7 +488,7 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="feed" data-active={isActive("feed") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="matches" data-active={isActive("matches") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.feed")}</h2>
         <ul className="tournament-hub-feed">
           {feedEntries.length === 0 ? (
@@ -527,7 +521,7 @@ export default function TournamentDetailsPage() {
         </ul>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="groups" data-active={isActive("groups") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="draw" data-active={isActive("draw") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.groups")}</h2>
         <div className="tournament-groups-grid">
           {(dashboard.groups ?? []).length === 0 ? (
@@ -587,7 +581,7 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="fixtures" data-active={isActive("fixtures") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="matches" data-active={isActive("matches") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.fixtures")}</h2>
         <div className="tournament-fixtures-view">
           {fixtures.length === 0 ? (
@@ -603,12 +597,12 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="bracket" data-active={isActive("bracket") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="draw" data-active={isActive("draw") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.bracket")}</h2>
         <TournamentBracket bracket={dashboard.bracket} variant="public" />
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="champion" data-active={isActive("champion") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="overview" data-active={isActive("overview") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.champion")}</h2>
         <div className="tournament-champion-banner">
           <span className="tournament-champion-crown" aria-hidden="true">🏆</span>

@@ -4,7 +4,7 @@
   display: inline-block;
   margin-bottom: 14px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -18,8 +18,8 @@
   gap: 18px;
   padding: 24px;
   border-radius: 26px;
-  background: #fff;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  background: var(--card);
+  box-shadow: 0 18px 40px var(--shadow-sm);
 }
 
 .tournament-details-chips {
@@ -35,7 +35,7 @@
 
 .tournament-details-heading p {
   margin: 0;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .tournament-details-panel {
@@ -44,13 +44,13 @@
   gap: 12px;
   padding: 14px;
   border-radius: 18px;
-  background: rgba(15, 23, 42, 0.03);
+  background: var(--bg-elevated);
 }
 
 .tournament-details-panel small {
   display: block;
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   margin-bottom: 4px;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .tournament-countdown {
-  color: #b45309;
+  color: var(--accent);
   font-size: 12px;
 }
 
@@ -69,12 +69,12 @@
   gap: 4px;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(220, 38, 38, 0.08);
-  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: var(--danger-soft);
+  border: 1px solid rgba(248,113,113,0.35);
 }
 
 .tournament-cancelled-banner strong {
-  color: #b91c1c;
+  color: var(--danger);
 }
 
 .tournament-register-box {
@@ -99,7 +99,7 @@
 
 .tournament-register-note small {
   width: 100%;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .tournament-register-note.is-registered {
@@ -117,22 +117,22 @@
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.4);
-  background: #fff;
+  background: var(--card);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 .tournament-tabs button.active {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--card);
 }
 
 .tournament-tab-content {
   padding: 20px;
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
 }
 
@@ -143,11 +143,11 @@
 .tournament-rules-text {
   white-space: pre-wrap;
   line-height: 1.9;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .tournament-rules-empty {
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .tournament-participants-list {
@@ -170,7 +170,7 @@
 }
 
 .tournament-participants-list small {
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .tournament-teams-grid {
@@ -202,7 +202,7 @@
   margin: 8px 0 0;
   padding-inline-start: 18px;
   font-size: 13px;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
@@ -225,7 +225,7 @@
 
 .tournament-hub-section h2 {
   margin: 0 0 12px;
-  color: #0f172a;
+  color: var(--text);
   font-size: clamp(1.05rem, 3vw, 1.25rem);
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -257,7 +257,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(148, 163, 184, 0.3);
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
 }
 
 .tournament-gallery-photo {
@@ -279,7 +279,7 @@
 .tournament-gallery-card small {
   display: block;
   margin-top: 2px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -310,14 +310,14 @@
 }
 
 .tournament-leaderboard-table th {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.3px;
 }
 
 .tournament-leaderboard-table .is-first {
-  color: #b45309;
+  color: var(--accent);
   font-weight: 900;
 }
 
@@ -333,7 +333,7 @@
 
 .tournament-group-standing h3 {
   margin: 0 0 8px;
-  color: #0f172a;
+  color: var(--text);
   font-size: 15px;
   font-weight: 700;
 }
@@ -353,7 +353,7 @@
 }
 
 .tournament-group-standing-table th {
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 900;
   text-transform: uppercase;
   font-size: 10px;
@@ -398,12 +398,12 @@
 }
 
 .tournament-feed-meta small {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 12px;
 }
 
 .tournament-feed-empty {
-  color: #64748b;
+  color: var(--text-secondary);
   text-align: center;
   padding: 28px;
 }
@@ -433,7 +433,7 @@
 
 .tournament-fixture-schedule,
 .tournament-fixture-periods {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 12px;
 }
 
@@ -450,7 +450,7 @@
 }
 
 .tournament-fixture-status {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 12px;
 }
 
@@ -477,3 +477,4 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
