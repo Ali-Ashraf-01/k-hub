@@ -7,6 +7,7 @@ export default function CourtsPage() {
   const { language, t, pick } = useLanguage();
   const {
     courts,
+    coaches,
     isCourtsLoading,
     courtsError,
     refreshCourts,
@@ -97,9 +98,12 @@ export default function CourtsPage() {
         </div>
       ) : (
         <div className="cards-grid">
-          {filteredCourts.map((court) => (
-            <CourtCard key={court.id} court={court} />
-          ))}
+          {filteredCourts.map((court) => {
+            const coachCount = coaches.filter(
+              (coach) => String(coach.sportType) === String(court.type)
+            ).length;
+            return <CourtCard key={court.id} court={court} coachCount={coachCount} />;
+          })}
         </div>
       )}
     </div>

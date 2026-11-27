@@ -1,5 +1,91 @@
 /* Design tokens are defined in design-tokens.css */
 
+/* ===== Courts redesign ===== */
+.court-image-16x9 {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.court-image-16x9 .court-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.court-sport-badge {
+  inset-inline-start: 12px;
+  inset-block-start: 12px;
+}
+.court-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+.court-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+.court-tabs {
+  display: flex;
+  gap: 8px;
+  margin-block: 16px;
+  flex-wrap: wrap;
+}
+.court-tabs button {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-weight: 700;
+}
+.court-tabs button.active {
+  background: var(--primary);
+  color: #04130a;
+  border-color: transparent;
+}
+.court-tab-panel {
+  margin-block-start: 12px;
+}
+.coaches-mini-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.coach-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.coach-mini-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sticky-register-bar {
+  position: sticky;
+  bottom: 12px;
+  margin-block-start: 16px;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  display: none;
+}
+@media (max-width: 768px) {
+  .sticky-register-bar { display: block; }
+}
+
 /* ===== Dark base overrides ===== */
 html, body {
   background: var(--bg);

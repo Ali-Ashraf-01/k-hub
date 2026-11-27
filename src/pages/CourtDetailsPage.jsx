@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   getCourtTrainingSportId,
@@ -11,11 +12,13 @@ export default function CourtDetailsPage() {
   const { t, pick } = useLanguage();
   const {
     findCourt,
+    coaches,
     isCourtsLoading,
     courtsError,
     refreshCourts,
   } = useCatalog();
   const court = findCourt(courtId);
+  const [activeTab, setActiveTab] = useState("about");
 
   if (isCourtsLoading && !court) {
     return (
@@ -51,22 +54,22 @@ export default function CourtDetailsPage() {
     ? `/training/${trainingSportId}?court=${encodeURIComponent(court.id)}`
     : "/courts";
 
+  const courtCoaches = coaches.filter(
+    (coach) => String(coach.sportType) === String(court.type)
+  );
+
+  const tabs = [
+    { id: "about", label: t("details.about") ?? "نبذة" },
+    { id: "coaches", label: t("details.coaches") ?? "المدربون" },
+    { id: "schedule", label: t("details.schedule") ?? "الجدول" },
+  ];
+
   return (
     <div className="page section details-page">
-      <div className="details-hero premium-card" style={{ "--accent": court.accent }}>
-        <div className="details-image-col">
-          <img src={court.gallery[0]} alt={pick(court.name)} className="details-main-image" />
+      <div className="details-hero premium-card court-details-hero" style={{ "--accent": court.accent }}>
+        <div className="details-image-col court-details-image-col">
+          <img src={court.gallery?.[0] || court.image} alt={pick(court.name)} className="details-main-image court-details-main-image" />
           <ImageCredit credit={court.imageCredit} />
-          <div className="details-gallery-row">
-            {court.gallery.map((image, index) => (
-              <img
-                key={`${court.id}-${index}`}
-                src={image}
-                alt={`${pick(court.name)} ${index + 1}`}
-                className="details-thumb"
-              />
-            ))}
-          </div>
         </div>
 
         <div className="details-content-col">
@@ -74,49 +77,92 @@ export default function CourtDetailsPage() {
           <h1>{pick(court.name)}</h1>
           <p>{pick(court.longDescription) || pick(court.description)}</p>
 
-          <div className="court-meta-grid details-meta-grid">
-            <div>
-              <small>{t("details.price")}</small>
-              <strong>{court.price} {t("common.cash")}</strong>
-            </div>
-            <div>
-              <small>{t("details.duration")}</small>
-              <strong>{court.duration} min</strong>
-            </div>
-            <div>
-              <small>{t("details.capacity")}</small>
-              <strong>{pick(court.capacity)}</strong>
-            </div>
-            <div>
-              <small>{t("details.surface")}</small>
-              <strong>{pick(court.surface)}</strong>
-            </div>
-            <div>
-              <small>{t("details.location")}</small>
-              <strong>{pick(court.location)}</strong>
-            </div>
-            <div>
-              <small>{t("details.openHours")}</small>
-              <strong>{court.openHours}</strong>
-            </div>
+          <div className="court-tabs" role="tablist">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={activeTab === tab.id ? "active" : ""}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
-          <div className="details-section">
-            <h3>{t("details.features")}</h3>
-            <ul className="feature-list details-feature-list">
-              {pick(court.features)?.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </div>
+          {activeTab === "about" && (
+            <div className="court-tab-panel">
+              <div className="court-meta-grid details-meta-grid">
+                <div>
+                  <small>{t("details.price")}</small>
+                  <strong>{court.price} {t("common.cash")}</strong>
+                </div>
+                <div>
+                  <small>{t("details.duration")}</small>
+                  <strong>{court.duration} min</strong>
+                </div>
+                <div>
+                  <small>{t("details.capacity")}</small>
+                  <strong>{pick(court.capacity)}</strong>
+                </div>
+                <div>
+                  <small>{t("details.surface")}</small>
+                  <strong>{pick(court.surface)}</strong>
+                </div>
+                <div>
+                  <small>{t("details.location")}</small>
+                  <strong>{pick(court.location)}</strong>
+                </div>
+                <div>
+                  <small>{t("details.openHours")}</small>
+                  <strong>{court.openHours}</strong>
+                </div>
+              </div>
 
-          <div className="details-section">
-            <h3>التدريب على الملعب</h3>
-            <p>
-              ادخل على تفاصيل التدريب لمشاهدة المواعيد المتاحة فقط، واستعرض
-              الكباتن وملفاتهم قبل إرسال طلب التسجيل.
-            </p>
-          </div>
+              <div className="details-section">
+                <h3>{t("details.features")}</h3>
+                <ul className="feature-list details-feature-list">
+                  {pick(court.features)?.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "coaches" && (
+            <div className="court-tab-panel">
+              {courtCoaches.length === 0 ? (
+                <div className="empty-state">
+                  <p>لا يوجد مدربون لهذا الملعب حالياً.</p>
+                </div>
+              ) : (
+                <div className="coaches-mini-grid">
+                  {courtCoaches.map((coach) => (
+                    <div key={coach.id} className="kh-card coach-mini-card">
+                      <img src={coach.image} alt={coach.name} className="coach-mini-photo" />
+                      <div>
+                        <strong>{coach.name}</strong>
+                        <span>{coach.sportType}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "schedule" && (
+            <div className="court-tab-panel">
+              <div className="schedule-box">
+                <h3>{t("details.openHours")}</h3>
+                <p>{court.openHours}</p>
+                <p>للتسجيل، انتقل إلى صفحة التدريب لاختيار الموعد المناسب.</p>
+              </div>
+            </div>
+          )}
 
           <div className="details-actions">
             <Link to="/courts" className="btn btn-light">
@@ -127,6 +173,12 @@ export default function CourtDetailsPage() {
             </Link>
           </div>
         </div>
+      </div>
+
+      <div className="sticky-register-bar">
+        <Link to={trainingUrl} className="kh-btn kh-btn-primary full-width">
+          عرض التدريب والكباتن
+        </Link>
       </div>
     </div>
   );
