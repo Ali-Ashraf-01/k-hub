@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Award } from "lucide-react";
+import { Award, Trophy } from "lucide-react";
 import { getCourtTrainingSportId } from "../data/courts.js";
 import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
@@ -173,7 +173,7 @@ export default function CoachProfilePage() {
               <div className="coach-achievements-list">
                 {coach.championships.map((championship, index) => (
                   <div key={`${championship}-${index}`}>
-                    <span aria-hidden="true">🏆</span>
+                    <Trophy size={16} />
                     <strong>{championship}</strong>
                   </div>
                 ))}
