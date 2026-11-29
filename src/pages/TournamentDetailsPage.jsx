@@ -122,6 +122,7 @@ export default function TournamentDetailsPage() {
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState(readInitialTab);
   const [feedFilter, setFeedFilter] = useState("all");
+  const isActive = (tab) => activeTab === tab;
   const lastSequenceRef = useRef(0);
 
   const now = useNowTicker(60000);
@@ -306,8 +307,6 @@ export default function TournamentDetailsPage() {
     standings: t("tournaments.tabs.standings"),
     participants: t("tournaments.tabs.participants"),
   };
-
-  const isActive = (tab) => activeTab === tab;
 
   if (isLoading) {
     return (
