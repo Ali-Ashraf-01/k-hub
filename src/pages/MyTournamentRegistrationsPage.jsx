@@ -18,7 +18,6 @@ import {
 } from "../utils/tournamentDisplay.js";
 import { resolveImageUrl } from "../utils/imageUtils.js";
 import "./TournamentRegisterPage.css";
-import "./TournamentRegistrationOverride.css";
 
 const FILTERS = ["All", "Pending", "Approved", "Rejected", "Cancelled"];
 

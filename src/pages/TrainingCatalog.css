@@ -1,18 +1,18 @@
 .training-catalog-page {
-  --training-ink: #10231b;
-  --training-muted: #667970;
-  --training-line: #dfe9e3;
-  --training-surface: #ffffff;
+  --training-ink: var(--text);
+  --training-muted: var(--text-secondary);
+  --training-line: var(--border);
+  --training-surface: var(--card)fff;
   --training-soft: #f3f8f5;
-  --training-green: #0d6b47;
-  --training-green-dark: #07462f;
-  --training-lime: #c7f45a;
+  --training-green: var(--primary-dark);
+  --training-green-dark: var(--primary-dark);
+  --training-lime: var(--accent);
   min-height: 100vh;
   padding: 34px clamp(14px, 4vw, 54px) 80px;
   color: var(--training-ink);
   background:
     radial-gradient(circle at 92% 0%, rgba(33, 199, 124, 0.12), transparent 28rem),
-    linear-gradient(180deg, #f9fcfa, #edf5f0);
+    linear-gradient(180deg, var(--bg-elevated), var(--bg-elevated));
 }
 
 .training-catalog-hero,
@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   border-radius: 34px;
-  color: #fff;
+  color: var(--card);
   background:
     linear-gradient(125deg, rgba(5, 37, 25, 0.96), rgba(15, 109, 72, 0.9)),
     url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1700&q=85") center/cover;
@@ -108,7 +108,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #08251a;
+  color: var(--text);
   background: var(--training-lime);
 }
 
@@ -153,7 +153,7 @@
   padding: 8px 12px;
   border-radius: 999px;
   color: var(--training-green);
-  background: #e5f7ed;
+  background: var(--primary-soft);
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -210,7 +210,7 @@
   bottom: 14px;
   padding: 7px 10px;
   border-radius: 999px;
-  color: #fff;
+  color: var(--card);
   background: rgba(7, 30, 21, 0.7);
   backdrop-filter: blur(8px);
   font-size: 0.7rem;
@@ -247,7 +247,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  color: #fff;
+  color: var(--card);
   background: var(--sport-accent);
   font-size: 1.3rem;
 }
@@ -269,7 +269,7 @@
 .training-sport-card__meta span {
   padding: 6px 8px;
   border-radius: 9px;
-  color: #54675e;
+  color: var(--text-secondary);
   background: var(--training-soft);
   font-size: 0.68rem;
   font-weight: 800;
@@ -304,7 +304,7 @@
   z-index: 1;
   width: min(850px, 100%);
   padding: clamp(28px, 5vw, 56px);
-  color: #fff;
+  color: var(--card);
 }
 
 .training-back-link {
@@ -316,7 +316,7 @@
 }
 
 .training-back-link.dark {
-  color: #bcefd5;
+  color: var(--primary-soft);
 }
 
 .training-sport-hero__stats {
@@ -411,7 +411,7 @@
   border: 1px solid var(--training-line);
   border-radius: 15px;
   color: var(--training-ink);
-  background: #fff;
+  background: var(--card);
   cursor: pointer;
   text-align: right;
   transition: 0.18s ease;
@@ -452,7 +452,7 @@
   overflow: hidden;
   border: 1px solid var(--training-line);
   border-radius: 21px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 10px 28px rgba(7, 46, 31, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -520,7 +520,7 @@
   padding: 6px 8px;
   border-radius: 8px;
   background: var(--training-soft);
-  color: #566a60;
+  color: var(--text-secondary);
   font-size: 0.66rem;
   font-weight: 800;
 }
@@ -553,8 +553,8 @@
 }
 
 .training-action-button {
-  color: #062117;
-  background: linear-gradient(135deg, var(--training-lime), #39d58f);
+  color: var(--text);
+  background: linear-gradient(135deg, var(--training-lime), var(--primary));
   box-shadow: 0 10px 22px rgba(33, 199, 124, 0.19);
 }
 
@@ -626,7 +626,7 @@
   margin: 100px auto;
   padding: 40px;
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   text-align: center;
   box-shadow: 0 18px 55px rgba(7, 46, 31, 0.11);
 }
@@ -638,8 +638,8 @@
   align-items: center;
   gap: 28px;
   border-radius: 34px;
-  color: #fff;
-  background: linear-gradient(125deg, #052c1e, #116b49);
+  color: var(--card);
+  background: linear-gradient(125deg, var(--text), #116b49);
   box-shadow: 0 28px 75px rgba(7, 46, 31, 0.21);
 }
 
@@ -699,7 +699,7 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: #fff4cc;
+  background: var(--accent-soft);
   font-size: 1.2rem;
 }
 
@@ -726,7 +726,7 @@
   width: 12px;
   height: 12px;
   margin-top: 6px;
-  border: 3px solid #c9f4dc;
+  border: 3px solid var(--primary-soft);
   border-radius: 50%;
   background: var(--training-green);
 }
@@ -763,7 +763,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #fff;
+  color: var(--card);
   background: var(--training-green);
   font-weight: 1000;
 }
@@ -898,7 +898,7 @@
   border-radius: 28px;
   background:
     radial-gradient(circle at 8% 12%, rgba(198, 255, 61, 0.15), transparent 28%),
-    linear-gradient(125deg, #052c1e, #116b49);
+    linear-gradient(125deg, var(--text), #116b49);
 }
 
 .coach-profile-hero__image {
@@ -921,7 +921,7 @@
   height: 100%;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--card);
   font-size: 4rem;
   font-weight: 900;
 }
@@ -929,7 +929,7 @@
 .coach-profile-title {
   display: inline-block;
   margin-bottom: 7px;
-  color: #c7f45a;
+  color: var(--accent);
   font-size: 0.86rem;
   font-weight: 900;
 }
@@ -957,7 +957,7 @@
   padding: 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  color: #f0fff6;
+  color: var(--primary-soft);
   background: rgba(255, 255, 255, 0.09);
   font-size: 0.76rem;
   font-weight: 800;
@@ -1024,7 +1024,7 @@
   bottom: 10px;
   width: min(460px, calc(100% - 28px));
   margin: 0;
-  color: #fff;
+  color: var(--card);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
 }
 
@@ -1079,15 +1079,15 @@
 .training-slot-card.view-only:hover {
   transform: none;
   border-color: var(--training-line);
-  background: #fff;
+  background: var(--card);
   box-shadow: none;
 }
 
 .training-view-only-pill {
   padding: 8px 12px;
   border-radius: 999px;
-  color: #8a5b12;
-  background: #fff3d6;
+  color: var(--text-muted);
+  background: var(--accent-soft);
   font-size: 0.76rem;
   font-weight: 900;
 }
@@ -1095,10 +1095,10 @@
 .training-times-note {
   margin: 0 0 16px;
   padding: 12px 14px;
-  border: 1px solid #ecd7a5;
+  border: 1px solid var(--accent-soft);
   border-radius: 14px;
-  color: #71501b;
-  background: #fffaf0;
+  color: var(--text-muted);
+  background: var(--card)af0;
   font-size: 0.8rem;
   line-height: 1.8;
 }

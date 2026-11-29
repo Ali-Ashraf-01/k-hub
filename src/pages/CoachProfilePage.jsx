@@ -6,7 +6,6 @@ import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { fetchCoachDetails } from "../services/catalog.js";
 import "./TrainingCatalog.css";
-import "./CoachOverride.css";
 
 export default function CoachProfilePage() {
   const { coachId } = useParams();

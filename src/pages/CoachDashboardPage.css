@@ -15,7 +15,7 @@
   border-radius: 30px;
   background:
     radial-gradient(circle at 50% 0, rgba(196, 164, 107, 0.18), transparent 55%),
-    #fffaf0;
+    var(--card)af0;
   box-shadow: 0 16px 42px rgba(7, 27, 42, 0.08);
   text-align: center;
   animation: coach-fade-in 450ms ease-out both;
@@ -32,9 +32,9 @@
   border: 4px solid transparent;
   border-radius: 30px;
   background:
-    linear-gradient(#fffaf0, #fffaf0) padding-box,
-    linear-gradient(135deg, #c4a46b, #071b2a) border-box;
-  color: #0f2f46;
+    linear-gradient(var(--card)af0, var(--card)af0) padding-box,
+    linear-gradient(135deg, var(--accent), var(--text)) border-box;
+  color: var(--text);
   font-size: 34px;
   box-shadow: 0 12px 30px rgba(7, 27, 42, 0.16);
   animation: coach-avatar-enter 500ms 80ms ease-out both;
@@ -50,7 +50,7 @@
   justify-content: center;
   gap: 7px;
   margin: 2px 0 8px;
-  color: #746b5b;
+  color: var(--text-muted);
   font-size: 0.88rem;
   font-weight: 800;
 }
@@ -59,7 +59,7 @@
   width: 18px;
   height: 18px;
   fill: none;
-  stroke: #c4a46b;
+  stroke: var(--accent);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
@@ -67,7 +67,7 @@
 
 .coach-dashboard .coach-profile-panel__content h1 {
   margin: 0;
-  color: #071b2a;
+  color: var(--text);
   font-size: clamp(1.7rem, 5vw, 2.45rem);
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -75,7 +75,7 @@
 
 .coach-dashboard .coach-profile-panel__role {
   margin: 8px 0 0;
-  color: #746b5b;
+  color: var(--text-muted);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -88,8 +88,8 @@
   padding: 5px 13px;
   border: 1px solid rgba(196, 164, 107, 0.45);
   border-radius: 999px;
-  background: #efe1bf;
-  color: #0f2f46;
+  background: var(--accent-soft);
+  color: var(--text);
   font-size: 0.87rem;
   font-weight: 800;
 }
@@ -106,14 +106,14 @@
 
 .coach-dashboard .coach-account-status.is-active {
   border: 1px solid rgba(196, 164, 107, 0.55);
-  background: #efe1bf;
-  color: #0f2f46;
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 .coach-dashboard .coach-account-status.is-inactive {
   border: 1px solid rgba(116, 107, 91, 0.24);
-  background: #f6efe2;
-  color: #746b5b;
+  background: var(--accent-soft);
+  color: var(--text-muted);
 }
 
 .coach-dashboard .coach-courts-panel {
@@ -121,7 +121,7 @@
   padding: clamp(18px, 3vw, 26px);
   border: 1px solid rgba(196, 164, 107, 0.32);
   border-radius: 24px;
-  background: #fffaf0;
+  background: var(--card)af0;
   box-shadow: 0 10px 28px rgba(7, 27, 42, 0.06);
 }
 
@@ -135,12 +135,12 @@
 
 .coach-dashboard .coach-section-heading .eyebrow {
   margin: 0 0 5px;
-  color: #746b5b;
+  color: var(--text-muted);
 }
 
 .coach-dashboard .coach-section-heading h2 {
   margin: 0;
-  color: #071b2a;
+  color: var(--text);
   font-size: clamp(1.25rem, 3vw, 1.7rem);
 }
 
@@ -148,8 +148,8 @@
   flex: 0 0 auto;
   padding: 7px 11px;
   border-radius: 999px;
-  background: #efe1bf;
-  color: #0f2f46;
+  background: var(--accent-soft);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -169,7 +169,7 @@
   padding: 13px;
   border: 1px solid rgba(196, 164, 107, 0.42);
   border-radius: 17px;
-  background: #f6efe2;
+  background: var(--accent-soft);
   animation: coach-fade-in 420ms ease-out both;
 }
 
@@ -184,8 +184,8 @@
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: #0f2f46;
-  color: #efe1bf;
+  background: var(--text);
+  color: var(--accent-soft);
 }
 
 .coach-dashboard .coach-court-card__icon svg {
@@ -200,20 +200,20 @@
 
 .coach-dashboard .coach-court-card h3 {
   margin: 0;
-  color: #071b2a;
+  color: var(--text);
   font-size: 0.98rem;
   overflow-wrap: anywhere;
 }
 
 .coach-dashboard .coach-court-card p {
   margin: 4px 0 0;
-  color: #746b5b;
+  color: var(--text-muted);
   font-size: 0.84rem;
 }
 
 .coach-dashboard .coach-courts-empty {
   margin: 0;
-  color: #746b5b;
+  color: var(--text-muted);
 }
 
 .coach-dashboard .coach-dashboard-nav {
@@ -240,7 +240,7 @@
   padding: 9px 14px;
   border: 1px solid transparent;
   border-radius: 12px;
-  color: #0f2f46;
+  color: var(--text);
   font-weight: 800;
   text-align: center;
   text-decoration: none;
@@ -249,8 +249,8 @@
 
 .coach-dashboard .coach-dashboard-nav__link.is-current,
 .coach-dashboard .coach-dashboard-nav__link:hover {
-  background: #0f2f46;
-  color: #fffaf0;
+  background: var(--text);
+  color: var(--card)af0;
 }
 
 .coach-dashboard .coach-dashboard-nav__link:active {
@@ -260,7 +260,7 @@
 .coach-dashboard .filters {
   gap: 12px;
   border: 1px solid rgba(196, 164, 107, 0.3);
-  background: #fffaf0;
+  background: var(--card)af0;
 }
 
 .coach-dashboard .filters label {
@@ -292,7 +292,7 @@
   padding: 18px;
   border: 1px solid rgba(196, 164, 107, 0.38);
   border-radius: 22px;
-  background: #fffaf0;
+  background: var(--card)af0;
   box-shadow: 0 8px 22px rgba(7, 27, 42, 0.06);
   animation: coach-fade-in 420ms ease-out both;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
@@ -314,8 +314,8 @@
   height: 64px;
   border: 2px solid rgba(196, 164, 107, 0.78);
   border-radius: 20px;
-  background: linear-gradient(135deg, #efe1bf, #c4a46b);
-  color: #071b2a;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  color: var(--text);
   font-size: 19px;
 }
 
@@ -332,7 +332,7 @@
 
 .coach-dashboard .coach-trainee-details h3 {
   margin: 1px 0 7px;
-  color: #071b2a;
+  color: var(--text);
   font-size: 1.05rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -340,14 +340,14 @@
 
 .coach-dashboard .coach-trainee-details p {
   margin: 4px 0 0;
-  color: #746b5b;
+  color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .coach-dashboard .coach-trainee-details p:last-child {
-  color: #0f2f46;
+  color: var(--text);
   font-weight: 800;
 }
 
@@ -375,7 +375,7 @@
 
 .coach-dashboard .coach-trainee-points label {
   min-width: 0;
-  color: #746b5b;
+  color: var(--text-muted);
   font-size: 0.87rem;
   font-weight: 700;
 }
@@ -499,15 +499,15 @@
 }
 
 .coach-attendance-status--present {
-  color: #166534;
-  border-color: #bbf7d0;
+  color: var(--primary);
+  border-color: var(--primary-soft);
   background: #f0fdf4;
 }
 
 .coach-attendance-status--absent {
-  color: #991b1b;
-  border-color: #fecaca;
-  background: #fef2f2;
+  color: var(--danger);
+  border-color: var(--danger-soft);
+  background: var(--danger-soft);
 }
 
 .coach-attendance-card__details {
@@ -552,9 +552,9 @@
 }
 
 .coach-attendance-action--absent {
-  color: #991b1b;
-  border-color: #fecaca;
-  background: #fff7f7;
+  color: var(--danger);
+  border-color: var(--danger-soft);
+  background: var(--danger-soft);
 }
 
 .coach-attendance-action:disabled {

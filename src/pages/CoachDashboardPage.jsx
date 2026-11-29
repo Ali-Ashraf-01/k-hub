@@ -15,7 +15,6 @@ import {
 import { resolveImageUrl } from "../utils/imageUtils.js";
 import "./TrainingCatalog.css";
 import "./CoachDashboardPage.css";
-import "./CoachOverride.css";
 
 function getCoachErrorMessage(error, t) {
   if (error?.status === 403) return t("coachArea.accessDenied");
