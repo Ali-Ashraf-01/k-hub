@@ -1,0 +1,94 @@
+/* Token-based visual override for coach pages. Leaves original CSS untouched. */
+.coach-dashboard,
+.coach-profile-page,
+.coach-attendance-page {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.coach-dashboard .coach-profile-panel,
+.coach-dashboard .coach-courts-panel,
+.coach-dashboard .coach-trainees-section,
+.coach-dashboard .coach-court-card,
+.coach-dashboard .coach-trainee-card {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--text) !important;
+}
+
+.coach-dashboard .coach-profile-panel__avatar img,
+.coach-dashboard .coach-trainee-avatar img,
+.coach-dashboard .admin-user-avatar img {
+  border-radius: 50% !important;
+  border: 2px solid var(--border-strong) !important;
+}
+
+.coach-dashboard .coach-profile-label,
+.coach-dashboard .coach-profile-panel__content h1,
+.coach-dashboard .coach-section-heading h2,
+.coach-dashboard .coach-court-card h3,
+.coach-dashboard .coach-trainee-details h3 {
+  color: var(--text) !important;
+}
+
+.coach-dashboard .coach-profile-panel__role,
+.coach-dashboard .coach-profile-panel__sport,
+.coach-dashboard .coach-trainee-details p {
+  color: var(--text-secondary) !important;
+}
+
+.coach-dashboard .coach-account-status.is-active {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+}
+
+.coach-dashboard .coach-account-status.is-inactive {
+  background: var(--danger-soft) !important;
+  color: var(--danger) !important;
+  border: 1px solid var(--danger) !important;
+}
+
+.coach-dashboard .filters input,
+.coach-dashboard .filters select {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+.coach-dashboard .coach-dashboard-nav__link {
+  color: var(--text-secondary) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+.coach-dashboard .coach-dashboard-nav__link.is-current,
+.coach-dashboard .coach-dashboard-nav__link:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+}
+
+.coach-dashboard .coach-courts-empty {
+  color: var(--text-secondary) !important;
+}
+
+/* attendance +/- buttons min 44px touch target */
+.coach-attendance-page button,
+.coach-dashboard button {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+.coach-attendance-page {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+@media (max-width: 640px) {
+  .coach-dashboard .coach-court-card,
+  .coach-dashboard .coach-trainee-card {
+    border-radius: var(--radius-card) !important;
+  }
+}

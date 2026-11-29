@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Award } from "lucide-react";
 import { getCourtTrainingSportId } from "../data/courts.js";
 import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { fetchCoachDetails } from "../services/catalog.js";
 import "./TrainingCatalog.css";
+import "./CoachOverride.css";
 
 export default function CoachProfilePage() {
   const { coachId } = useParams();
@@ -157,7 +159,7 @@ export default function CoachProfilePage() {
               <div className="coach-certificates-grid">
                 {coach.certificates.map((certificate) => (
                   <div key={certificate}>
-                    <span>✓</span>
+                    <Award size={16} />
                     <strong>{certificate}</strong>
                   </div>
                 ))}
