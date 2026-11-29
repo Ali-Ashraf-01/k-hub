@@ -70,7 +70,7 @@
   padding: 14px 16px;
   border-radius: 18px;
   background: var(--danger-soft);
-  border: 1px solid rgba(248,113,113,0.35);
+  border: 1px solid var(--overlay-white-10);
 }
 
 .tournament-cancelled-banner strong {
@@ -90,7 +90,7 @@
   gap: 10px;
   padding: 12px 16px;
   border-radius: 16px;
-  background: rgba(15, 23, 42, 0.05);
+  background: var(--overlay-white-10);
 }
 
 .tournament-register-note strong {
@@ -103,7 +103,7 @@
 }
 
 .tournament-register-note.is-registered {
-  background: rgba(220, 248, 235, 0.55);
+  background: var(--overlay-white-10);
 }
 
 .tournament-tabs {
@@ -116,7 +116,7 @@
 .tournament-tabs button {
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.4);
+  border: 1px solid var(--overlay-white-10);
   background: var(--card);
   font: inherit;
   font-weight: 600;
@@ -133,7 +133,7 @@
   padding: 20px;
   border-radius: 24px;
   background: var(--card);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 14px 34px var(--overlay-white-10);
 }
 
 .tournament-overview h2 {
@@ -166,7 +166,7 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--overlay-white-10);
 }
 
 .tournament-participants-list small {
@@ -182,7 +182,7 @@
 .tournament-team-card {
   padding: 14px;
   border-radius: 16px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--overlay-white-10);
 }
 
 .tournament-team-card header {
@@ -255,7 +255,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--overlay-white-10);
   border-radius: 14px;
   background: var(--card);
 }
@@ -266,7 +266,7 @@
   height: 56px;
   object-fit: cover;
   border-radius: 12px;
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--overlay-white-10);
 }
 
 .tournament-gallery-card strong {
@@ -304,7 +304,7 @@
 .tournament-leaderboard-table td {
   padding: 8px 10px;
   text-align: start;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid var(--overlay-white-10);
   vertical-align: middle;
   font-size: 13px;
 }
@@ -348,7 +348,7 @@
 .tournament-group-standing-table td {
   padding: 7px 8px;
   text-align: start;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid var(--overlay-white-10);
   vertical-align: middle;
 }
 
@@ -377,7 +377,7 @@
 .tournament-feed-entry {
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--overlay-white-10);
   border-radius: 12px;
 }
 
@@ -419,7 +419,7 @@
   display: grid;
   gap: 8px;
   padding: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  border: 1px solid var(--overlay-white-10);
   border-radius: 14px;
 }
 
@@ -461,9 +461,9 @@
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
-  border: 1px solid rgba(251, 191, 36, 0.4);
+  border: 1px solid var(--overlay-white-10);
   border-radius: 18px;
-  background: rgba(251, 191, 36, 0.12);
+  background: var(--overlay-white-10);
 }
 
 .tournament-champion-crown {
@@ -484,13 +484,13 @@
 
 .tournament-predraw { display: grid; gap: 1rem; }
 .tournament-predraw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; }
-.tournament-predraw-card { display: grid; gap: 0.5rem; place-items: center; padding: 0.75rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--card, #fff); }
+.tournament-predraw-card { display: grid; gap: 0.5rem; place-items: center; padding: 0.75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .tournament-predraw-card img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .tournament-predraw-start { justify-self: center; }
 .tournament-predraw-animation { display: grid; gap: 0.5rem; }
-.tournament-predraw-skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
+.tournament-predraw-skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-elevated) 50%, var(--bg-elevated) 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
 @keyframes predraw-pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 .tournament-leaderboard-skeleton { display: grid; gap: 0.5rem; }
-.tournament-leaderboard-skeleton-row { height: 32px; border-radius: 8px; background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
+.tournament-leaderboard-skeleton-row { height: 32px; border-radius: 8px; background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-elevated) 50%, var(--bg-elevated) 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
 @media (max-width: 640px) { .tournament-leaderboard-table { font-size: 0.85rem; } }

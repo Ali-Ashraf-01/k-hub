@@ -189,6 +189,6 @@
   }
   .bracket-round-tab.active {
     background: var(--primary);
-    color: #04130a;
+    color: var(--bg);
   }
 }

@@ -1,7 +1,7 @@
 import { Medal, Trophy } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
-const GOLD = "var(--gold, #c9a227)";
+const GOLD = "var(--gold, var(--accent))";
 const PLACEMENT_MEDALS = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
 /** Public/admin leaderboard table (§4.1 / §4.4 #19). */
@@ -60,9 +60,9 @@ export default function TournamentLeaderboard({ leaderboard, loading = false }) 
               entry.position === 1
                 ? GOLD
                 : entry.position === 2
-                ? "var(--silver, #9aa0a6)"
+                ? "var(--silver, var(--text-secondary))"
                 : entry.position === 3
-                ? "var(--bronze, #b87333)"
+                ? "var(--bronze, var(--accent))"
                 : undefined;
             return (
               <tr
