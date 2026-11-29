@@ -47,6 +47,21 @@
   /* Typography */
   --font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
 
+  /* Overlay / alpha tokens */
+  --overlay-white-08: rgba(255, 255, 255, 0.08);
+  --overlay-white-10: rgba(255, 255, 255, 0.1);
+  --overlay-white-12: rgba(255, 255, 255, 0.12);
+  --overlay-white-14: rgba(255, 255, 255, 0.14);
+  --overlay-white-16: rgba(255, 255, 255, 0.16);
+  --overlay-white-18: rgba(255, 255, 255, 0.18);
+  --overlay-white-80: rgba(255, 255, 255, 0.8);
+  --overlay-white-90: rgba(255, 255, 255, 0.9);
+  --overlay-accent-soft: rgba(196, 164, 107, 0.18);
+  --overlay-accent-mid: rgba(196, 164, 107, 0.35);
+  --overlay-accent-strong: rgba(196, 164, 107, 0.55);
+  --overlay-primary-soft: rgba(33, 199, 124, 0.12);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+
   /* Legacy aliases (keep existing class names working) */
   --primary-dark-legacy: var(--primary-dark);
   --muted: var(--text-secondary);

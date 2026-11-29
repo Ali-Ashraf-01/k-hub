@@ -3,7 +3,7 @@
   --training-muted: var(--text-secondary);
   --training-line: var(--border);
   --training-surface: var(--card)fff;
-  --training-soft: #f3f8f5;
+  --training-soft: var(--bg-elevated);
   --training-green: var(--primary-dark);
   --training-green-dark: var(--primary-dark);
   --training-lime: var(--accent);
@@ -11,7 +11,7 @@
   padding: 34px clamp(14px, 4vw, 54px) 80px;
   color: var(--training-ink);
   background:
-    radial-gradient(circle at 92% 0%, rgba(33, 199, 124, 0.12), transparent 28rem),
+    radial-gradient(circle at 92% 0%, var(--overlay-white-10), transparent 28rem),
     linear-gradient(180deg, var(--bg-elevated), var(--bg-elevated));
 }
 
@@ -32,9 +32,9 @@
   border-radius: 34px;
   color: var(--card);
   background:
-    linear-gradient(125deg, rgba(5, 37, 25, 0.96), rgba(15, 109, 72, 0.9)),
+    linear-gradient(125deg, var(--overlay-white-10), var(--overlay-white-10)),
     url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1700&q=85") center/cover;
-  box-shadow: 0 30px 80px rgba(7, 46, 31, 0.22);
+  box-shadow: 0 30px 80px var(--overlay-white-10);
 }
 
 .training-catalog-hero::after {
@@ -43,7 +43,7 @@
   width: 310px;
   height: 310px;
   inset: auto -80px -130px auto;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--overlay-white-18);
   border-radius: 50%;
 }
 
@@ -77,7 +77,7 @@
 .coach-profile-hero__content > p {
   max-width: 760px;
   margin: 18px 0 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--overlay-white-10);
   font-size: 1rem;
   line-height: 1.9;
 }
@@ -94,10 +94,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--overlay-white-16);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  color: rgba(255, 255, 255, 0.88);
+  background: var(--overlay-white-10);
+  color: var(--overlay-white-10);
   font-weight: 800;
   font-size: 0.8rem;
 }
@@ -169,13 +169,13 @@
   border: 1px solid var(--training-line);
   border-radius: 25px;
   background: var(--training-surface);
-  box-shadow: 0 12px 32px rgba(7, 46, 31, 0.08);
+  box-shadow: 0 12px 32px var(--overlay-white-10);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .training-sport-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 25px 55px rgba(7, 46, 31, 0.15);
+  box-shadow: 0 25px 55px var(--overlay-white-10);
 }
 
 .training-sport-card__media {
@@ -200,7 +200,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 30, 21, 0.48), transparent 58%);
+  background: linear-gradient(to top, var(--overlay-white-10), transparent 58%);
 }
 
 .training-sport-card__media > span {
@@ -211,7 +211,7 @@
   padding: 7px 10px;
   border-radius: 999px;
   color: var(--card);
-  background: rgba(7, 30, 21, 0.7);
+  background: var(--overlay-white-10);
   backdrop-filter: blur(8px);
   font-size: 0.7rem;
   font-weight: 900;
@@ -282,7 +282,7 @@
   display: flex;
   align-items: flex-end;
   border-radius: 34px;
-  box-shadow: 0 28px 75px rgba(7, 46, 31, 0.2);
+  box-shadow: 0 28px 75px var(--overlay-white-10);
 }
 
 .training-sport-hero > img {
@@ -296,7 +296,7 @@
 .training-sport-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(3, 24, 16, 0.96), rgba(4, 35, 23, 0.63) 57%, rgba(4, 30, 20, 0.25));
+  background: linear-gradient(90deg, var(--overlay-white-10), var(--overlay-white-10) 57%, var(--overlay-white-10));
 }
 
 .training-sport-hero__content {
@@ -310,7 +310,7 @@
 .training-back-link {
   display: inline-flex;
   margin-bottom: 20px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--overlay-white-10);
   font-size: 0.82rem;
   font-weight: 900;
 }
@@ -329,16 +329,16 @@
 .training-sport-hero__stats div,
 .coach-profile-hero__side div {
   padding: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--overlay-white-16);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--overlay-white-08);
   backdrop-filter: blur(9px);
 }
 
 .training-sport-hero__stats small,
 .coach-profile-hero__side small {
   display: block;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--overlay-white-10);
   font-size: 0.68rem;
 }
 
@@ -370,8 +370,8 @@
   padding: clamp(20px, 4vw, 30px);
   border: 1px solid var(--training-line);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 14px 40px rgba(7, 46, 31, 0.08);
+  background: var(--overlay-white-10);
+  box-shadow: 0 14px 40px var(--overlay-white-10);
 }
 
 .training-features-grid {
@@ -421,8 +421,8 @@
 .training-slot-card.selected {
   transform: translateY(-2px);
   border-color: var(--training-green);
-  background: #edf9f2;
-  box-shadow: 0 10px 24px rgba(13, 107, 71, 0.12);
+  background: var(--bg-elevated);
+  box-shadow: 0 10px 24px var(--overlay-white-10);
 }
 
 .training-slot-card span,
@@ -453,13 +453,13 @@
   border: 1px solid var(--training-line);
   border-radius: 21px;
   background: var(--card);
-  box-shadow: 0 10px 28px rgba(7, 46, 31, 0.08);
+  box-shadow: 0 10px 28px var(--overlay-white-10);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .training-coach-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(7, 46, 31, 0.13);
+  box-shadow: 0 18px 38px var(--overlay-white-10);
 }
 
 .training-coach-card__image {
@@ -482,7 +482,7 @@
   top: 12px;
   padding: 7px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--overlay-white-90);
   font-size: 0.72rem;
   font-weight: 1000;
 }
@@ -555,7 +555,7 @@
 .training-action-button {
   color: var(--text);
   background: linear-gradient(135deg, var(--training-lime), var(--primary));
-  box-shadow: 0 10px 22px rgba(33, 199, 124, 0.19);
+  box-shadow: 0 10px 22px var(--overlay-white-10);
 }
 
 .training-secondary-button {
@@ -628,7 +628,7 @@
   border-radius: 24px;
   background: var(--card);
   text-align: center;
-  box-shadow: 0 18px 55px rgba(7, 46, 31, 0.11);
+  box-shadow: 0 18px 55px var(--overlay-white-10);
 }
 
 .coach-profile-hero {
@@ -639,14 +639,14 @@
   gap: 28px;
   border-radius: 34px;
   color: var(--card);
-  background: linear-gradient(125deg, var(--text), #116b49);
-  box-shadow: 0 28px 75px rgba(7, 46, 31, 0.21);
+  background: linear-gradient(125deg, var(--text), var(--primary-dark));
+  box-shadow: 0 28px 75px var(--overlay-white-10);
 }
 
 .coach-profile-hero__image {
   overflow: hidden;
   aspect-ratio: 1;
-  border: 4px solid rgba(255, 255, 255, 0.18);
+  border: 4px solid var(--overlay-white-18);
   border-radius: 28px;
 }
 
@@ -665,9 +665,9 @@
 
 .coach-profile-chips span {
   padding: 7px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--overlay-white-14);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--overlay-white-10);
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -858,7 +858,7 @@
   }
 
   .training-sport-hero__overlay {
-    background: linear-gradient(to top, rgba(3, 24, 16, 0.98), rgba(4, 35, 23, 0.62));
+    background: linear-gradient(to top, var(--overlay-white-10), var(--overlay-white-10));
   }
 
   .training-sport-hero__stats,
@@ -894,11 +894,11 @@
 .coach-profile-hero {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--overlay-white-12);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 8% 12%, rgba(198, 255, 61, 0.15), transparent 28%),
-    linear-gradient(125deg, var(--text), #116b49);
+    radial-gradient(circle at 8% 12%, var(--overlay-white-10), transparent 28%),
+    linear-gradient(125deg, var(--text), var(--primary-dark));
 }
 
 .coach-profile-hero__image {
@@ -906,10 +906,10 @@
   max-width: 230px;
   overflow: hidden;
   aspect-ratio: 1;
-  border: 4px solid rgba(198, 255, 61, 0.46);
+  border: 4px solid var(--overlay-white-10);
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.2);
+  background: var(--overlay-white-12);
+  box-shadow: 0 18px 38px var(--overlay-white-10);
 }
 
 .coach-profile-hero__image img {
@@ -942,7 +942,7 @@
 
 .coach-profile-hero__content > p {
   max-width: 720px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--overlay-white-10);
   line-height: 1.8;
 }
 
@@ -955,10 +955,10 @@
 
 .coach-profile-specialization span {
   padding: 7px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--overlay-white-18);
   border-radius: 999px;
   color: var(--primary-soft);
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--overlay-white-10);
   font-size: 0.76rem;
   font-weight: 800;
 }
@@ -969,7 +969,7 @@
 
 .coach-profile-hero__side > div {
   min-width: 0;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--overlay-white-10);
 }
 
 .coach-profile-layout {
@@ -1025,7 +1025,7 @@
   width: min(460px, calc(100% - 28px));
   margin: 0;
   color: var(--card);
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 5px var(--overlay-white-10);
 }
 
 @media (max-width: 1050px) {

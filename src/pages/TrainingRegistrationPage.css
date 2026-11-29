@@ -3,7 +3,7 @@
   padding: 34px clamp(12px, 4vw, 48px) 70px;
   color: var(--text);
   background:
-    radial-gradient(circle at 90% 0%, rgba(33, 199, 124, 0.12), transparent 28rem),
+    radial-gradient(circle at 90% 0%, var(--overlay-white-10), transparent 28rem),
     linear-gradient(180deg, var(--bg-elevated), var(--bg-elevated));
 }
 
@@ -14,7 +14,7 @@
   border: 1px solid var(--border);
   border-radius: 30px;
   background: var(--card);
-  box-shadow: 0 26px 75px rgba(7, 46, 31, 0.13);
+  box-shadow: 0 26px 75px var(--overlay-white-10);
 }
 
 .training-registration-header {
@@ -26,7 +26,7 @@
 .registration-back-link {
   display: inline-flex;
   margin-bottom: 18px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--overlay-white-10);
   font-size: 0.78rem;
   font-weight: 900;
 }
@@ -46,7 +46,7 @@
 
 .training-registration-header p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--overlay-white-10);
 }
 
 .training-selection-summary {
@@ -59,8 +59,8 @@
   gap: 10px;
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 16px 42px rgba(7, 46, 31, 0.12);
+  background: var(--overlay-white-10);
+  box-shadow: 0 16px 42px var(--overlay-white-10);
 }
 
 .training-selection-sport,
@@ -194,7 +194,7 @@
 
 .registration-field input:focus {
   border-color: var(--primary-dark);
-  box-shadow: 0 0 0 4px rgba(13, 107, 71, 0.1);
+  box-shadow: 0 0 0 4px var(--overlay-white-10);
 }
 
 .registration-payment-grid {
@@ -212,7 +212,7 @@
   border: 2px solid transparent;
   border-radius: 14px;
   background: var(--card);
-  box-shadow: 0 7px 20px rgba(7, 46, 31, 0.06);
+  box-shadow: 0 7px 20px var(--overlay-white-10);
   cursor: pointer;
 }
 
@@ -337,7 +337,7 @@
   border-radius: 14px;
   color: var(--text);
   background: linear-gradient(135deg, var(--accent), var(--primary));
-  box-shadow: 0 13px 28px rgba(33, 199, 124, 0.21);
+  box-shadow: 0 13px 28px var(--overlay-white-10);
   font: inherit;
   font-weight: 1000;
   cursor: pointer;
@@ -361,7 +361,7 @@
   padding: 38px;
   border-radius: 24px;
   background: var(--card);
-  box-shadow: 0 20px 60px rgba(7, 46, 31, 0.12);
+  box-shadow: 0 20px 60px var(--overlay-white-10);
   text-align: center;
 }
 
@@ -489,7 +489,7 @@
 }
 
 .registration-payment-card:focus-within {
-  outline: 3px solid rgba(13, 107, 71, 0.25);
+  outline: 3px solid var(--overlay-white-10);
   outline-offset: 2px;
 }
 
@@ -510,7 +510,7 @@
 .registration-submit-button:not(:disabled):hover,
 .registration-primary-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(33, 199, 124, 0.25);
+  box-shadow: 0 16px 32px var(--overlay-white-10);
 }
 
 .registration-submit-button:focus-visible,
