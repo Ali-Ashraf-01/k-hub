@@ -481,3 +481,16 @@
 
 @keyframes slide-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 .slide-down { animation: slide-down 0.25s ease; }
+
+.tournament-predraw { display: grid; gap: 1rem; }
+.tournament-predraw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; }
+.tournament-predraw-card { display: grid; gap: 0.5rem; place-items: center; padding: 0.75rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--card, #fff); }
+.tournament-predraw-card img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.tournament-predraw-start { justify-self: center; }
+.tournament-predraw-animation { display: grid; gap: 0.5rem; }
+.tournament-predraw-skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
+@keyframes predraw-pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.tournament-leaderboard-skeleton { display: grid; gap: 0.5rem; }
+.tournament-leaderboard-skeleton-row { height: 32px; border-radius: 8px; background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 200% 100%; animation: predraw-pulse 1.2s ease-in-out infinite; }
+@media (max-width: 640px) { .tournament-leaderboard-table { font-size: 0.85rem; } }

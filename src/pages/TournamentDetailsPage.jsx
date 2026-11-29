@@ -677,7 +677,7 @@ export default function TournamentDetailsPage() {
             )}
             {isDrawing && (
               <div className="tournament-predraw-animation" aria-hidden="true">
-                <span className="tournament-predraw-spinner" />
+                <div className="tournament-predraw-skeleton" />
               </div>
             )}
           </div>
