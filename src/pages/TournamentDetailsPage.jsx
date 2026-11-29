@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import TournamentBracket from "../components/TournamentBracket.jsx";
 import TournamentLeaderboard from "../components/TournamentLeaderboard.jsx";
 import TournamentStatusChip from "../components/TournamentStatusChip.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useTournaments } from "../context/TournamentContext.jsx";
 import { ApiError } from "../services/api.js";
@@ -15,6 +16,7 @@ import {
   getPublicFeed,
   getTournamentBySlug,
   getTournamentParticipants,
+  performDraw,
 } from "../services/tournamentService.js";
 import { resolveImageUrl } from "../utils/imageUtils.js";
 import {
@@ -111,6 +113,7 @@ function FixtureRow({ fixture, language, pick, t }) {
 
 export default function TournamentDetailsPage() {
   const { slug } = useParams();
+  const { isAdmin } = useAuth();
   const { language, pick, t } = useLanguage();
   const { myRegistrations } = useTournaments();
 
@@ -122,6 +125,7 @@ export default function TournamentDetailsPage() {
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState(readInitialTab);
   const [feedFilter, setFeedFilter] = useState("all");
+  const [isDrawing, setIsDrawing] = useState(false);
   const isActive = (tab) => activeTab === tab;
   const lastSequenceRef = useRef(0);
 
@@ -294,6 +298,19 @@ export default function TournamentDetailsPage() {
       return true;
     });
   }, [feedEntries, feedFilter]);
+
+  const handleStartDraw = async () => {
+    if (!tournament?.id || isDrawing) return;
+    setIsDrawing(true);
+    try {
+      await performDraw(tournament.id);
+      await loadHub();
+    } catch {
+      // surfaced by loadHub error state
+    } finally {
+      setIsDrawing(false);
+    }
+  };
 
   const feedTypeLabel = (type) => {
     const key = FEED_TYPE_LABELS[type];
@@ -627,7 +644,44 @@ export default function TournamentDetailsPage() {
 
       <section className="tournament-hub-section tournament-tab-content" data-tab="draw" data-active={isActive("draw") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.bracket")}</h2>
-        <TournamentBracket bracket={dashboard.bracket} variant="public" />
+        {Array.isArray(dashboard?.bracket?.rounds) && dashboard.bracket.rounds.length > 0 ? (
+          <TournamentBracket bracket={dashboard.bracket} variant="public" />
+        ) : (
+          <div className="tournament-predraw">
+            <div className="tournament-predraw-grid">
+              {gallery.map((participant, index) => (
+                <div
+                  className="tournament-predraw-card"
+                  key={`${participant.name}-${index}`}
+                >
+                  {participant.photoUrl && (
+                    <img
+                      src={resolveImageUrl(participant.photoUrl)}
+                      alt={participant.name}
+                      loading="lazy"
+                    />
+                  )}
+                  <span>{participant.name}</span>
+                </div>
+              ))}
+            </div>
+            {isAdmin && (
+              <button
+                type="button"
+                className="btn btn-primary tournament-predraw-start"
+                onClick={handleStartDraw}
+                disabled={isDrawing}
+              >
+                {isDrawing ? "…" : "إجراء القرعة"}
+              </button>
+            )}
+            {isDrawing && (
+              <div className="tournament-predraw-animation" aria-hidden="true">
+                <span className="tournament-predraw-spinner" />
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       <section className="tournament-hub-section tournament-tab-content" data-tab="overview" data-active={isActive("overview") ? "true" : undefined}>
