@@ -24,6 +24,7 @@ import {
 import { resolveImageUrl } from "../utils/imageUtils.js";
 import "./TrainingRegistrationPage.css";
 import "./TournamentRegisterPage.css";
+import "./TournamentRegistrationOverride.css";
 
 function initials(name) {
   return String(name ?? "K")
