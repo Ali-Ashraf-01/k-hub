@@ -57,9 +57,15 @@ export default function App() {
 
           {/* Venues: static types are matched before the dynamic :type/:id. */}
           <Route path="/venues" element={<Navigate to="/" replace />} />
-          <Route path="/venues/cafes" element={<VenuesListPage />} />
-          <Route path="/venues/restaurants" element={<VenuesListPage />} />
-          <Route path="/venues/sportswear" element={<VenuesListPage />} />
+          <Route path="/venues/cafes" element={<VenuesListPage type="cafes" />} />
+          <Route
+            path="/venues/restaurants"
+            element={<VenuesListPage type="restaurants" />}
+          />
+          <Route
+            path="/venues/sportswear"
+            element={<VenuesListPage type="sportswear" />}
+          />
           <Route path="/venues/:type" element={<VenuesListPage />} />
           <Route path="/venues/:type/:id" element={<VenueDetailsPage />} />
 

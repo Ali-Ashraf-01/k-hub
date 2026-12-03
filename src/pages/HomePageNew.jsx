@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   Trophy, Store, Info, CalendarDays, Clock, MapPin, Phone,
   Coffee, ParkingSquare, BriefcaseMedical, Archive, Building2, ArrowUpLeft,
+  UtensilsCrossed,
 } from "lucide-react";
 import SportIcon from "../components/SportIcon.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -10,7 +11,7 @@ import { getCourtTrainingSportId } from "../data/courts.js";
 import "./HomePageNew.css";
 
 export default function HomePageNew() {
-  const { language, pick } = useLanguage();
+  const { language, pick, t } = useLanguage();
   const { courts } = useCatalog();
   const ar = language === "ar";
   const tx = (en, arText) => (ar ? arText : en);
@@ -29,11 +30,12 @@ export default function HomePageNew() {
   ];
 
   const facilities = [
-    { icon: <Coffee size={20} />, label: tx("Café", "كافيه") },
-    { icon: <Store size={20} />, label: tx("Sports Shop", "محل أدوات رياضية") },
-    { icon: <Archive size={20} />, label: tx("Locker Rooms", "غرف تغيير الملابس") },
-    { icon: <ParkingSquare size={20} />, label: tx("Parking", "الباركينج") },
-    { icon: <BriefcaseMedical size={20} />, label: tx("First Aid", "الإسعافات الأولية") },
+    { to: "/venues/cafes", icon: <Coffee size={20} />, label: t("venues.facilityLabels.cafe") },
+    { to: "/venues/sportswear", icon: <Store size={20} />, label: t("venues.facilityLabels.sportsShop") },
+    { to: "/venues/restaurants", icon: <UtensilsCrossed size={20} />, label: t("venues.facilityLabels.restaurants") },
+    { icon: <Archive size={20} />, label: t("venues.facilityLabels.lockerRooms") },
+    { icon: <ParkingSquare size={20} />, label: t("venues.facilityLabels.parking") },
+    { icon: <BriefcaseMedical size={20} />, label: t("venues.facilityLabels.firstAid") },
   ];
 
   return (
@@ -111,12 +113,24 @@ to={`/training/${getCourtTrainingSportId(c) || c.type}?court=${c.id}`}
           </div>
         </div>
         <div className="hn-facilities">
-          {facilities.map((f, i) => (
-            <div key={i} className="hn-facility">
-              <span className="hn-quick-icon">{f.icon}</span>
-              <strong>{f.label}</strong>
-            </div>
-          ))}
+          {facilities.map((f) => {
+            const content = (
+              <>
+                <span className="hn-quick-icon">{f.icon}</span>
+                <strong>{f.label}</strong>
+              </>
+            );
+
+            return f.to ? (
+              <Link key={f.label} to={f.to} className="hn-facility">
+                {content}
+              </Link>
+            ) : (
+              <div key={f.label} className="hn-facility">
+                {content}
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

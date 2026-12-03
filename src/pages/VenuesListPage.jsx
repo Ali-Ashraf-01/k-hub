@@ -7,10 +7,13 @@ import { listVenues } from "../services/venueRepository.js";
 import { isVenueType } from "../utils/venueHours.js";
 import "./VenuesListPage.css";
 
-export default function VenuesListPage() {
-  const { type } = useParams();
+export default function VenuesListPage({ type: typeProp }) {
+  const params = useParams();
   const { t } = useLanguage();
 
+  // Static routes (/venues/cafes …) pass the type explicitly because a
+  // pattern without dynamic segments yields no params.
+  const type = typeProp ?? params.type;
   const validType = isVenueType(type);
   const [venues, setVenues] = useState([]);
   const [isLoading, setIsLoading] = useState(validType);
