@@ -39,6 +39,7 @@ import UserProfilePage from "./pages/UserProfilePage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import NotificationsPage from "./pages/NotificationsPage.jsx";
 import VenuesListPage from "./pages/VenuesListPage.jsx";
+import VenueDetailsPage from "./pages/VenueDetailsPage.jsx";
 
 export default function App() {
   return (
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/venues/restaurants" element={<VenuesListPage />} />
           <Route path="/venues/sportswear" element={<VenuesListPage />} />
           <Route path="/venues/:type" element={<VenuesListPage />} />
+          <Route path="/venues/:type/:id" element={<VenueDetailsPage />} />
 
           <Route path="/tournaments" element={<TournamentsPage />} />
           <Route
