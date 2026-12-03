@@ -1,0 +1,269 @@
+.hn {
+    background: #F4EFE6;
+    color: #1F3550;
+    padding: 24px 16px 40px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hn h1,
+.hn h2 {
+    color: #1F3550;
+    font-family: Georgia, serif;
+    margin: 0;
+}
+
+.hn p {
+    color: #4B5F75;
+}
+
+.hn-hero {
+    text-align: center;
+    padding: 8px 0 24px;
+}
+
+.hn-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    display: block;
+}
+
+.hn-hero h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.hn-hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.hn-btn {
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.hn-btn-primary {
+    background: #243B53;
+    color: #E3D9C6;
+}
+
+.hn-btn-ghost {
+    background: #FBF8F2;
+    color: #243B53;
+    border: 1px solid #DDD3BF;
+}
+
+.hn-quick {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 8px 0 28px;
+}
+
+.hn-quick-item {
+    background: #FBF8F2;
+    border: 1px solid #DDD3BF;
+    border-radius: 16px;
+    padding: 12px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1F3550;
+    font-size: .78rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.hn-quick-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #243B53;
+    color: #E3D9C6;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.hn-section {
+    margin-bottom: 28px;
+}
+
+.hn-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.hn-heading h2 {
+    font-size: 1.4rem;
+}
+
+.hn-heading p {
+    margin: 2px 0 0;
+    font-size: .85rem;
+}
+
+.hn-link {
+    color: #243B53;
+    font-weight: 700;
+    font-size: .85rem;
+    text-decoration: none;
+}
+
+.hn-sports {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.hn-sport {
+    background: #243B53;
+    color: #E3D9C6;
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+}
+
+.hn-sport-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #E3D9C6;
+}
+
+.hn-sport-top small {
+    letter-spacing: .12em;
+    font-size: .65rem;
+    color: #E3D9C6;
+    opacity: .8;
+}
+
+.hn-sport strong {
+    color: #F4EFE6;
+    font-size: 1rem;
+}
+
+.hn-sport-book {
+    align-self: flex-start;
+    background: #E3D9C6;
+    color: #243B53;
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.hn-wide-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FBF8F2;
+    border: 1px solid #DDD3BF;
+    border-radius: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: #243B53;
+}
+
+.hn-wide-card strong {
+    flex: 1;
+    color: #1F3550;
+}
+
+.hn-facilities {
+    display: grid;
+    gap: 10px;
+}
+
+.hn-facility {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FBF8F2;
+    border: 1px solid #DDD3BF;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.hn-facility strong {
+    color: #1F3550;
+}
+.hn,
+.hn * {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.hn-sports {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 190px;
+    align-items: stretch !important;
+}
+
+.hn-sport {
+    background: #243B53 !important;
+    background-image: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+.hn-sport * {
+    color: #E3D9C6 !important;
+}
+
+.hn-sport strong {
+    color: #F4EFE6 !important;
+}
+
+.hn-sport-book {
+    background: #E3D9C6 !important;
+    color: #243B53 !important;
+}
+
+.hn .hn-heading p {
+    color: #4B5F75 !important;
+}
+
+.hn-facilities {
+    display: grid !important;
+    visibility: visible !important;
+}
+
+.hn-facility {
+    display: flex !important;
+}
+
+.hn-facility strong {
+    color: #1F3550 !important;
+}
+.hn-sport {
+    background-image: linear-gradient(180deg, rgba(36, 59, 83, .55) 0%, rgba(27, 47, 69, .92) 100%), var(--hn-img) !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+.hn .hn-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 12px !important;
+    display: block;
+    margin: 0 auto 14px;
+}

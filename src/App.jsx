@@ -7,7 +7,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import CoachRoute from "./components/CoachRoute.jsx";
 
-import HomePage from "./pages/HomePage.jsx";
+// import HomePage from "./pages/HomePage.jsx";
+import HomePage from "./pages/HomePageNew.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import CourtsPage from "./pages/CourtsPage.jsx";

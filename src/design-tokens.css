@@ -1,22 +1,22 @@
 /* K-HUB Design Tokens — single source of truth for colors, spacing, radius, shadows */
 :root {
   /* Surfaces */
-  --bg: #0B1220;
-  --bg-elevated: #0F1828;
-  --card: #121A2B;
-  --card-hover: #162036;
-  --border: #1F2A40;
-  --border-strong: #2A3A55;
+  --bg: #0B1426;
+  --bg-elevated: #10203A;
+  --card: #14263F;
+  --card-hover: #17304D;
+  --border: #24405F;
+  --border-strong: #2F4F73;
 
   /* Text */
-  --text: #E6EDF7;
-  --text-secondary: #8A97AD;
-  --text-muted: #6B7A94;
+  --text: #F3EFE6;
+  --text-secondary: #9FB0C3;
+  --text-muted: #7F93A9;
 
   /* Brand */
-  --primary: #22C55E;
-  --primary-dark: #16A34A;
-  --primary-soft: rgba(34, 197, 94, 0.14);
+  --primary: #F5B301;
+  --primary-dark: #D99E00;
+  --primary-soft: rgba(245, 179, 1, 0.16);
   --accent: #F5B301;
   --accent-soft: rgba(245, 179, 1, 0.14);
   --danger: #F87171;
@@ -46,6 +46,17 @@
 
   /* Typography */
   --font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Sport tints (additive) */
+  --tint-football: rgba(34, 197, 94, 0.16);
+  --tint-tennis: rgba(245, 179, 1, 0.16);
+  --tint-padel: rgba(96, 165, 250, 0.16);
+  --tint-basketball: rgba(248, 113, 113, 0.16);
+  --tint-default: rgba(138, 151, 173, 0.16);
+
+  /* Skeleton */
+  --skeleton: rgba(255, 255, 255, 0.06);
+  --skeleton-highlight: rgba(255, 255, 255, 0.12);
 
   /* Overlay / alpha tokens */
   --overlay-white-08: rgba(255, 255, 255, 0.08);

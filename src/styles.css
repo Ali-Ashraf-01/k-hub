@@ -4370,3 +4370,2788 @@ body {
     transition: none;
   }
 }
+/* K-HUB navy override */
+:root {
+  color: #F3EFE6;
+  background: #0B1426;
+  --primary: #F5B301;
+  --primary-dark: #D99E00;
+  --gold: #F5B301;
+  --gold-light: #17304D;
+  --cream: #14263F;
+  --cream-2: #10203A;
+  --dark: #0B1426;
+  --dark-2: #10203A;
+  --muted: #9FB0C3;
+  --line: #24405F;
+  --warning: #F5B301;
+  --card: #14263F;
+  --soft: #10203A;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --shadow-small: 0 14px 34px rgba(0, 0, 0, 0.25);
+}
+
+body {
+  background: #0B1426;
+  color: #F3EFE6;
+}
+
+.navbar {
+  background: rgba(16, 32, 58, 0.92);
+  border-bottom: 1px solid #24405F;
+}
+
+.nav-links,
+.language-switcher {
+  background: #14263F;
+  border-color: #24405F;
+}
+
+.nav-links a {
+  color: #9FB0C3;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: #F5B301;
+  background: #17304D;
+}
+/* K-HUB navy override 2: courts page */
+.courts-hero {
+  background: linear-gradient(135deg, #14263F, #10203A);
+  border: 1px solid #24405F;
+  color: #F3EFE6;
+}
+
+.courts-hero h1 {
+  color: #F3EFE6;
+}
+
+.courts-hero p {
+  color: #9FB0C3;
+}
+
+.courts-hero-card,
+.courts-hero-card strong {
+  color: #F5B301;
+}
+
+.courts-hero-card span {
+  color: #9FB0C3;
+}
+
+.filter-bar,
+.search-box {
+  background: #14263F;
+  border: 1px solid #24405F;
+}
+
+.search-box input {
+  background: transparent;
+  color: #F3EFE6;
+}
+
+.search-box input::placeholder {
+  color: #9FB0C3;
+}
+
+.filter-bar button,
+.filter-bar .chip {
+  background: #17304D;
+  color: #F3EFE6;
+  border: 1px solid #24405F;
+}
+
+.filter-bar button.active,
+.filter-bar .chip.active {
+  background: #F5B301;
+  color: #0B1426;
+  border-color: #F5B301;
+}
+/* K-HUB navy override 3 */
+.filters,
+.filter-bar,
+.search-box,
+.courts-hero,
+.courts-hero-card {
+  background: #14263F !important;
+  border-color: #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.search-box input {
+  background: transparent !important;
+  color: #F3EFE6 !important;
+}
+
+.filter-bar button,
+.filter-bar a,
+.filters button,
+.filters a {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border-color: #24405F !important;
+}
+
+.filter-bar button.active,
+.filters button.active,
+.filter-bar .active,
+.filters .active {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+/* K-HUB navy override 4: tournament card */
+.tournament-card .court-meta-grid>*,
+.tournament-card .court-meta-chip,
+.tournament-card .court-meta-item {
+  background: #17304D !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.tournament-card .court-meta-grid span,
+.tournament-card .court-meta-grid small {
+  color: #9FB0C3 !important;
+}
+
+.tournament-card .court-meta-grid strong,
+.tournament-card .court-meta-grid b {
+  color: #F3EFE6 !important;
+}
+
+.tournament-card .btn-secondary,
+.tournament-card a.btn:not(.btn-primary) {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border: 1px solid #24405F !important;
+}
+
+.tournament-card .btn-primary {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+/* K-HUB navy override 5: tournament registration */
+.tournament-registration-summary,
+.registration-form-section,
+.tournament-member-row,
+.registration-payment-card,
+.tournament-checkbox {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.tournament-registration-summary small,
+.registration-field>span,
+.registration-payment-card span,
+.tournament-section-note,
+.tournament-field-hint,
+.registration-upload small,
+.tournament-image-label,
+.tournament-deadline-note {
+  color: #9FB0C3 !important;
+}
+
+.tournament-registration-summary strong,
+.registration-section-title h2,
+.registration-payment-card strong,
+.tournament-member-row strong,
+.training-registration-header h1 {
+  color: #F3EFE6 !important;
+}
+
+.registration-field input,
+.registration-field select,
+.registration-field textarea {
+  background: #0B1426 !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.registration-upload {
+  background: #10203A !important;
+  border: 1px dashed #2F4F73 !important;
+  color: #F3EFE6 !important;
+}
+
+.btn-light,
+.chip.success {
+  background: #17304D !important;
+  color: #F5B301 !important;
+  border: 1px solid #24405F !important;
+}
+
+.registration-submit-button {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+.registration-submit-button:disabled {
+  opacity: 0.5;
+}
+/* K-HUB navy override 6: registration summary */
+.training-registration-shell .tournament-registration-summary,
+.training-registration-shell .tournament-registration-summary>div,
+section.tournament-registration-summary,
+section.tournament-registration-summary>div {
+  background: #14263F !important;
+  background-color: #14263F !important;
+  background-image: none !important;
+  border-color: #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.training-registration-shell .tournament-registration-summary small {
+  color: #9FB0C3 !important;
+}
+
+.training-registration-shell .tournament-registration-summary strong {
+  color: #F3EFE6 !important;
+}
+
+.training-registration-shell .tournament-registration-summary span:not(.chip) {
+  color: #9FB0C3 !important;
+}
+/* K-HUB navy override 7: header actions */
+.nav-actions .language-switcher {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+}
+
+.nav-actions .lang-pill {
+  background: transparent !important;
+  color: #9FB0C3 !important;
+}
+
+.nav-actions .lang-pill.active {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+.nav-actions .notification-bell-button {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.nav-actions .notification-bell-badge {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+.nav-actions .user-pill {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+.nav-actions .btn-light {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border: 1px solid #24405F !important;
+}
+/* K-HUB navy override 8: header, profile, footer */
+body header.navbar .nav-actions .language-switcher,
+body header.navbar .notification-bell-button,
+body header.navbar .user-pill,
+body header.navbar .nav-actions .btn-light,
+body header.navbar .nav-menu-toggle {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body header.navbar .lang-pill {
+  background: transparent !important;
+  color: #9FB0C3 !important;
+}
+
+body header.navbar .lang-pill.active {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body header.navbar .brand strong {
+  color: #F3EFE6 !important;
+}
+
+body header.navbar .brand small {
+  color: #F5B301 !important;
+}
+
+body .profile-hero-card,
+body .profile-stats-grid article,
+body .profile-panel,
+body .training-history-card,
+body .points-history-list article,
+body .profile-honorary-total,
+body .points-orb {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+  box-shadow: none !important;
+}
+
+body .profile-hero-card h1,
+body .profile-panel h2,
+body .profile-panel h3,
+body .profile-stats-grid strong,
+body .training-history-card h3,
+body .profile-details-list dd,
+body .points-orb strong {
+  color: #F3EFE6 !important;
+}
+
+body .profile-hero-card p,
+body .profile-stats-grid p,
+body .profile-details-list dt,
+body .training-history-card p,
+body .training-history-card small,
+body .training-history-card p>span,
+body .points-history-list small,
+body .profile-meta-row span {
+  color: #9FB0C3 !important;
+}
+
+body .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .profile-edit-form input,
+body .profile-edit-form select,
+body .profile-image-input {
+  background: #0B1426 !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .btn-primary,
+body .link-btn,
+body .profile-save-button {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body .site-footer {
+  background: #0B1426 !important;
+  border-top: 1px solid #24405F !important;
+  color: #9FB0C3 !important;
+}
+
+body .site-footer h3,
+body .site-footer strong {
+  color: #F3EFE6 !important;
+}
+/* K-HUB navy override 9: profile details rows */
+body .profile-details-list,
+body .profile-details-list>div {
+  background: #10203A !important;
+  border-color: #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .profile-details-list dt {
+  color: #9FB0C3 !important;
+}
+
+body .profile-details-list dd {
+  color: #F3EFE6 !important;
+}
+/* K-HUB navy override 10: court details */
+body .details-hero,
+body .premium-card,
+body .court-details-hero,
+body .details-section,
+body .court-tab-panel,
+body .sticky-register-bar {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+  box-shadow: none !important;
+}
+
+body .details-content-col h1,
+body .details-section h3,
+body .court-meta-grid strong,
+body .details-feature-list li {
+  color: #F3EFE6 !important;
+}
+
+body .details-content-col p,
+body .court-meta-grid small {
+  color: #9FB0C3 !important;
+}
+
+body .details-content-col .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .court-meta-grid>div,
+body .details-meta-grid>div,
+body .details-feature-list li {
+  background: #17304D !important;
+  border: 1px solid #24405F !important;
+}
+
+body .court-tabs {
+  background: #10203A !important;
+  border: 1px solid #24405F !important;
+}
+
+body .court-tabs button {
+  background: transparent !important;
+  color: #9FB0C3 !important;
+}
+
+body .court-tabs button.active {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body .details-actions .btn-light {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border: 1px solid #24405F !important;
+}
+
+body .details-actions .btn-primary,
+body .sticky-register-bar .kh-btn-primary {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+/* K-HUB navy override 12: training registration header (strong) */
+main.training-registration-page section.training-registration-shell header.training-registration-header {
+  background: linear-gradient(135deg, #14263F, #10203A) !important;
+  background-image: linear-gradient(135deg, #14263F, #10203A) !important;
+  background-color: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+main.training-registration-page .training-registration-header::before,
+main.training-registration-page .training-registration-header::after {
+  background: none !important;
+  display: none !important;
+}
+
+main.training-registration-page .training-registration-header h1 {
+  color: #F3EFE6 !important;
+}
+
+main.training-registration-page .training-registration-header p {
+  color: #9FB0C3 !important;
+}
+
+main.training-registration-page .training-registration-header span,
+main.training-registration-page .training-registration-header .registration-back-link {
+  color: #F5B301 !important;
+}
+
+main.training-registration-page .training-selection-summary,
+main.training-registration-page .training-selection-detail,
+main.training-registration-page .registration-schedule-notice {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+main.training-registration-page .registration-profile-link {
+  color: #F5B301 !important;
+}
+/* K-HUB navy override 13: training sport hero */
+body .training-sport-hero {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #0B1426 !important;
+}
+
+body .training-sport-hero>img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+body .training-sport-hero__overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: linear-gradient(180deg, rgba(11, 20, 38, 0.55) 0%, rgba(11, 20, 38, 0.92) 100%) !important;
+}
+
+body .training-sport-hero__content {
+  position: relative !important;
+  z-index: 2 !important;
+  color: #F3EFE6 !important;
+}
+
+body .training-sport-hero__content h1,
+body .training-sport-hero__stats strong {
+  color: #F3EFE6 !important;
+}
+
+body .training-sport-hero__content p,
+body .training-sport-hero__stats small {
+  color: #D5DEE9 !important;
+}
+
+body .training-sport-hero__content>span,
+body .training-back-link {
+  color: #F5B301 !important;
+}
+
+body .training-sport-hero__stats>div {
+  background: rgba(20, 38, 63, 0.85) !important;
+  border: 1px solid #24405F !important;
+}
+
+body .training-detail-panel,
+body .training-booking-summary,
+body .training-coach-card {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .training-coach-card__body {
+  background: transparent !important;
+}
+
+body .training-secondary-button {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border: 1px solid #24405F !important;
+}
+
+body .training-action-button {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body .training-times-note,
+body .training-booking-summary dt,
+body .training-coach-card__body p {
+  color: #9FB0C3 !important;
+}
+
+body .training-booking-summary dd,
+body .training-detail-panel h2,
+body .training-coach-card h3 a {
+  color: #F3EFE6 !important;
+}
+/* override 14: center coaches */
+body .training-coaches-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 24px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+
+body .training-coaches-grid .training-coach-card {
+  flex: 0 1 380px !important;
+  max-width: 380px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+
+body .training-coach-card__body {
+  text-align: center !important;
+}
+
+body .training-coach-card__meta,
+body .training-coach-card__actions {
+  justify-content: center !important;
+}
+/* override 15: coach details button */
+body .training-coach-card__actions {
+  display: flex !important;
+  width: 100% !important;
+  margin-top: 14px !important;
+}
+
+body .training-coach-card__actions .training-secondary-button,
+body .training-coach-card__actions a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+  border: 1px solid #F5B301 !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-decoration: none !important;
+}
+
+body .training-coach-card__actions .training-secondary-button:hover {
+  background: #FFC933 !important;
+}
+/* override 16: show coach button (no clipping) */
+body .training-coaches-grid .training-coach-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body .training-coach-card__body {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+body .training-coach-card__image {
+  flex: 0 0 auto !important;
+}
+
+body .training-coach-card__actions {
+  display: flex !important;
+  margin-top: auto !important;
+  padding-top: 14px !important;
+}
+
+body .training-coach-card__actions .training-secondary-button {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+  font-weight: 800 !important;
+  border-radius: 12px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* override 17: coach profile hero */
+body .coach-profile-hero {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .coach-profile-hero h1,
+body .coach-profile-hero h2,
+body .coach-profile-hero h3 {
+  color: #F3EFE6 !important;
+}
+
+body .coach-profile-hero .coach-profile-title,
+body .coach-profile-hero .training-back-link {
+  color: #F5B301 !important;
+}
+
+body .coach-profile-hero__content p,
+body .coach-profile-hero p {
+  color: #C9D3DF !important;
+}
+
+body .coach-profile-hero .kh-badge-primary {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+  border: 1px solid #F5B301 !important;
+}
+
+body .coach-profile-hero .kh-badge-muted {
+  background: #17304D !important;
+  color: #F3EFE6 !important;
+  border: 1px solid #24405F !important;
+}
+
+body .coach-profile-hero .kh-badge-accent {
+  background: rgba(245, 179, 1, 0.14) !important;
+  color: #F5B301 !important;
+  border: 1px solid rgba(245, 179, 1, 0.45) !important;
+}
+
+body .coach-profile-hero__content {
+  text-align: center !important;
+}
+
+body .coach-profile-hero .coach-profile-specialization,
+body .coach-profile-hero .coach-profile-chips {
+  justify-content: center !important;
+}
+/* override 18: About page */
+body .about-hero,
+body .info-hero {
+  background: linear-gradient(135deg, #10203A 0%, #14263F 100%) !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .about-hero h1,
+body .info-hero h1,
+body .about-hero h2 {
+  color: #F3EFE6 !important;
+}
+
+body .about-hero p,
+body .info-hero p {
+  color: #C9D3DF !important;
+}
+
+body .about-hero .eyebrow,
+body .page .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .about-hero .btn-primary {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+  border-color: #F5B301 !important;
+  font-weight: 800 !important;
+}
+
+body .about-visual span {
+  background: #17304D !important;
+  border: 1px solid #24405F !important;
+}
+
+body .stats-row>div {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .stats-row strong {
+  color: #F5B301 !important;
+}
+
+body .stats-row span {
+  color: #9FB0C3 !important;
+}
+
+body .text-card,
+body .premium-card.text-card {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .text-card h2 {
+  color: #F3EFE6 !important;
+}
+
+body .text-card p {
+  color: #C9D3DF !important;
+}
+
+body .dark-text-card {
+  background: #17304D !important;
+  border-color: #F5B301 !important;
+}
+
+body .value-card {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .value-card strong {
+  color: #F3EFE6 !important;
+}
+
+body .value-card>span:first-child {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body .page .section-heading h2 {
+  color: #F3EFE6 !important;
+}
+/* override 19: about page wrappers */
+body .stats-row,
+body .stats-row.section,
+body .compact-section,
+body .two-column-section,
+body .page.section>section {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+body .stats-row>div {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+}
+/* override 20: notifications page */
+body .notifications-page,
+body .notifications-page>section {
+  background: transparent !important;
+  color: #F3EFE6 !important;
+}
+
+body .notifications-hero {
+  background: linear-gradient(135deg, #10203A 0%, #14263F 100%) !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .notifications-hero h1 {
+  color: #F3EFE6 !important;
+}
+
+body .notifications-hero p {
+  color: #C9D3DF !important;
+}
+
+body .notifications-page .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .notifications-hero-icon {
+  background: rgba(245, 179, 1, 0.15) !important;
+  border: 1px solid rgba(245, 179, 1, 0.5) !important;
+  color: #F5B301 !important;
+}
+
+body .notifications-hero-icon svg {
+  stroke: #F5B301 !important;
+  fill: none !important;
+}
+
+body .notifications-summary {
+  background: #17304D !important;
+  border: 1px solid #24405F !important;
+}
+
+body .notifications-summary strong {
+  color: #F5B301 !important;
+}
+
+body .notifications-summary span {
+  color: #9FB0C3 !important;
+}
+
+body .notifications-panel {
+  background: #10203A !important;
+  border: 1px solid #24405F !important;
+}
+
+body .notifications-filters button {
+  background: #14263F !important;
+  color: #C9D3DF !important;
+  border: 1px solid #24405F !important;
+}
+
+body .notifications-filters button.active {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+  border-color: #F5B301 !important;
+}
+
+body .notifications-filters button span {
+  color: inherit !important;
+}
+
+body .notifications-text-button {
+  background: transparent !important;
+  color: #F5B301 !important;
+}
+
+body .notifications-text-button.danger {
+  color: #FF8A8A !important;
+}
+
+body .notification-card {
+  background: #14263F !important;
+  border: 1px solid #24405F !important;
+  color: #F3EFE6 !important;
+}
+
+body .notification-card.is-unread {
+  background: #17304D !important;
+  border-color: #F5B301 !important;
+}
+
+body .notification-open-button {
+  background: transparent !important;
+  color: #F3EFE6 !important;
+}
+
+body .notification-title-row strong {
+  color: #F3EFE6 !important;
+}
+
+body .notification-message {
+  color: #C9D3DF !important;
+}
+
+body .notification-card small {
+  color: #9FB0C3 !important;
+}
+
+body .notification-new-label {
+  background: #F5B301 !important;
+  color: #0B1426 !important;
+}
+
+body .notification-success .notification-status-icon {
+  background: rgba(52, 199, 123, 0.18) !important;
+  color: #4ADE80 !important;
+}
+
+body .notification-info .notification-status-icon {
+  background: rgba(245, 179, 1, 0.18) !important;
+  color: #F5B301 !important;
+}
+
+body .notification-arrow {
+  color: #9FB0C3 !important;
+}
+
+body .notification-delete-button {
+  background: transparent !important;
+  color: #9FB0C3 !important;
+}
+/* override 22: home page beige theme */
+body .home-page {
+  --home-bg: #F4EFE6;
+  --home-navy: #243B53;
+  --home-navy-dark: #1B2F45;
+  --home-beige: #E3D9C6;
+  --home-ink: #1F3550;
+  background: var(--home-bg) !important;
+  color: var(--home-ink) !important;
+}
+
+body .home-page h1,
+body .home-page h2,
+body .home-page h3 {
+  color: var(--home-ink) !important;
+}
+
+body .home-page p,
+body .home-page .home-section-heading p {
+  color: #4B5F75 !important;
+}
+
+body .home-page .home-eyebrow,
+body .home-page .home-section-kicker {
+  color: #8A6D2F !important;
+}
+
+body .home-page .home-text-link {
+  color: var(--home-navy) !important;
+}
+
+/* hero */
+body .home-page .home-hero {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body .home-page .home-hero-trust,
+body .home-page .home-hero-caption {
+  color: #4B5F75 !important;
+}
+
+body .home-page .home-hero-court-label {
+  background: var(--home-navy) !important;
+  color: var(--home-beige) !important;
+}
+
+body .home-page .home-hero-court-label small,
+body .home-page .home-hero-court-label strong {
+  color: var(--home-beige) !important;
+}
+
+body .home-page .home-hero-court-icon {
+  background: var(--home-navy-dark) !important;
+  color: var(--home-beige) !important;
+}
+
+/* buttons */
+body .home-page .home-button-primary {
+  background: var(--home-navy) !important;
+  color: var(--home-beige) !important;
+  border: 1px solid var(--home-navy) !important;
+}
+
+body .home-page .home-button-secondary {
+  background: transparent !important;
+  color: var(--home-navy) !important;
+  border: 1px solid var(--home-navy) !important;
+}
+
+/* stats */
+body .home-page .home-stats,
+body .home-page .home-stat {
+  background: #FBF8F2 !important;
+  border-color: #DDD3BF !important;
+  color: var(--home-ink) !important;
+}
+
+body .home-page .home-stat strong {
+  color: var(--home-navy) !important;
+}
+
+body .home-page .home-stat span {
+  color: #4B5F75 !important;
+}
+
+body .home-page .home-stat-icon {
+  background: var(--home-navy) !important;
+  color: var(--home-beige) !important;
+}
+
+/* sports cards */
+body .home-page .home-sport-card {
+  background: #FBF8F2 !important;
+  border: 1px solid #DDD3BF !important;
+  color: var(--home-ink) !important;
+}
+
+body .home-page .home-sport-card strong {
+  color: var(--home-ink) !important;
+}
+
+body .home-page .home-sport-card .home-sport-copy span {
+  color: #4B5F75 !important;
+}
+
+body .home-page .home-sport-icon {
+  background: var(--home-navy) !important;
+  color: var(--home-beige) !important;
+}
+
+body .home-page .home-sport-icon svg {
+  color: var(--home-beige) !important;
+  stroke: var(--home-beige) !important;
+}
+
+body .home-page .home-sport-arrow {
+  color: var(--home-navy) !important;
+}
+
+/* steps, payment, cta */
+body .home-page .home-step-card,
+body .home-page .home-payment-card {
+  background: #FBF8F2 !important;
+  border: 1px solid #DDD3BF !important;
+  color: var(--home-ink) !important;
+}
+
+body .home-page .home-step-number {
+  background: var(--home-navy) !important;
+  color: var(--home-beige) !important;
+}
+
+body .home-page .home-payment-card small {
+  color: #4B5F75 !important;
+}
+
+body .home-page .home-cta {
+  background: var(--home-navy) !important;
+  border: 0 !important;
+}
+
+body .home-page .home-cta h2 {
+  color: var(--home-beige) !important;
+}
+
+body .home-page .home-cta p {
+  color: #C9D3DF !important;
+}
+
+body .home-page .home-cta .home-section-kicker {
+  color: #E3C27A !important;
+}
+
+body .home-page .home-cta .home-button-primary {
+  background: var(--home-beige) !important;
+  color: var(--home-navy) !important;
+  border-color: var(--home-beige) !important;
+}
+/* override 23: global beige + slate navy theme */
+:root,
+body {
+  --bg: #F4EFE6 !important;
+  --surface: #FBF8F2 !important;
+  --surface-2: #EFE8DA !important;
+  --border: #DDD3BF !important;
+  --text: #1F3550 !important;
+  --text-muted: #4B5F75 !important;
+  --primary: #243B53 !important;
+  --primary-contrast: #E3D9C6 !important;
+  --accent: #B8923A !important;
+}
+
+body {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+}
+
+body main,
+body .page,
+body .page.section,
+body .section {
+  background: transparent !important;
+  color: #1F3550 !important;
+}
+
+body h1,
+body h2,
+body h3,
+body h4 {
+  color: #1F3550 !important;
+}
+
+body p,
+body label,
+body small {
+  color: #4B5F75 !important;
+}
+
+body .eyebrow,
+body .home-section-kicker,
+body .home-eyebrow {
+  color: #8A6D2F !important;
+}
+
+/* header + footer = slate navy bar */
+body header,
+body footer {
+  background: #243B53 !important;
+  border-color: #1B2F45 !important;
+}
+
+body header *,
+body footer * {
+  color: #E3D9C6 !important;
+}
+
+body header a[aria-current="page"],
+body header .active {
+  background: #1B2F45 !important;
+  color: #F4EFE6 !important;
+}
+
+/* cards */
+body .kh-card,
+body .premium-card,
+body .notification-card,
+body .value-card,
+body .stats-row>div,
+body .home-stat,
+body .home-sport-card,
+body .home-step-card,
+body .home-payment-card,
+body .training-detail-panel,
+body .training-coach-card,
+body .tournament-card {
+  background: #FBF8F2 !important;
+  border: 1px solid #DDD3BF !important;
+  color: #1F3550 !important;
+  box-shadow: 0 6px 18px rgba(31, 53, 80, 0.08) !important;
+}
+
+body .kh-card h1,
+body .kh-card h2,
+body .kh-card h3,
+body .premium-card h2,
+body .training-coach-card h3,
+body .tournament-card h3,
+body .notification-title-row strong,
+body .value-card strong {
+  color: #1F3550 !important;
+}
+
+/* buttons */
+body .btn-primary,
+body .home-button-primary,
+body .kh-btn-primary {
+  background: #243B53 !important;
+  color: #E3D9C6 !important;
+  border: 1px solid #243B53 !important;
+}
+
+body .btn-secondary,
+body .home-button-secondary,
+body .training-secondary-button {
+  background: transparent !important;
+  color: #243B53 !important;
+  border: 1px solid #243B53 !important;
+}
+
+/* inputs */
+body input,
+body select,
+body textarea {
+  background: #FFFFFF !important;
+  color: #1F3550 !important;
+  border: 1px solid #CFC4AE !important;
+}
+
+/* gold-on-dark leftovers become navy on beige */
+body .home-text-link,
+body .home-stat strong,
+body .stats-row strong {
+  color: #243B53 !important;
+}
+/* Contact page theme */
+body .info-hero {
+  background: #243B53 !important;
+  border-radius: 20px !important;
+  padding: 24px 18px !important;
+  margin-bottom: 16px !important;
+}
+
+body .info-hero h1 {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+}
+
+body .info-hero p {
+  color: #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .info-hero .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .contact-layout {
+  display: grid !important;
+  gap: 16px !important;
+}
+
+body .contact-form,
+body .contact-info {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 18px rgba(36, 59, 83, 0.08) !important;
+  color: #1F3550 !important;
+  padding: 18px !important;
+}
+
+body .contact-form label {
+  color: #1F3550 !important;
+  font-weight: 700 !important;
+}
+
+body .contact-form input,
+body .contact-form select,
+body .contact-form textarea {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+  opacity: 1 !important;
+}
+
+body .contact-info h2,
+body .contact-info strong {
+  color: #1F3550 !important;
+}
+
+body .contact-info span {
+  color: #5B6F85 !important;
+}
+
+body .map-placeholder {
+  background: #E3D9C6 !important;
+  color: #243B53 !important;
+  border-radius: 14px !important;
+}
+body .page .info-hero,
+body .page section.info-hero {
+  background: #243B53 !important;
+  background-image: none !important;
+  border-radius: 20px !important;
+  padding: 22px 18px !important;
+  margin-bottom: 16px !important;
+}
+
+body .page .info-hero h1,
+body .page .info-hero h2 {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #F4EFE6 !important;
+}
+
+body .page .info-hero p {
+  color: #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .page .info-hero .eyebrow {
+  color: #F5B301 !important;
+}
+/* Tournaments page theme */
+body .tournaments-page .courts-hero {
+  background: #243B53 !important;
+  background-image: none !important;
+  border-radius: 20px !important;
+}
+
+body .tournaments-page .courts-hero h1 {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #F4EFE6 !important;
+}
+
+body .tournaments-page .courts-hero-description {
+  color: #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .tournaments-page .tournaments-hero-eyebrow {
+  color: #F5B301 !important;
+}
+
+body .tournaments-page .courts-hero-stat {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+}
+
+body .tournaments-page .courts-hero-stat strong {
+  color: #243B53 !important;
+}
+
+body .tournaments-page .courts-hero-stat span {
+  color: #1F3550 !important;
+  opacity: 1 !important;
+}
+
+body .tournaments-page .tournament-featured-hero {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  color: #1F3550 !important;
+}
+
+body .tournaments-page .tournament-featured-hero h2 {
+  color: #1F3550 !important;
+}
+
+body .tournaments-page .filter-bar {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+}
+
+body .tournaments-page .search-box input {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+}
+
+body .tournaments-page .sport-tabs button {
+  background: #F4EFE6 !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .tournaments-page .sport-tabs button.active {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+}
+/* Tournament cards theme */
+body .tournament-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 18px rgba(36, 59, 83, 0.08) !important;
+}
+
+body .tournament-card .court-meta-grid>div {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+}
+
+body .tournament-card .court-meta-grid small {
+  color: #5B6F85 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-card .court-meta-grid strong {
+  color: #1F3550 !important;
+}
+
+body .tournament-card h3 {
+  color: #1F3550 !important;
+}
+
+body .tournament-card .court-type-label,
+body .tournament-card .court-description {
+  color: #5B6F85 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-card .tournament-progress-bar {
+  background: #E3D9C6 !important;
+}
+
+body .tournament-card .tournament-progress-bar span {
+  background: #243B53 !important;
+}
+
+body .tournament-card .tournament-progress small {
+  color: #5B6F85 !important;
+}
+
+body .tournament-card .btn-light {
+  background: #FFFFFF !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .tournament-card .btn-primary {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+}
+/* Tournament card polish */
+body .tournament-card .tournament-card-image-placeholder {
+  background: #E3D9C6 !important;
+  background-image: none !important;
+}
+
+body .tournament-card .court-gradient {
+  background: none !important;
+}
+
+body .tournament-card .court-meta-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+
+body .tournament-card .court-meta-grid>div:last-child {
+  grid-column: 1 / -1;
+}
+
+body .tournament-card .card-actions {
+  display: grid !important;
+  gap: 8px !important;
+}
+
+body .tournament-card .btn-light {
+  background: #FFFFFF !important;
+  color: #243B53 !important;
+  border: 1.5px solid #243B53 !important;
+}
+
+body .tournament-card .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+}
+/* Tournament details theme */
+body .tournament-details-page .tournament-details-header {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(36, 59, 83, 0.08) !important;
+  color: #1F3550 !important;
+}
+
+body .tournament-details-page .tournament-details-header h1 {
+  color: #1F3550 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-details-page .tournament-details-header p {
+  color: #5B6F85 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-details-page .tournament-details-chips .chip {
+  background: #F4EFE6 !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .tournament-details-page .tournament-details-chips .chip.success {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+}
+
+body .tournament-details-page .tournament-details-panel {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  background: transparent !important;
+}
+
+body .tournament-details-page .tournament-details-panel>div {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+}
+
+body .tournament-details-page .tournament-details-panel small {
+  color: #5B6F85 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-details-page .tournament-details-panel strong {
+  color: #1F3550 !important;
+}
+
+body .tournament-details-page .tournament-register-box .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+}
+
+body .tournament-details-page .tournament-tabs button {
+  background: #FFFFFF !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-details-page .tournament-tabs button.active {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+}
+
+body .tournament-details-page .tournament-hub-section h2 {
+  color: #1F3550 !important;
+}
+
+body .tournament-details-page .tournament-rules-text {
+  color: #1F3550 !important;
+  opacity: 1 !important;
+}
+
+body .tournament-details-page .tournament-champion-banner {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+  border-radius: 16px !important;
+}
+
+body .tournament-details-page .tournament-back-link {
+  color: #243B53 !important;
+}
+body .tournament-admin-stats {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+
+body .tournament-admin-stats .admin-stat-card {
+  padding: 12px !important;
+  min-height: 0 !important;
+}
+
+@media (min-width: 700px) {
+  body .tournament-admin-stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+/* Courts page theme */
+body .page .courts-hero {
+  background: #243B53 !important;
+  background-image: none !important;
+  border-radius: 20px !important;
+}
+
+body .page .courts-hero h1,
+body .page .courts-hero h2 {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #F4EFE6 !important;
+}
+
+body .page .courts-hero p,
+body .page .courts-hero-description {
+  color: #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .page .courts-hero .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .page .courts-hero-stat strong {
+  color: #F5B301 !important;
+}
+
+body .page .courts-hero-stat span {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+}
+
+body .page .filter-bar {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+}
+
+body .page .filter-bar .search-box {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .page .filter-bar .search-box input {
+  background: transparent !important;
+  color: #1F3550 !important;
+}
+
+body .page .sport-tabs button {
+  background: #F4EFE6 !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .page .sport-tabs button.active {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+}
+/* About page theme */
+body .about-hero {
+  background: #243B53 !important;
+  background-image: none !important;
+  border-radius: 20px !important;
+}
+
+body .about-hero h1 {
+  color: #F4EFE6 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #F4EFE6 !important;
+}
+
+body .about-hero p {
+  color: #E3D9C6 !important;
+  opacity: 1 !important;
+}
+
+body .about-hero .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .about-hero .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+}
+
+body .about-visual span {
+  background: #F4EFE6 !important;
+  border-radius: 14px !important;
+}
+
+body .stats-row>div {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+}
+
+body .stats-row strong {
+  color: #243B53 !important;
+}
+
+body .stats-row span {
+  color: #5B6F85 !important;
+  opacity: 1 !important;
+}
+
+body .text-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+}
+
+body .text-card h2 {
+  color: #1F3550 !important;
+}
+
+body .text-card p {
+  color: #1F3550 !important;
+  opacity: 1 !important;
+}
+
+body .text-card .eyebrow {
+  color: #B8860B !important;
+}
+
+body .dark-text-card {
+  background: #243B53 !important;
+}
+
+body .dark-text-card h2 {
+  color: #F4EFE6 !important;
+}
+
+body .dark-text-card p {
+  color: #E3D9C6 !important;
+}
+
+body .dark-text-card .eyebrow {
+  color: #F5B301 !important;
+}
+
+body .section-heading h2 {
+  color: #1F3550 !important;
+}
+
+body .section-heading .eyebrow {
+  color: #B8860B !important;
+}
+
+body .value-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+}
+
+body .value-card strong {
+  color: #1F3550 !important;
+}
+
+body .value-card span {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+}
+body .stats-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+
+body .stats-row>div {
+  padding: 14px !important;
+}
+body .values-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+
+body .values-grid .value-card {
+  padding: 14px !important;
+  min-height: 0 !important;
+}
+
+body .values-grid .value-card span {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body .values-grid .value-card strong {
+  font-size: 13px !important;
+}
+body .courts-hero {
+  background: #243B53 !important;
+  border-radius: 20px !important;
+  padding: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}
+
+body .courts-hero h1 {
+  color: #F4EFE6 !important;
+  margin: 0 0 8px !important;
+}
+
+body .courts-hero .eyebrow,
+body .courts-hero .tournaments-hero-eyebrow {
+  color: #F5B301 !important;
+  font-weight: 700 !important;
+}
+
+body .courts-hero .courts-hero-description {
+  color: #E3D9C6 !important;
+  margin: 0 !important;
+}
+
+body .courts-hero .courts-hero-card {
+  background: #F4EFE6 !important;
+  border-radius: 16px !important;
+  padding: 16px 24px !important;
+  text-align: center !important;
+}
+
+body .courts-hero .courts-hero-card strong {
+  color: #243B53 !important;
+  font-size: 2rem !important;
+  display: block !important;
+}
+
+body .courts-hero .courts-hero-card span {
+  color: #5B6F85 !important;
+}
+body .tournament-featured-hero {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+  border: none !important;
+  border-radius: 18px !important;
+  padding: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+body .tournament-featured-hero .eyebrow {
+  color: #F5B301 !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  margin: 0 0 6px !important;
+}
+
+body .tournament-featured-hero h2 {
+  color: #F4EFE6 !important;
+  margin: 0 0 10px !important;
+}
+
+body .tournament-featured-hero .chip.success {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  font-weight: 700 !important;
+}
+
+body .tournament-featured-hero .tournament-countdown {
+  color: #E3D9C6 !important;
+  margin: 10px 0 0 !important;
+}
+
+body .tournament-featured-hero .kh-btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border-radius: 12px !important;
+  padding: 10px 22px !important;
+  font-weight: 700 !important;
+}
+body .profile-panel {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 20px !important;
+  color: #1F3550 !important;
+}
+
+body .profile-panel h2,
+body .profile-panel h3 {
+  color: #243B53 !important;
+}
+
+body .profile-panel .eyebrow {
+  color: #C98F00 !important;
+  font-weight: 700 !important;
+}
+
+body .profile-details-list>div {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 14px !important;
+}
+
+body .profile-details-list dt {
+  color: #5B6F85 !important;
+}
+
+body .profile-details-list dd {
+  color: #1F3550 !important;
+  font-weight: 700 !important;
+}
+
+body .profile-honorary-total {
+  background: #243B53 !important;
+  border-radius: 14px !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+body .profile-honorary-total span {
+  color: #E3D9C6 !important;
+}
+
+body .profile-honorary-total strong {
+  color: #F5B301 !important;
+}
+
+body .profile-edit-form label {
+  color: #243B53 !important;
+  font-weight: 600 !important;
+}
+
+body .profile-edit-form input,
+body .profile-edit-form select {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+}
+
+body .profile-save-button {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+body .tournament-rules-empty {
+  color: #5B6F85 !important;
+}
+body .profile-stats-grid article span {
+  background: #F4EFE6 !important;
+  color: #243B53 !important;
+}
+
+body .profile-achievements-grid .profile-achievement,
+body .training-history-card,
+body .points-history-list article {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+  color: #1F3550 !important;
+}
+
+body .training-history-card h3,
+body .profile-achievement strong {
+  color: #243B53 !important;
+}
+
+body .training-history-copy p,
+body .training-history-copy small,
+body .profile-achievement span,
+body .profile-achievement small,
+body .points-history-list small,
+body .muted-paragraph {
+  color: #5B6F85 !important;
+}
+
+body .training-history-copy p span {
+  color: #243B53 !important;
+  font-weight: 700 !important;
+}
+
+body .points-history-list p {
+  color: #1F3550 !important;
+}
+
+body .profile-achievement em {
+  color: #C98F00 !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+
+body .points-positive {
+  color: #1E8E5A !important;
+}
+
+body .points-negative {
+  color: #C0392B !important;
+}
+
+body .profile-new-registration {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+body .admin-points-panel input {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+}
+
+body .profile-monthly-record li {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border-radius: 12px !important;
+}
+
+body .profile-error {
+  color: #C0392B !important;
+}
+
+body .profile-success {
+  color: #1E8E5A !important;
+}
+body .profile-details-list {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 10px !important;
+}
+
+body .profile-panel .profile-edit-form {
+  background: transparent !important;
+  border-color: #E3D9C6 !important;
+}
+body .profile-hero-content h1 {
+  color: #243B53 !important;
+}
+
+body .profile-hero-content>p:not(.eyebrow) {
+  color: #5B6F85 !important;
+}
+
+body .profile-hero-content .eyebrow {
+  color: #C98F00 !important;
+  font-weight: 700 !important;
+}
+
+body .profile-meta-row span {
+  background: #E3D9C6 !important;
+  color: #1F3550 !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+}
+body .profile-edit-form .profile-image-input {
+  color: #243B53 !important;
+  font-weight: 600 !important;
+}
+
+body .profile-image-input input[type="file"] {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px dashed #243B53 !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+}
+
+body .profile-image-input input[type="file"]::file-selector-button {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  margin-inline-end: 10px !important;
+  cursor: pointer !important;
+}
+body .profile-edit-form .profile-image-input,
+body label.profile-image-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body .profile-new-registration {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+}
+body .about-hero h1 {
+  font-size: clamp(1.4rem, 3.2vw, 2rem) !important;
+  line-height: 1.4 !important;
+}
+
+body .about-hero p:not(.eyebrow) {
+  font-size: 0.95rem !important;
+  line-height: 1.7 !important;
+}
+
+body .about-hero .eyebrow {
+  font-size: 0.8rem !important;
+}
+
+body .about-hero .btn {
+  font-size: 0.9rem !important;
+  padding: 10px 20px !important;
+}
+body .text-card:not(.dark-text-card) {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+}
+
+body .text-card:not(.dark-text-card) h2 {
+  color: #243B53 !important;
+}
+
+body .text-card:not(.dark-text-card) p:not(.eyebrow) {
+  color: #5B6F85 !important;
+}
+
+body .text-card:not(.dark-text-card) .eyebrow {
+  color: #C98F00 !important;
+}
+
+body .dark-text-card {
+  background: #243B53 !important;
+}
+body .value-card strong {
+  line-height: 1.4 !important;
+  font-size: 0.9rem !important;
+}
+
+body .value-card {
+  align-items: center !important;
+  gap: 10px !important;
+}
+body .tournament-details-page .tournament-details-header {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+  border: none !important;
+  border-radius: 22px !important;
+  padding: 22px !important;
+  box-shadow: 0 10px 30px rgba(36, 59, 83, 0.18) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+body .tournament-details-header h1 {
+  color: #F4EFE6 !important;
+  font-size: 1.7rem !important;
+  margin: 8px 0 4px !important;
+}
+
+body .tournament-details-header .tournament-details-heading p {
+  color: #E3D9C6 !important;
+}
+
+body .tournament-details-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+body .tournament-details-header .chip {
+  background: rgba(244, 239, 230, 0.14) !important;
+  color: #F4EFE6 !important;
+  border: none !important;
+}
+
+body .tournament-details-header .chip.success {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+}
+
+body .tournament-details-panel {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+body .tournament-details-panel>div {
+  background: rgba(244, 239, 230, 0.08) !important;
+  border: 1px solid rgba(244, 239, 230, 0.18) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+body .tournament-details-panel>div:last-child {
+  grid-column: 1 / -1 !important;
+}
+
+body .tournament-details-panel small {
+  color: #E3D9C6 !important;
+  font-size: 0.75rem !important;
+}
+
+body .tournament-details-panel strong {
+  color: #FFFFFF !important;
+  font-size: 0.95rem !important;
+}
+
+body .tournament-details-panel .tournament-countdown {
+  display: block !important;
+  color: #F5B301 !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+body .tournament-register-box .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  font-weight: 800 !important;
+}
+body .tournament-register-note {
+  background: rgba(244, 239, 230, 0.1) !important;
+  color: #F4EFE6 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+}
+body .tournament-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 8px !important;
+  padding: 4px 2px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  scrollbar-width: none !important;
+}
+body .tournament-tabs button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  background: #FFFFFF !important;
+  color: #243B53 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-weight: 700 !important;
+}
+body .tournament-tabs button.active {
+  background: #243B53 !important;
+  color: #F4EFE6 !important;
+  border-color: #243B53 !important;
+}
+body .tournament-hub-section {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  color: #1F3550 !important;
+}
+body .tournament-hub-section h2 {
+  color: #243B53 !important;
+  font-size: 1.15rem !important;
+  margin: 0 0 12px !important;
+}
+body .tournament-champion-banner {
+  background: #F4EFE6 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+body .tournament-champion-banner strong {
+  color: #243B53 !important;
+}
+body .tournament-back-link {
+  color: #243B53 !important;
+  font-weight: 700 !important;
+}  
+body .rankings-hero {
+  background: #243B53 !important;
+  border-radius: 22px !important;
+  padding: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+body .rankings-hero h1 {
+  color: #F4EFE6 !important;
+  font-size: 1.6rem !important;
+  margin: 0 0 6px !important;
+}
+
+body .rankings-hero p {
+  color: #E3D9C6 !important;
+  margin: 0 !important;
+}
+
+body .rankings-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+body .rankings-toolbar button {
+  background: rgba(244, 239, 230, 0.12) !important;
+  color: #F4EFE6 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-weight: 700 !important;
+}
+
+body .rankings-toolbar button.active {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+}
+
+body .rankings-month-input input {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+}
+
+body .rankings-sections {
+  display: grid !important;
+  gap: 16px !important;
+  margin-top: 16px !important;
+}
+
+body .rankings-section {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+}
+
+body .rankings-section h2 {
+  color: #243B53 !important;
+  font-size: 1.15rem !important;
+  margin: 0 0 12px !important;
+}
+
+body .rankings-empty,
+body .rankings-loading {
+  color: #5B6F85 !important;
+  background: #F4EFE6 !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+body .rankings-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 10px !important;
+  counter-reset: rank;
+}
+
+body .rankings-list li {
+  counter-increment: rank;
+}
+
+body .rankings-row {
+  background: #F4EFE6 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 14px !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: #1F3550 !important;
+  text-decoration: none !important;
+}
+
+body .rankings-row::before {
+  content: counter(rank);
+  background: #243B53;
+  color: #F5B301;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+body .rankings-photo {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #F5B301 !important;
+}
+
+body .rankings-name strong {
+  color: #243B53 !important;
+  display: block !important;
+}
+
+body .rankings-name span {
+  color: #C98F00 !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+}
+body .admin-dashboard-hero {
+  background: #243B53 !important;
+  border-radius: 22px !important;
+  padding: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+body .admin-dashboard-hero h1 {
+  color: #F4EFE6 !important;
+  font-size: 1.6rem !important;
+  margin: 0 0 6px !important;
+}
+
+body .admin-dashboard-hero p {
+  color: #E3D9C6 !important;
+  margin: 0 !important;
+}
+
+body .admin-dashboard-hero .eyebrow {
+  color: #F5B301 !important;
+  font-weight: 700 !important;
+}
+
+body .admin-dashboard-hero .admin-badge-big {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border-radius: 999px !important;
+  padding: 6px 16px !important;
+  font-weight: 800 !important;
+  align-self: flex-start !important;
+}
+
+body .admin-dashboard-stats {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+}
+
+body .admin-dashboard-stats .admin-stat-card {
+  background: #243B53 !important;
+  border: none !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+}
+
+body .admin-dashboard-stats .admin-stat-card strong {
+  color: #FFFFFF !important;
+  font-size: 1.7rem !important;
+}
+
+body .admin-dashboard-stats .admin-stat-card p {
+  color: #E3D9C6 !important;
+}
+
+body .admin-dashboard-stats .admin-stat-card span {
+  background: #F4EFE6 !important;
+  color: #243B53 !important;
+  border-radius: 10px !important;
+}
+
+body .admin-dashboard-stats .admin-stat-card:last-child {
+  grid-column: 1 / -1 !important;
+}
+
+body .admin-dashboard-section-heading h2,
+body .admin-dashboard-section .section-heading h2 {
+  color: #243B53 !important;
+}
+
+body .admin-dashboard-section .eyebrow {
+  color: #C98F00 !important;
+}
+
+body .admin-dashboard-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+}
+
+body .admin-action-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-decoration: none !important;
+}
+
+body .admin-action-card>span {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  flex-shrink: 0 !important;
+}
+
+body .admin-action-card h3 {
+  color: #243B53 !important;
+  font-size: 0.95rem !important;
+  margin: 0 0 2px !important;
+}
+
+body .admin-action-card p {
+  color: #5B6F85 !important;
+  font-size: 0.8rem !important;
+  margin: 0 !important;
+}
+body .pending-payment-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+  color: #1F3550 !important;
+}
+
+body .pending-payment-card h3 {
+  color: #243B53 !important;
+}
+
+body .pending-payment-card p,
+body .pending-payment-card small,
+body .pending-payment-card label {
+  color: #5B6F85 !important;
+}
+
+body .pending-payment-card input,
+body .pending-payment-card select,
+body .admin-attendance-filters input,
+body .admin-attendance-filters select {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+}
+
+body .admin-dashboard-section .section-heading {
+  color: #243B53 !important;
+}
+
+body .admin-dashboard-section label {
+  color: #243B53 !important;
+  font-weight: 600 !important;
+}
+
+body .admin-dashboard-subheading {
+  color: #243B53 !important;
+}
+
+body .admin-review-actions .btn-primary,
+body .pending-payment-card .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+body .proof-placeholder {
+  background: #F4EFE6 !important;
+  color: #5B6F85 !important;
+  border-radius: 12px !important;
+}
+
+body .admin-dashboard-section .empty-state {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  color: #243B53 !important;
+}
+
+body .admin-dashboard-section .empty-state h2,
+body .admin-dashboard-section .empty-state p {
+  color: #243B53 !important;
+}
+
+body .admin-status-present {
+  color: #1E8E5A !important;
+}
+
+body .admin-status-absent {
+  color: #C0392B !important;
+}
+html body .page .courts-hero.admin-hero.admin-dashboard-hero {
+  background: #243B53 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html body .page .admin-dashboard-hero * {
+  opacity: 1 !important;
+}
+
+html body .page .admin-dashboard-hero h1 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html body .page .admin-dashboard-hero div>p:not(.eyebrow) {
+  color: #E3D9C6 !important;
+  -webkit-text-fill-color: #E3D9C6 !important;
+}
+
+html body .page .admin-dashboard-hero .eyebrow {
+  color: #F5B301 !important;
+  -webkit-text-fill-color: #F5B301 !important;
+}
+
+html body .page .admin-dashboard-hero .admin-badge-big {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  -webkit-text-fill-color: #1F3550 !important;
+}
+html body .auth-page {
+  background: #F4EFE6 !important;
+}
+
+html body .auth-card-v2 {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 34px rgba(36, 59, 83, 0.15) !important;
+}
+
+html body .auth-intro {
+  background: #243B53 !important;
+  background-image: none !important;
+  padding: 24px !important;
+}
+
+html body .auth-intro .eyebrow {
+  color: #F5B301 !important;
+  -webkit-text-fill-color: #F5B301 !important;
+  font-weight: 700 !important;
+}
+
+html body .auth-intro h1 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: none !important;
+  font-size: 1.5rem !important;
+  line-height: 1.4 !important;
+}
+
+html body .auth-intro>p:not(.eyebrow) {
+  color: #E3D9C6 !important;
+  -webkit-text-fill-color: #E3D9C6 !important;
+}
+
+html body .auth-logo-img {
+  border-radius: 50% !important;
+  border: 2px solid #F5B301 !important;
+}
+
+html body .auth-benefits span {
+  background: rgba(244, 239, 230, 0.1) !important;
+  color: #F4EFE6 !important;
+  border: 1px solid rgba(244, 239, 230, 0.18) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+}
+
+html body .auth-card-v2 .form {
+  background: #FFFFFF !important;
+  color: #1F3550 !important;
+}
+
+html body .auth-card-v2 .form-title h2 {
+  color: #243B53 !important;
+}
+
+html body .auth-card-v2 .form-title p {
+  color: #5B6F85 !important;
+}
+
+html body .auth-card-v2 .form label {
+  color: #243B53 !important;
+  font-weight: 700 !important;
+}
+
+html body .auth-card-v2 .form input {
+  background: #F4EFE6 !important;
+  color: #1F3550 !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 12px !important;
+}
+
+html body .auth-card-v2 .btn-primary {
+  background: #F5B301 !important;
+  color: #1F3550 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+}
+
+html body .auth-card-v2 .link-btn {
+  color: #C98F00 !important;
+  font-weight: 700 !important;
+}
+
+html body .auth-card-v2 .muted-link,
+html body .auth-switch-row span {
+  color: #5B6F85 !important;
+}
+
+html body .auth-card-v2 .error-text {
+  color: #C0392B !important;
+}
+body .hn-facilities {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+}
+
+body .hn-facility {
+  background: #FFFFFF !important;
+  border: 1px solid #E3D9C6 !important;
+  border-radius: 16px !important;
+  padding: 14px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-align: center !important;
+}
+
+body .hn-facility strong {
+  color: #243B53 !important;
+  font-size: 0.85rem !important;
+}
+
+body .hn-facility .hn-quick-icon {
+  background: #243B53 !important;
+  color: #F5B301 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body .hn-facility:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+
+@media (min-width: 900px) {
+  body .hn-facilities {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+
+  body .hn-facility:last-child:nth-child(odd) {
+    grid-column: auto !important;
+  }
+}
+html body .hn-facility .hn-quick-icon,
+html body .hn-facility .hn-quick-icon svg {
+  color: #F4EFE6 !important;
+  stroke: #F4EFE6 !important;
+}
+
+  

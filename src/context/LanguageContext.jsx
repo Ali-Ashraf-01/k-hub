@@ -856,6 +856,7 @@ const translations = {
       courts: 'Courts',
       tournaments: 'Tournaments',
       offers: 'Offers',
+    
       about: 'About',
       contact: 'Contact',
       myBookings: 'My Bookings',

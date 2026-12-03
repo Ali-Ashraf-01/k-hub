@@ -1,8 +1,11 @@
+import SportIcon from "../components/SportIcon.jsx";
 import { Link } from "react-router-dom";
+import { ArrowUpLeft, Building2, Trophy, Wallet, Inbox } from "lucide-react";
 import { paymentMethods } from "../data/courts.js";
 import CourtCard from "../components/CourtCard.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useCatalog } from "../context/CatalogContext.jsx";
+import "./HomePage.css";
 
 export default function HomePage() {
   const { language, t, pick } = useLanguage();
@@ -59,13 +62,10 @@ export default function HomePage() {
             <div className="home-hero-image-shade" />
             {heroCourt && (
               <div className="home-hero-court-label">
-                <span className="home-hero-court-icon" aria-hidden="true">
-                  {heroCourt.icon}
-                </span>
-                <span>
-                  <small>{pick(heroCourt.typeLabel)}</small>
-                  <strong>{pick(heroCourt.name)}</strong>
-                </span>
+               <SportIcon type={heroCourt.type} fallback={heroCourt.icon} />
+             <span className="home-hero-court-icon" aria-hidden="true">
+  <SportIcon type={heroCourt.type} fallback={heroCourt.icon} />
+</span>
               </div>
             )}
           </div>
@@ -83,14 +83,17 @@ export default function HomePage() {
 
       <section className="home-stats" aria-label={t("home.overviewLabel")}>
         <div className="home-stat">
+          <span className="home-stat-icon" aria-hidden="true"><Building2 size={22} /></span>
           <strong>{catalogUnavailable ? "—" : courts.length}</strong>
           <span>{t("home.courtsCount")}</span>
         </div>
         <div className="home-stat">
+          <span className="home-stat-icon" aria-hidden="true"><Trophy size={22} /></span>
           <strong>{catalogUnavailable ? "—" : sportCards.length}</strong>
           <span>{t("home.sportsCount")}</span>
         </div>
         <div className="home-stat">
+          <span className="home-stat-icon" aria-hidden="true"><Wallet size={22} /></span>
           <strong>{trainingPaymentMethods.length}</strong>
           <span>{t("home.onlineMethods")}</span>
         </div>
@@ -112,11 +115,20 @@ export default function HomePage() {
         {courtsError && <p className="home-error" role="alert">{courtsError}</p>}
         <div className="home-sports-grid">
           {isCourtsLoading ? (
-            <p className="home-state-message" role="status">{t("home.loadingCourts")}</p>
+            Array.from({ length: 4 }).map((_, i) => (
+              <div className="home-skeleton-card" key={i} aria-hidden="true">
+                <div className="home-skeleton-line" style={{ width: "40%" }} />
+                <div className="home-skeleton-line" style={{ width: "80%" }} />
+                <div className="home-skeleton-line" style={{ width: "60%" }} />
+              </div>
+            ))
           ) : courtsError ? (
-            <button className="home-retry-button" type="button" onClick={refreshCourts}>
-              {t("home.retry")}
-            </button>
+            <div className="home-error-state" role="alert">
+              <p>{courtsError}</p>
+              <button className="home-retry-button" type="button" onClick={refreshCourts}>
+                {t("home.retry")}
+              </button>
+            </div>
           ) : sportCards.length ? (
             sportCards.map((court) => (
               <Link
@@ -125,16 +137,19 @@ export default function HomePage() {
                 to="/courts"
                 style={{ "--home-accent": court.accent }}
               >
-                <span className="home-sport-icon" aria-hidden="true">{court.icon}</span>
+                <span className="home-sport-icon" aria-hidden="true"><SportIcon type={court.type} fallback={court.icon} /></span>
                 <span className="home-sport-copy">
                   <strong>{pick(court.typeLabel)}</strong>
                   <span>{pick(court.description)}</span>
                 </span>
-                <span className="home-sport-arrow" aria-hidden="true">↗</span>
+                <span className="home-sport-arrow" aria-hidden="true"><ArrowUpLeft size={18} /></span>
               </Link>
             ))
           ) : (
-            <p className="home-state-message">{t("home.noCourts")}</p>
+            <div className="home-empty-state">
+              <Inbox size={32} aria-hidden="true" />
+              <span>{t("home.noCourts")}</span>
+            </div>
           )}
         </div>
       </section>
@@ -154,7 +169,13 @@ export default function HomePage() {
 
         <div className="home-courts-grid">
           {isCourtsLoading ? (
-            <p className="home-state-message" role="status">{t("home.loadingCourts")}</p>
+            Array.from({ length: 3 }).map((_, i) => (
+              <div className="home-skeleton-card" key={i} aria-hidden="true" style={{ minHeight: 240 }}>
+                <div className="home-skeleton-line" style={{ width: "60%", height: 16 }} />
+                <div className="home-skeleton-line" style={{ width: "100%", height: 120 }} />
+                <div className="home-skeleton-line" style={{ width: "80%" }} />
+              </div>
+            ))
           ) : courtsError ? (
             <div className="home-error-state" role="alert">
               <p>{courtsError}</p>
@@ -165,7 +186,10 @@ export default function HomePage() {
           ) : featuredCourts.length ? (
             featuredCourts.map((court) => <CourtCard key={court.id} court={court} />)
           ) : (
-            <p className="home-state-message">{t("home.noCourts")}</p>
+            <div className="home-empty-state">
+              <Inbox size={32} aria-hidden="true" />
+              <span>{t("home.noCourts")}</span>
+            </div>
           )}
         </div>
       </section>

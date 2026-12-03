@@ -29,7 +29,7 @@ export default function Navbar() {
   return (
     <header className={menuOpen ? "navbar mobile-menu-open" : "navbar"}>
       <Link to="/" className="brand" aria-label="K-HUB Home">
-        <img src="/k-hub-logo.png" alt="K-HUB logo" className="brand-logo-img" />
+      <img src="/k-hub-logo.png" alt="K-HUB logo" className="brand-logo-img" />
         <span>
           <strong>K-HUB</strong>
           <small>{t("brandSubtitle")}</small>
