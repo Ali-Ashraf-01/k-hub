@@ -2718,28 +2718,6 @@ button:disabled {
   }
 }
 
-/* K-HUB V8 brand theme: beige, navy, and soft gold matching the logo */
-:root {
-  color: #0d2435;
-  background: #f4eddf;
-  --primary: #0f2f46;
-  --primary-dark: #081d2d;
-  --lime: #d8bf84;
-  --gold: #c4a46b;
-  --gold-light: #efe1bf;
-  --cream: #f6efe2;
-  --cream-2: #fbf7ed;
-  --dark: #071b2a;
-  --dark-2: #102f46;
-  --muted: #746b5b;
-  --line: #e2d4ba;
-  --warning: #c49a4f;
-  --card: #fffaf0;
-  --soft: #fbf7ed;
-  --shadow: 0 24px 70px rgba(7, 27, 42, 0.14);
-  --shadow-small: 0 14px 34px rgba(7, 27, 42, 0.10);
-}
-
 body {
   background:
     radial-gradient(circle at 10% 8%, rgba(196, 164, 107, 0.24), transparent 28%),
@@ -4370,32 +4348,6 @@ body {
     transition: none;
   }
 }
-/* K-HUB navy override */
-:root {
-  color: #F3EFE6;
-  background: #0B1426;
-  --primary: #F5B301;
-  --primary-dark: #D99E00;
-  --gold: #F5B301;
-  --gold-light: #17304D;
-  --cream: #14263F;
-  --cream-2: #10203A;
-  --dark: #0B1426;
-  --dark-2: #10203A;
-  --muted: #9FB0C3;
-  --line: #24405F;
-  --warning: #F5B301;
-  --card: #14263F;
-  --soft: #10203A;
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-  --shadow-small: 0 14px 34px rgba(0, 0, 0, 0.25);
-}
-
-body {
-  background: #0B1426;
-  color: #F3EFE6;
-}
-
 .navbar {
   background: rgba(16, 32, 58, 0.92);
   border-bottom: 1px solid #24405F;
