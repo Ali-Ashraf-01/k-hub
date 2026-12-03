@@ -38,6 +38,7 @@ import TrainingRegistrationPage from "./pages/TrainingRegistrationPage.jsx";
 import UserProfilePage from "./pages/UserProfilePage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import NotificationsPage from "./pages/NotificationsPage.jsx";
+import VenuesListPage from "./pages/VenuesListPage.jsx";
 
 export default function App() {
   return (
@@ -52,6 +53,13 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/courts" element={<CourtsPage />} />
           <Route path="/courts/:courtId" element={<CourtDetailsPage />} />
+
+          {/* Venues: static types are matched before the dynamic :type/:id. */}
+          <Route path="/venues" element={<Navigate to="/" replace />} />
+          <Route path="/venues/cafes" element={<VenuesListPage />} />
+          <Route path="/venues/restaurants" element={<VenuesListPage />} />
+          <Route path="/venues/sportswear" element={<VenuesListPage />} />
+          <Route path="/venues/:type" element={<VenuesListPage />} />
 
           <Route path="/tournaments" element={<TournamentsPage />} />
           <Route

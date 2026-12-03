@@ -1,0 +1,131 @@
+/* Venues list page — dark theme, RTL-aware via logical properties. */
+
+.venues-header {
+  margin-bottom: 28px;
+}
+
+.venues-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  color: var(--text);
+}
+
+.venues-subtitle {
+  margin: 0 0 14px;
+  max-width: 60ch;
+  color: var(--text-secondary);
+}
+
+.venues-back {
+  display: inline-flex;
+  align-items: center;
+}
+
+.venue-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* ------------------------------------------------------------- card */
+
+.venue-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.venue-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.venue-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.venue-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--card-hover), var(--bg-elevated));
+}
+
+.venue-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.venue-status {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+}
+
+.venue-status.is-open {
+  color: #06231a;
+  background: #34d399;
+}
+
+.venue-status.is-closed {
+  color: #fff;
+  background: var(--danger);
+}
+
+.venue-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.venue-card-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.venue-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.venue-card-hours {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-block-start: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.venue-card-hours svg {
+  flex: none;
+  color: var(--primary);
+}
+
+/* ------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .venue-grid {
+    grid-template-columns: 1fr;
+  }
+}
