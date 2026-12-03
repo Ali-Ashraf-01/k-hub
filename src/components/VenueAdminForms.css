@@ -34,9 +34,9 @@
 }
 
 .venue-admin-notice.is-ok {
-  color: #6ee7b7;
-  background: rgba(52, 211, 153, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid var(--success);
 }
 
 .venue-admin-notice.is-error {
@@ -96,7 +96,7 @@
 }
 
 .venue-override-btn.is-active[data-value="auto"] {
-  color: #06140f;
+  color: var(--primary-contrast);
   background: var(--primary);
 }
 

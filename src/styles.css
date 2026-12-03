@@ -4814,7 +4814,7 @@ main.training-registration-page .registration-profile-link {
 body .training-sport-hero {
   position: relative !important;
   overflow: hidden !important;
-  background: #0B1426 !important;
+  background: var(--dark) !important;
 }
 
 body .training-sport-hero>img {
@@ -4861,9 +4861,9 @@ body .training-sport-hero__stats>div {
 body .training-detail-panel,
 body .training-booking-summary,
 body .training-coach-card {
-  background: #14263F !important;
-  border: 1px solid #24405F !important;
-  color: #F3EFE6 !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
 }
 
 body .training-coach-card__body {
@@ -4871,26 +4871,26 @@ body .training-coach-card__body {
 }
 
 body .training-secondary-button {
-  background: #17304D !important;
-  color: #F3EFE6 !important;
-  border: 1px solid #24405F !important;
+  background: var(--card) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--border) !important;
 }
 
 body .training-action-button {
-  background: #F5B301 !important;
-  color: #0B1426 !important;
+  background: var(--primary) !important;
+  color: var(--primary-contrast) !important;
 }
 
 body .training-times-note,
 body .training-booking-summary dt,
 body .training-coach-card__body p {
-  color: #9FB0C3 !important;
+  color: var(--text-secondary) !important;
 }
 
 body .training-booking-summary dd,
 body .training-detail-panel h2,
 body .training-coach-card h3 a {
-  color: #F3EFE6 !important;
+  color: var(--text) !important;
 }
 /* override 14: center coaches */
 body .training-coaches-grid {
@@ -4933,9 +4933,9 @@ body .training-coach-card__actions a {
   width: 100% !important;
   min-height: 44px !important;
   padding: 10px 16px !important;
-  background: #F5B301 !important;
-  color: #0B1426 !important;
-  border: 1px solid #F5B301 !important;
+  background: var(--primary) !important;
+  color: var(--primary-contrast) !important;
+  border: 1px solid var(--primary) !important;
   border-radius: 12px !important;
   font-weight: 800 !important;
   opacity: 1 !important;
@@ -4944,7 +4944,7 @@ body .training-coach-card__actions a {
 }
 
 body .training-coach-card__actions .training-secondary-button:hover {
-  background: #FFC933 !important;
+  background: var(--primary-dark) !important;
 }
 /* override 16: show coach button (no clipping) */
 body .training-coaches-grid .training-coach-card {
@@ -4981,8 +4981,8 @@ body .training-coach-card__actions .training-secondary-button {
   justify-content: center !important;
   align-items: center !important;
   min-height: 44px !important;
-  background: #F5B301 !important;
-  color: #0B1426 !important;
+  background: var(--primary) !important;
+  color: var(--primary-contrast) !important;
   font-weight: 800 !important;
   border-radius: 12px !important;
   visibility: visible !important;
@@ -4990,9 +4990,9 @@ body .training-coach-card__actions .training-secondary-button {
 }
 /* override 17: coach profile hero */
 body .coach-profile-hero {
-  background: #14263F !important;
-  border: 1px solid #24405F !important;
-  color: #F3EFE6 !important;
+  background: var(--dark-2) !important;
+  border: 1px solid var(--overlay-white-12) !important;
+  color: var(--card) !important;
 }
 
 body .coach-profile-hero h1,

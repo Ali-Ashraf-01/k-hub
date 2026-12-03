@@ -2,7 +2,7 @@
   --training-ink: var(--text);
   --training-muted: var(--text-secondary);
   --training-line: var(--border);
-  --training-surface: var(--card)fff;
+  --training-surface: var(--card);
   --training-soft: var(--bg-elevated);
   --training-green: var(--primary-dark);
   --training-green-dark: var(--primary-dark);
@@ -12,7 +12,7 @@
   color: var(--training-ink);
   background:
     radial-gradient(circle at 92% 0%, var(--overlay-white-10), transparent 28rem),
-    linear-gradient(180deg, var(--bg-elevated), var(--bg-elevated));
+    linear-gradient(180deg, var(--bg), var(--bg));
 }
 
 .training-catalog-hero,
@@ -1098,7 +1098,7 @@
   border: 1px solid var(--accent-soft);
   border-radius: 14px;
   color: var(--text-muted);
-  background: var(--card)af0;
+  background: var(--card);
   font-size: 0.8rem;
   line-height: 1.8;
 }
