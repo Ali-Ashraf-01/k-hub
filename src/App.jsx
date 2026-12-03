@@ -7,7 +7,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import CoachRoute from "./components/CoachRoute.jsx";
 
-import HomePage from "./pages/HomePage.jsx";
+// import HomePage from "./pages/HomePage.jsx";
+import HomePage from "./pages/HomePageNew.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import CourtsPage from "./pages/CourtsPage.jsx";
@@ -37,6 +38,8 @@ import TrainingRegistrationPage from "./pages/TrainingRegistrationPage.jsx";
 import UserProfilePage from "./pages/UserProfilePage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import NotificationsPage from "./pages/NotificationsPage.jsx";
+import VenuesListPage from "./pages/VenuesListPage.jsx";
+import VenueDetailsPage from "./pages/VenueDetailsPage.jsx";
 
 export default function App() {
   return (
@@ -51,6 +54,20 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/courts" element={<CourtsPage />} />
           <Route path="/courts/:courtId" element={<CourtDetailsPage />} />
+
+          {/* Venues: static types are matched before the dynamic :type/:id. */}
+          <Route path="/venues" element={<Navigate to="/" replace />} />
+          <Route path="/venues/cafes" element={<VenuesListPage type="cafes" />} />
+          <Route
+            path="/venues/restaurants"
+            element={<VenuesListPage type="restaurants" />}
+          />
+          <Route
+            path="/venues/sportswear"
+            element={<VenuesListPage type="sportswear" />}
+          />
+          <Route path="/venues/:type" element={<VenuesListPage />} />
+          <Route path="/venues/:type/:id" element={<VenueDetailsPage />} />
 
           <Route path="/tournaments" element={<TournamentsPage />} />
           <Route

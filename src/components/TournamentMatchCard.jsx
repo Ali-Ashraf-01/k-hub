@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatDateTimeOffset } from "../utils/tournamentDisplay.js";
 import TournamentStatusChip from "./TournamentStatusChip.jsx";
+import "./TournamentMatchCard.css";
 
 const DECIDED_STATUSES = ["Completed", "Walkover"];
 const EDITABLE_STATUSES = ["Pending", "Ready", "Cancelled"];

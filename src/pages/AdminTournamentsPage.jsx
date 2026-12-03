@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-
+import { Trophy, FileText, DoorOpen, Shuffle, Activity, CheckCircle2, XCircle } from "lucide-react";
 import TournamentConfirmDialog from "../components/TournamentConfirmDialog.jsx";
 import TournamentCreateWizard from "../components/TournamentCreateWizard.jsx";
 import TournamentStatusChip from "../components/TournamentStatusChip.jsx";
@@ -248,42 +248,42 @@ export default function AdminTournamentsPage() {
       </section>
 
       <section className="admin-stats-grid tournament-admin-stats">
-        <article className="admin-stat-card">
-          <span aria-hidden="true">◆</span>
-          <strong>{counts.total}</strong>
-          <p>كل البطولات</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">◇</span>
-          <strong>{counts.Draft}</strong>
-          <p>مسودات</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">●</span>
-          <strong>{counts.RegistrationOpen}</strong>
-          <p>التسجيل مفتوح</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">◐</span>
-          <strong>{counts.RegistrationClosed}</strong>
-          <p>جاهزة للقرعة</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">▰</span>
-          <strong>{counts.Ongoing}</strong>
-          <p>جارية</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">✓</span>
-          <strong>{counts.Completed}</strong>
-          <p>مكتملة</p>
-        </article>
-        <article className="admin-stat-card">
-          <span aria-hidden="true">✕</span>
-          <strong>{counts.Cancelled}</strong>
-          <p>ملغاة</p>
-        </article>
-      </section>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><Trophy size={20} /></span>
+    <strong>{counts.total}</strong>
+    <p>كل البطولات</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><FileText size={20} /></span>
+    <strong>{counts.Draft}</strong>
+    <p>مسودات</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><DoorOpen size={20} /></span>
+    <strong>{counts.RegistrationOpen}</strong>
+    <p>التسجيل مفتوح</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><Shuffle size={20} /></span>
+    <strong>{counts.RegistrationClosed}</strong>
+    <p>جاهزة للقرعة</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><Activity size={20} /></span>
+    <strong>{counts.Ongoing}</strong>
+    <p>جارية</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><CheckCircle2 size={20} /></span>
+    <strong>{counts.Completed}</strong>
+    <p>مكتملة</p>
+  </article>
+  <article className="admin-stat-card">
+    <span aria-hidden="true"><XCircle size={20} /></span>
+    <strong>{counts.Cancelled}</strong>
+    <p>ملغاة</p>
+  </article>
+</section>
 
       <div className="tournament-admin-toolbar">
         <div className="tournament-admin-filter-tabs" role="group" aria-label="تصفية البطولات">

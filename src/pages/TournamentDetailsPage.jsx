@@ -33,13 +33,10 @@ import "./TournamentDetailsPage.css";
 
 const HUB_TABS = [
   "overview",
-  "participants",
+  "draw",
+  "matches",
   "standings",
-  "feed",
-  "groups",
-  "fixtures",
-  "bracket",
-  "champion",
+  "participants",
 ];
 
 const FEED_TYPE_LABELS = {
@@ -124,6 +121,8 @@ export default function TournamentDetailsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState(readInitialTab);
+  const [feedFilter, setFeedFilter] = useState("all");
+  const isActive = (tab) => activeTab === tab;
   const lastSequenceRef = useRef(0);
 
   const now = useNowTicker(60000);
@@ -280,6 +279,22 @@ export default function TournamentDetailsPage() {
     [dashboard]
   );
 
+  const filteredFeedEntries = useMemo(() => {
+    const today = new Date().toDateString();
+    return feedEntries.filter((entry) => {
+      if (feedFilter === "all") return true;
+      if (feedFilter === "live")
+        return entry.type === "MatchStarted" || entry.type === "PeriodResult";
+      if (feedFilter === "finished")
+        return entry.type === "MatchResult" || entry.type === "ChampionDecided";
+      if (feedFilter === "today")
+        return entry.postedAt
+          ? new Date(entry.postedAt).toDateString() === today
+          : false;
+      return true;
+    });
+  }, [feedEntries, feedFilter]);
+
   const feedTypeLabel = (type) => {
     const key = FEED_TYPE_LABELS[type];
     return key ? t(`tournaments.feedList.${key}`) : String(type ?? "");
@@ -287,16 +302,11 @@ export default function TournamentDetailsPage() {
 
   const tabLabels = {
     overview: t("tournaments.tabs.overview"),
-    participants: t("tournaments.tabs.participants"),
+    draw: t("tournaments.tabs.bracket"),
+    matches: t("tournaments.tabs.fixtures"),
     standings: t("tournaments.tabs.standings"),
-    feed: t("tournaments.tabs.feed"),
-    groups: t("tournaments.tabs.groups"),
-    fixtures: t("tournaments.tabs.fixtures"),
-    bracket: t("tournaments.tabs.bracket"),
-    champion: t("tournaments.tabs.champion"),
+    participants: t("tournaments.tabs.participants"),
   };
-
-  const isActive = (tab) => activeTab === tab;
 
   if (isLoading) {
     return (
@@ -494,14 +504,26 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="feed" data-active={isActive("feed") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="matches" data-active={isActive("matches") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.feed")}</h2>
+        <div className="feed-filters">
+          {["all", "live", "today", "finished"].map((filterKey) => (
+            <button
+              key={filterKey}
+              type="button"
+              className={`feed-filter-btn ${feedFilter === filterKey ? "active" : ""}`}
+              onClick={() => setFeedFilter(filterKey)}
+            >
+              {filterKey}
+            </button>
+          ))}
+        </div>
         <ul className="tournament-hub-feed">
-          {feedEntries.length === 0 ? (
+          {filteredFeedEntries.length === 0 ? (
             <li className="tournament-feed-empty">{t("tournaments.feedList.empty")}</li>
           ) : (
-            feedEntries.map((entry, index) => (
-              <li className="tournament-feed-entry" key={entry.sequenceNumber ?? entry.matchId ?? index}>
+            filteredFeedEntries.map((entry, index) => (
+              <li className="tournament-feed-entry slide-down" key={entry.sequenceNumber ?? entry.matchId ?? index}>
                 <span className="chip">{feedTypeLabel(entry.type)}</span>
                 <p>{entry.text}</p>
                 <div className="tournament-feed-meta">
@@ -527,7 +549,7 @@ export default function TournamentDetailsPage() {
         </ul>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="groups" data-active={isActive("groups") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="draw" data-active={isActive("draw") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.groups")}</h2>
         <div className="tournament-groups-grid">
           {(dashboard.groups ?? []).length === 0 ? (
@@ -587,7 +609,7 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="fixtures" data-active={isActive("fixtures") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="matches" data-active={isActive("matches") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.fixtures")}</h2>
         <div className="tournament-fixtures-view">
           {fixtures.length === 0 ? (
@@ -603,12 +625,34 @@ export default function TournamentDetailsPage() {
         </div>
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="bracket" data-active={isActive("bracket") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="draw" data-active={isActive("draw") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.bracket")}</h2>
-        <TournamentBracket bracket={dashboard.bracket} variant="public" />
+        {Array.isArray(dashboard?.bracket?.rounds) && dashboard.bracket.rounds.length > 0 ? (
+          <TournamentBracket bracket={dashboard.bracket} variant="public" />
+        ) : (
+          <div className="tournament-predraw">
+            <div className="tournament-predraw-grid">
+              {gallery.map((participant, index) => (
+                <div
+                  className="tournament-predraw-card"
+                  key={`${participant.name}-${index}`}
+                >
+                  {participant.photoUrl && (
+                    <img
+                      src={resolveImageUrl(participant.photoUrl)}
+                      alt={participant.name}
+                      loading="lazy"
+                    />
+                  )}
+                  <span>{participant.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      <section className="tournament-hub-section tournament-tab-content" data-tab="champion" data-active={isActive("champion") ? "true" : undefined}>
+      <section className="tournament-hub-section tournament-tab-content" data-tab="overview" data-active={isActive("overview") ? "true" : undefined}>
         <h2>{t("tournaments.tabs.champion")}</h2>
         <div className="tournament-champion-banner">
           <span className="tournament-champion-crown" aria-hidden="true">🏆</span>

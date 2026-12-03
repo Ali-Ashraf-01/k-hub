@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Bell, LogOut, Menu, User, X } from "lucide-react";
 
 import { hasRole, useAuth } from "../context/AuthContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -28,7 +29,7 @@ export default function Navbar() {
   return (
     <header className={menuOpen ? "navbar mobile-menu-open" : "navbar"}>
       <Link to="/" className="brand" aria-label="K-HUB Home">
-        <img src="/k-hub-logo.png" alt="K-HUB logo" className="brand-logo-img" />
+      <img src="/k-hub-logo.png" alt="K-HUB logo" className="brand-logo-img" />
         <span>
           <strong>K-HUB</strong>
           <small>{t("brandSubtitle")}</small>
@@ -43,11 +44,7 @@ export default function Navbar() {
         aria-controls="primary-navigation"
         onClick={() => setMenuOpen((open) => !open)}
       >
-        <span className="nav-menu-icon" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
+        {menuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       <nav
@@ -105,10 +102,7 @@ export default function Navbar() {
                 }`}
                 title={t("nav.notifications")}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-                  <path d="M10 21h4" />
-                </svg>
+                <Bell size={20} />
                 {unreadCount > 0 && (
                   <span className="notification-bell-badge">
                     {unreadCount > 99 ? "99+" : unreadCount}
@@ -118,10 +112,12 @@ export default function Navbar() {
             )}
 
             <span className="user-pill">
-              👋 {user.name}
+              <User size={16} />
+              {user.name}
               {isAdmin ? " • Admin" : ""}
             </span>
             <button type="button" className="btn btn-light" onClick={handleLogout}>
+              <LogOut size={16} />
               {t("nav.logout")}
             </button>
           </>

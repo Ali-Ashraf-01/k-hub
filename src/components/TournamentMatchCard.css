@@ -1,0 +1,70 @@
+/* Tournament match card - dark theme */
+.tournament-match-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  color: var(--text);
+}
+.tournament-match-card.is-decided {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.tournament-match-card.is-cancelled {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.tournament-match-head h4 {
+  color: var(--text);
+}
+.tournament-match-round,
+.tournament-match-meta span {
+  color: var(--text-secondary);
+}
+.tournament-match-score div.is-winner strong,
+.tournament-match-score div.is-winner span {
+  color: var(--primary);
+}
+.tournament-match-vs {
+  color: var(--text-muted);
+}
+.tournament-match-note {
+  color: var(--text-secondary);
+}
+.tournament-match-editor {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px;
+}
+.tournament-period-row input {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-down {
+  animation: slide-down 0.25s ease;
+}
+.feed-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.feed-filter-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.feed-filter-btn.active {
+  background: var(--primary);
+  color: var(--bg);
+  border-color: transparent;
+}

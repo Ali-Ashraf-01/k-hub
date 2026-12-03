@@ -9,6 +9,7 @@ import { UserProfileProvider } from "./context/UserProfileContext.jsx";
 import { NotificationProvider } from "./context/NotificationContext.jsx";
 import { CatalogProvider } from "./context/CatalogContext.jsx";
 import { TournamentProvider } from "./context/TournamentContext.jsx";
+import "./design-tokens.css";
 import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

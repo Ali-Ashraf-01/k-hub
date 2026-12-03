@@ -1,0 +1,803 @@
+/* HomePage — scoped under .home-page */
+.home-page {
+  width: min(1280px, calc(100% - 40px));
+  min-width: 0;
+  padding-bottom: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+}
+
+.home-page .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(34px, 6vw, 78px) 0 42px;
+}
+
+.home-page .home-hero-copy,
+.home-page .home-hero-visual,
+.home-page .home-section,
+.home-page .home-section-heading,
+.home-page .home-stat,
+.home-page .home-sport-card,
+.home-page .home-payment-card,
+.home-page .home-step-card,
+.home-page .home-cta {
+  min-width: 0;
+}
+
+.home-page .home-eyebrow,
+.home-page .home-section-kicker {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-page .home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page .home-eyebrow::before {
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.home-page .home-hero h1 {
+  max-width: 700px;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.5rem, 5.2vw, 4.7rem);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home-page .home-hero-description {
+  max-width: 600px;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.9;
+}
+
+.home-page .home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.home-page .home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-weight: 900;
+  text-align: center;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  color: var(--text);
+}
+
+.home-page .home-button-primary {
+  color: var(--bg);
+  background: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-page .home-button-primary span {
+  font-size: 1.1em;
+}
+
+.home-page .home-button-secondary {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--bg-elevated);
+}
+
+.home-page .home-hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.home-page .home-trust-mark {
+  display: grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--bg);
+  background: var(--accent);
+  font-size: 0.8rem;
+}
+
+.home-page .home-hero-visual {
+  position: relative;
+}
+
+.home-page .home-hero-image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.12;
+  border: 1px solid var(--border);
+  border-radius: clamp(22px, 3vw, 38px);
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page .home-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-page .home-hero-image-shade {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(180deg, transparent, var(--bg));
+  color: var(--text);
+  pointer-events: none;
+}
+
+.home-page .home-hero-court-label {
+  position: absolute;
+  inset-inline-start: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 44px);
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+}
+
+.home-page .home-hero-court-icon {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.home-page .home-hero-court-label small,
+.home-page .home-hero-court-label strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-page .home-hero-court-label small {
+  margin-bottom: 3px;
+  color: var(--text-secondary);
+}
+
+.home-page .home-hero-court-label strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.home-page .home-hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 4px 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.home-page .home-hero-caption strong {
+  margin-inline-start: auto;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.home-page .home-caption-indicator {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.home-page .home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.home-page .home-stat {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.home-page .home-stat + .home-stat {
+  border-inline-start: 1px solid var(--border);
+}
+
+.home-page .home-stat-icon {
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.home-page .home-stat strong {
+  color: var(--primary);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.home-page .home-stat span {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.home-page .home-section {
+  padding: clamp(42px, 6vw, 72px) 0 0;
+}
+
+.home-page .home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.home-page .home-section-kicker {
+  margin-bottom: 8px;
+}
+
+.home-page .home-section-heading h2,
+.home-page .home-cta h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.home-page .home-section-heading p:not(.home-section-kicker),
+.home-page .home-cta > div > p:not(.home-section-kicker) {
+  max-width: 660px;
+  margin: 9px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.home-page .home-text-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--primary);
+  font-weight: 900;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-page .home-text-link span {
+  transition: transform 180ms ease;
+}
+
+.home-page .home-sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+}
+
+.home-page .home-sport-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 114px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  text-decoration: none;
+}
+
+.home-page .home-sport-icon {
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: color-mix(in oklch, var(--home-accent, var(--primary)) 18%, transparent);
+  color: var(--text);
+  font-size: 1.45rem;
+}
+
+.home-page .home-sport-copy {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.home-page .home-sport-copy strong {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.home-page .home-sport-copy > span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.home-page .home-sport-arrow {
+  flex: 0 0 auto;
+  color: var(--primary);
+  transition: transform 180ms ease;
+}
+
+.home-page .home-courts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.home-page .home-courts-grid > .court-card {
+  min-width: 0;
+}
+
+.home-page .home-steps-section {
+  padding-bottom: 8px;
+}
+
+.home-page .home-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-page .home-step-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-page .home-step-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  color: var(--bg);
+  background: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.home-page .home-step-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.home-page .home-step-card p {
+  margin: 9px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.home-page .home-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-page .home-payment-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 108px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-page .home-payment-badge {
+  display: grid;
+  flex: 0 0 48px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.home-page .home-payment-card > span:last-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.home-page .home-payment-card strong {
+  color: var(--text);
+}
+
+.home-page .home-payment-card small {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.home-page .home-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(42px, 6vw, 72px);
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-page .home-cta > div {
+  min-width: 0;
+}
+
+.home-page .home-cta .home-button {
+  flex: 0 0 auto;
+}
+
+.home-page .home-state-message,
+.home-page .home-error,
+.home-page .home-error-state {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.home-page .home-error,
+.home-page .home-error-state {
+  color: var(--danger);
+}
+
+.home-page .home-error {
+  margin: 0 0 14px;
+}
+
+.home-page .home-error-state {
+  grid-column: 1 / -1;
+}
+
+.home-page .home-error-state p {
+  margin: 0 0 10px;
+}
+
+.home-page .home-retry-button {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.home-page .home-empty-state {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  color: var(--text-secondary);
+  text-align: center;
+  background: var(--card);
+}
+
+.home-page .home-empty-state svg {
+  color: var(--text-muted);
+}
+
+.home-page .home-skeleton {
+  background: var(--skeleton);
+  color: var(--text-muted);
+  border-radius: 8px;
+  animation: home-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes home-skeleton-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.home-page .home-skeleton-card {
+  min-height: 114px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.home-page .home-skeleton-line {
+  height: 12px;
+  margin: 6px 0;
+  background: var(--skeleton);
+  color: var(--text-muted);
+  border-radius: 6px;
+}
+
+.home-page :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .home-page .home-button:hover,
+  .home-page .home-sport-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .home-page .home-button-primary:hover {
+    background: var(--primary-dark);
+    color: var(--bg);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .home-page .home-button-secondary:hover,
+  .home-page .home-sport-card:hover {
+    border-color: var(--primary);
+  }
+
+  .home-page .home-sport-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+
+  .home-page .home-sport-card:hover .home-sport-arrow {
+    transform: translateX(-3px);
+  }
+
+  .home-page .home-text-link:hover span {
+    transform: translateX(-3px);
+  }
+}
+
+.home-page :is(button, [role="button"], .btn, .home-button, .home-text-link, .home-sport-card):active {
+  filter: brightness(0.9);
+}
+
+@media (max-width: 900px) {
+  .home-page .home-courts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page .home-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 36px;
+  }
+
+  .home-page .home-hero-copy {
+    max-width: 720px;
+  }
+
+  .home-page .home-hero-image-wrap {
+    aspect-ratio: 1.55;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-page {
+    width: min(100% - 28px, 1280px);
+  }
+
+  .home-page .home-hero {
+    gap: 20px;
+    padding-top: 28px;
+  }
+
+  .home-page .home-hero h1 {
+    font-size: clamp(2.15rem, 10vw, 3.2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .home-page .home-hero-description {
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .home-page .home-hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .home-page .home-button {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .home-page .home-hero-trust {
+    align-items: flex-start;
+    margin-top: 16px;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  .home-page .home-hero-image-wrap {
+    aspect-ratio: 1.2;
+    border-radius: 22px;
+  }
+
+  .home-page .home-hero-court-label {
+    inset-inline-start: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 9px 11px;
+  }
+
+  .home-page .home-hero-court-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .home-page .home-hero-caption {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+
+  .home-page .home-stats {
+    gap: 4px;
+    padding: 12px 6px;
+    border-radius: 16px;
+  }
+
+  .home-page .home-stat {
+    padding: 4px 6px;
+  }
+
+  .home-page .home-stat span {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .home-page .home-section {
+    padding-top: 44px;
+  }
+
+  .home-page .home-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .home-page .home-section-heading h2,
+  .home-page .home-cta h2 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .home-page .home-section-heading p:not(.home-section-kicker) {
+    font-size: 0.92rem;
+  }
+
+  .home-page .home-section-heading > .home-text-link {
+    align-self: flex-end;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .home-page .home-sports-grid,
+  .home-page .home-courts-grid,
+  .home-page .home-steps-grid,
+  .home-page .home-payment-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-page .home-sport-card {
+    min-height: 98px;
+    padding: 14px;
+  }
+
+  .home-page .home-courts-grid {
+    gap: 16px;
+  }
+
+  .home-page .home-step-card {
+    padding: 20px;
+  }
+
+  .home-page .home-cta {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 44px;
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .home-page .home-cta > div > p:not(.home-section-kicker) {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page * {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

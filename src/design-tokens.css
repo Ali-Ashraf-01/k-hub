@@ -1,0 +1,119 @@
+/* K-HUB Design Tokens — single source of truth for colors, spacing, radius, shadows
+   Palette = Home page reference: cream surfaces, slate-navy text/primary, gold accent. */
+:root {
+  /* Surfaces */
+  --bg: #F4EFE6;
+  --bg-elevated: #FBF8F2;
+  --card: #FBF8F2;
+  --card-hover: #F1EADC;
+  --surface: #FBF8F2;
+  --surface-2: #EFE8DA;
+  --border: #DDD3BF;
+  --border-strong: #C9BCA0;
+
+  /* Text */
+  --text: #1F3550;
+  --text-secondary: #4B5F75;
+  --text-muted: #4B5F75;
+
+  /* Brand */
+  --primary: #243B53;
+  --primary-dark: #1B2F45;
+  --primary-contrast: #E3D9C6;
+  --primary-soft: rgba(36, 59, 83, 0.12);
+  --accent: #B8923A;
+  --accent-soft: rgba(245, 179, 1, 0.14);
+  --gold: #F5B301;
+  --gold-light: #EFE1BF;
+  --gold-text: #7A5F1F;
+  --cream: #f6efe2;
+  --cream-2: #fbf7ed;
+
+  /* Semantic */
+  --danger: #B42318;
+  --danger-soft: rgba(180, 35, 24, 0.1);
+  --success: #17613C;
+  --success-soft: rgba(23, 97, 60, 0.12);
+  --warning: #7C5200;
+  --warning-soft: rgba(124, 82, 0, 0.12);
+  --info: #1B4B7D;
+  --info-soft: rgba(27, 75, 125, 0.12);
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shadows */
+  --shadow-card: 0 6px 18px rgba(31, 53, 80, 0.08);
+  --shadow-hover: 0 14px 36px rgba(31, 53, 80, 0.14);
+  --shadow-sm: 0 4px 12px rgba(31, 53, 80, 0.08);
+
+  /* Typography */
+  --font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Sport tints (additive) */
+  --tint-football: rgba(34, 197, 94, 0.16);
+  --tint-tennis: rgba(245, 179, 1, 0.16);
+  --tint-padel: rgba(96, 165, 250, 0.16);
+  --tint-basketball: rgba(248, 113, 113, 0.16);
+  --tint-default: rgba(138, 151, 173, 0.16);
+
+  /* Skeleton */
+  --skeleton: rgba(36, 59, 83, 0.08);
+  --skeleton-highlight: rgba(36, 59, 83, 0.14);
+
+  /* Overlay / alpha tokens (navy-tinted for cream surfaces; high-alpha whites kept) */
+  --overlay-white-06: rgba(36, 59, 83, 0.06);
+  --overlay-white-08: rgba(36, 59, 83, 0.08);
+  --overlay-white-10: rgba(36, 59, 83, 0.1);
+  --overlay-white-12: rgba(36, 59, 83, 0.12);
+  --overlay-white-14: rgba(36, 59, 83, 0.14);
+  --overlay-white-16: rgba(36, 59, 83, 0.16);
+  --overlay-white-18: rgba(36, 59, 83, 0.18);
+  --overlay-white-80: rgba(255, 255, 255, 0.8);
+  --overlay-white-90: rgba(255, 255, 255, 0.9);
+  --overlay-accent-soft: rgba(196, 164, 107, 0.18);
+  --overlay-accent-mid: rgba(196, 164, 107, 0.35);
+  --overlay-accent-strong: rgba(196, 164, 107, 0.55);
+  --overlay-primary-soft: rgba(33, 199, 124, 0.12);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Legacy aliases (keep existing class names working) */
+  --primary-dark-legacy: var(--primary-dark);
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --card-bg: var(--card);
+  --soft: #EFE8DA;
+  --dark: #243B53;
+  --dark-2: #1B2F45;
+  --lime: #D8BF84;
+  --danger-legacy: var(--danger);
+  --shadow: var(--shadow-card);
+  --shadow-small: var(--shadow-sm);
+}
+
+html {
+  font-family: var(--font-family);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+}
+
+* {
+  box-sizing: border-box;
+}

@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Award, Trophy, User } from "lucide-react";
+
+import Card from "../components/ui/Card.jsx";
+import Badge from "../components/ui/Badge.jsx";
+import Button from "../components/ui/Button.jsx";
+import EmptyState from "../components/ui/EmptyState.jsx";
+import Skeleton from "../components/ui/Skeleton.jsx";
+
 import { getCourtTrainingSportId } from "../data/courts.js";
 import { getTrainingSportForCourt } from "../data/trainingCatalog.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
@@ -47,9 +55,13 @@ export default function CoachProfilePage() {
   if (isCoachLoading || (courtId && isCourtsLoading && !court)) {
     return (
       <div className="training-catalog-page" dir="rtl">
-        <div className="training-catalog-empty">
-          <h1>جاري تحميل بيانات الكابتن والملعب...</h1>
-        </div>
+        <Card className="coach-profile-skeleton">
+          <Skeleton width="96px" height="96px" radius="50%" />
+          <Skeleton width="60%" height="24px" />
+          <Skeleton width="40%" height="16px" />
+          <Skeleton width="100%" height="12px" />
+          <Skeleton width="100%" height="12px" />
+        </Card>
       </div>
     );
   }
@@ -57,19 +69,22 @@ export default function CoachProfilePage() {
   if (!coach || !sport || !court || !courtMatchesSport) {
     return (
       <div className="training-catalog-page" dir="rtl">
-        <div className="training-catalog-empty">
-          <h1>{coachError || courtsError ? "تعذر تحميل بيانات الكابتن أو الملعب" : "بيانات الكابتن أو الملعب غير مكتملة"}</h1>
-          {(coachError || courtsError) && <p>{coachError || courtsError}</p>}
-          {courtsError && (
-            <button className="training-action-button" type="button" onClick={refreshCourts}>
-              إعادة تحميل الملاعب
-            </button>
-          )}
-          <p>اختار الملعب أولًا، وبعدها افتح الكباتن المتاحين للتدريب عليه.</p>
-          <Link className="training-action-button" to="/courts">
-            الرجوع للملاعب
-          </Link>
-        </div>
+        <EmptyState
+          title={coachError || courtsError ? "تعذر تحميل بيانات الكابتن أو الملعب" : "بيانات الكابتن أو الملعب غير مكتملة"}
+          message={coachError || courtsError || "اختار الملعب أولًا، وبعدها افتح الكباتن المتاحين للتدريب عليه."}
+          action={
+            <>
+              {courtsError && (
+                <Button variant="secondary" onClick={refreshCourts}>
+                  إعادة تحميل الملاعب
+                </Button>
+              )}
+              <Link className="training-action-button" to="/courts">
+                الرجوع للملاعب
+              </Link>
+            </>
+          }
+        />
       </div>
     );
   }
@@ -92,12 +107,14 @@ export default function CoachProfilePage() {
 
   return (
     <div className="training-catalog-page" dir="rtl">
-      <section className="coach-profile-hero" aria-label="الملف المهني للكابتن">
+      <Card className="coach-profile-hero">
         <div className="coach-profile-hero__image">
           {coach.image ? (
             <img src={coach.image} alt={coach.name} />
           ) : (
-            <span aria-hidden="true">{coach.name.charAt(0)}</span>
+            <span aria-hidden="true">
+              <User size={40} />
+            </span>
           )}
         </div>
 
@@ -108,31 +125,33 @@ export default function CoachProfilePage() {
           {coach.title && <span className="coach-profile-title">{coach.title}</span>}
           <h1>{coach.name}</h1>
           <div className="coach-profile-specialization">
-            <span>{sport.name}</span>
-            {coach.sportType && <span>{coach.sportType}</span>}
+            <Badge variant="primary">{sport.name}</Badge>
+            {coach.sportType && <Badge variant="muted">{coach.sportType}</Badge>}
           </div>
           {coach.bio && <p>{coach.bio}</p>}
           <div className="coach-profile-chips">
             {coach.specialties.map((specialty) => (
-              <span key={specialty}>{specialty}</span>
+              <Badge key={specialty} variant="accent">
+                {specialty}
+              </Badge>
             ))}
           </div>
         </div>
 
         <div className="coach-profile-hero__side">
           {coachMetrics.map((metric) => (
-            <div key={metric.label}>
+            <Card key={metric.label} className="coach-metric-card">
               <small>{metric.label}</small>
               <strong>{metric.value}</strong>
-            </div>
+            </Card>
           ))}
         </div>
-      </section>
+      </Card>
 
       <section className="coach-profile-layout">
         <main className="coach-profile-main">
           {coach.experience.length > 0 && (
-            <article className="coach-profile-panel">
+            <Card className="coach-profile-panel">
               <p className="coach-profile-eyebrow">EXPERIENCE</p>
               <h2>الخبرات العملية</h2>
               <div className="coach-timeline">
@@ -147,37 +166,37 @@ export default function CoachProfilePage() {
                   </div>
                 ))}
               </div>
-            </article>
+            </Card>
           )}
 
           {coach.certificates.length > 0 && (
-            <article className="coach-profile-panel">
+            <Card className="coach-profile-panel">
               <p className="coach-profile-eyebrow">QUALIFICATIONS</p>
               <h2>الشهادات والدورات</h2>
               <div className="coach-certificates-grid">
                 {coach.certificates.map((certificate) => (
-                  <div key={certificate}>
-                    <span>✓</span>
+                  <Card key={certificate} className="coach-certificate-card">
+                    <Award size={16} />
                     <strong>{certificate}</strong>
-                  </div>
+                  </Card>
                 ))}
               </div>
-            </article>
+            </Card>
           )}
 
           {coach.championships.length > 0 && (
-            <article className="coach-profile-panel">
+            <Card className="coach-profile-panel">
               <p className="coach-profile-eyebrow">ACHIEVEMENTS</p>
               <h2>البطولات والإنجازات</h2>
               <div className="coach-achievements-list">
                 {coach.championships.map((championship, index) => (
-                  <div key={`${championship}-${index}`}>
-                    <span aria-hidden="true">🏆</span>
+                  <Card key={`${championship}-${index}`} className="coach-achievement-card">
+                    <Trophy size={16} />
                     <strong>{championship}</strong>
-                  </div>
+                  </Card>
                 ))}
               </div>
-            </article>
+            </Card>
           )}
         </main>
 
@@ -191,23 +210,23 @@ export default function CoachProfilePage() {
           </p>
 
           {coach.phoneMasked && (
-            <div className="coach-masked-phone">
+            <Card className="coach-masked-phone">
               <small>رقم الموبايل</small>
               <strong>{coach.phoneMasked}</strong>
-            </div>
+            </Card>
           )}
 
-          <div className="coach-selected-slot">
+          <Card className="coach-selected-slot">
             <small>الملعب</small>
             <strong>{court.name.ar}</strong>
-          </div>
+          </Card>
 
-          <div className="coach-selected-slot">
+          <Card className="coach-selected-slot">
             <small>مواعيد التدريب</small>
             <strong>تظهر في صفحة تفاصيل اللعبة — للعرض فقط</strong>
-          </div>
+          </Card>
 
-          <Link className="training-action-button full" to={trainingDetailsUrl}>
+          <Link className="kh-btn kh-btn-primary full" to={trainingDetailsUrl}>
             الرجوع لتفاصيل التدريب
           </Link>
         </aside>

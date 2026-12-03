@@ -62,14 +62,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="stats-row section compact-section">
-        {clubStats.map((stat) => (
-          <div key={stat.value}>
-            <strong>{stat.value}</strong>
-            <span>{pick(stat.label)}</span>
-          </div>
-        ))}
-      </section>
 
       <section className="two-column-section">
         <article className="premium-card text-card">
