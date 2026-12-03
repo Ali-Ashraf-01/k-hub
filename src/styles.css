@@ -7132,3 +7132,42 @@ html body .hn-facility .hn-quick-icon svg {
 }
 
   
+    html body .page .admin-hero,
+    html body .page .courts-hero.admin-hero {
+      background: #243B53 !important;
+      border-radius: 22px !important;
+      padding: 22px !important;
+      opacity: 1 !important;
+    }
+  
+    html body .page .admin-hero * {
+      opacity: 1 !important;
+    }
+  
+    html body .page .admin-hero h1 {
+      color: #FFFFFF !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+    }
+  
+    html body .page .admin-hero p {
+      color: #E3D9C6 !important;
+      -webkit-text-fill-color: #E3D9C6 !important;
+    }
+  
+    html body .page .admin-hero .eyebrow {
+      color: #F5B301 !important;
+      -webkit-text-fill-color: #F5B301 !important;
+      font-weight: 700 !important;
+    }
+        html body .page .admin-hero,
+        html body .page .courts-hero.admin-hero {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
+        }
+    
+        html body .page .admin-hero>div {
+          max-width: 100% !important;
+        }
