@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import VenueAdminPanel from "../components/VenueAdminPanel.jsx";
 import VenueHoursList from "../components/VenueHoursList.jsx";
 import VenueMenu from "../components/VenueMenu.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -128,7 +129,9 @@ export default function VenueDetailsPage() {
         </section>
       </div>
 
-      {isAdmin && <div className="venue-admin-slot" />}
+      {isAdmin && (
+        <VenueAdminPanel venue={venue} onVenueChange={setVenue} />
+      )}
     </div>
   );
 }
