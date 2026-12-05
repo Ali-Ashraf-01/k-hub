@@ -7171,3 +7171,27 @@ html body .hn-facility .hn-quick-icon svg {
         html body .page .admin-hero>div {
           max-width: 100% !important;
         }
+                html body .admin-stats-grid {
+                  display: grid !important;
+                  grid-template-columns: repeat(3, 1fr) !important;
+                  gap: 10px !important;
+                }
+        
+                html body .admin-stats-grid .admin-stat-card {
+                  padding: 12px 8px !important;
+                  text-align: center !important;
+                  min-width: 0 !important;
+                }
+        
+                html body .admin-stats-grid .admin-stat-card strong {
+                  font-size: 1.4rem !important;
+                }
+        
+                html body .admin-stats-grid .admin-stat-card p {
+                  font-size: 0.75rem !important;
+                  margin: 2px 0 0 !important;
+                }
+        
+                html body .admin-stats-grid .admin-action-card {
+                  grid-column: 1 / -1 !important;
+                }
