@@ -1,6 +1,7 @@
 export const courtImagesBySport = {
   basketball: "/court-images/basketball.jpg",
   handball: "/court-images/handball.jpg",
+  volleyball: "/court-images/volleyball.jpg",
 };
 
 export const handballImageCredit = {
@@ -225,6 +226,39 @@ export const courts = [
   },
   openHours: '06:00 - 00:00'
 },
+{
+    id: 'volleyball',
+    name: { ar: 'ملعب كرة طائرة', en: 'Volleyball Court', fr: 'Terrain de volley-ball' },
+    type: 'Volleyball',
+    typeLabel: { ar: 'كرة طائرة', en: 'Volleyball', fr: 'Volley-ball' },
+    icon: '🏐',
+    accent: '#eab308',
+    price: 450,
+    duration: 60,
+    capacity: { ar: '12 لاعبًا', en: '12 players', fr: '12 joueurs' },
+    rating: 4.7,
+    tag: { ar: 'مجموعات', en: 'Groups', fr: 'Groupes' },
+    image: courtImagesBySport.volleyball,
+    gallery: [courtImagesBySport.volleyball],
+    description: {
+      ar: 'ملعب كرة طائرة مناسب للتدريب والمباريات الجماعية مع الأصدقاء.',
+      en: 'A volleyball court suited to training and team matches with friends.',
+      fr: 'Un terrain de volley-ball adapté à l’entraînement et aux matchs entre amis.'
+    },
+    longDescription: {
+      ar: 'ملعب كرة طائرة مجهز بشبكة قابلة للتعديل وأرضية رياضية آمنة وإضاءة جيدة، مناسب للمبتدئين والمحترفين وللمباريات الجماعية.',
+      en: 'A volleyball court with an adjustable net, a safe sports surface and good lighting, suitable for beginners, advanced players and team matches.',
+      fr: 'Un terrain de volley-ball avec filet réglable, surface sportive sûre et bon éclairage, adapté aux débutants, aux joueurs avancés et aux matchs d’équipe.'
+    },
+    features: {
+      ar: ['شبكة قابلة للتعديل', 'أرضية آمنة', 'إضاءة جيدة', 'كرات متاحة'],
+      en: ['Adjustable net', 'Safe surface', 'Good lighting', 'Balls available'],
+      fr: ['Filet réglable', 'Surface sûre', 'Bon éclairage', 'Ballons disponibles']
+    },
+    surface: { ar: 'أرضية رياضية', en: 'Sports surface', fr: 'Surface sportive' },
+    location: { ar: 'منطقة الملاعب الجماعية', en: 'Team sports courts area', fr: 'Zone des terrains de sports collectifs' },
+    openHours: '09:00 - 22:00',
+  },
 
 ];
 
@@ -284,6 +318,7 @@ const courtTrainingSportMap = {
   handball: "handball",
   tennis: "tennis",
   fitness: "fitness",
+  volleyball: "volleyball",
 };
 
 export function getCourt(courtId) {
